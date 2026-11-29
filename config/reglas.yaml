@@ -81,6 +81,8 @@
 - {id: vuelos,             match: "VUELING|Vueling|RYANAIR|Ryanair|IBERIA|Iberia|EASYJET|easyJet|AIR EUROPA|Air Europa|VOLOTEA|Volotea", tipo: Gasto, categoria: "Vuelos"}
 
 # --- aprendidas de las correcciones del dashboard (van antes que las genéricas para ganarles)
+- {"id": "auto_okuro_madrid", "match": "Okuro\\ Madrid", "tipo": "Gasto", "categoria": "Citas y pareja", "ambito": null, "nota": "aprendida de la corrección #1827"}
+- {"id": "auto_tradingview", "match": "TradingView", "tipo": "Gasto", "categoria": "Herramientas de trabajo", "ambito": "Trabajo", "nota": "aprendida de la corrección #1847"}
 - {"id": "auto_cafe_del_art", "match": "CAFE\\ DEL\\ ART", "tipo": "Gasto", "categoria": "Citas y pareja", "ambito": null, "nota": "aprendida de la corrección #1799"}
 - {"id": "auto_vi_to_be", "match": "Vi\\ To\\ Be", "tipo": "Gasto", "categoria": "Café", "ambito": null, "nota": "aprendida de la corrección #1684"}
 - {"id": "auto_app_crtm", "match": "APP\\ CRTM", "tipo": "Gasto", "categoria": "Transporte público", "ambito": null, "nota": "aprendida de la corrección #1804"}

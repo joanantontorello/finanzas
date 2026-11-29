@@ -896,20 +896,33 @@ function renderPresupuesto(sinConfig) {
   const presTotal = gGasto.reduce((t, g) => t + (+B.grupos[g.nombre] || 0), 0);
   PRES_MEDIANA = medianaIngresos(mesHoy);
   const gastGrupos = a.ess + a.noess + a.imp + a.otros;  // lo gastado en los grupos del presupuesto (como las barras)
-  const K = kpisVersion(vig), disp = presTotal - gastGrupos;
+  // cargos programados del mes que aún no han pasado (cuota de autónomos, plazos de Hacienda): ya están comprometidos
+  const grupoDe = s => ((D.grupos || []).find(z => (z.sub || []).includes(s)) || {}).nombre;
+  const bloqueDe = s => { const g = (D.grupos || []).find(z => z.nombre === grupoDe(s)), e = g ? g.esencial : 'impuestos'; return e === true ? 'ess' : e === false ? 'noess' : e === 'impuestos' ? 'imp' : 'otros'; };
+  const pend = presMes >= mesHoy ? (D.avisos_saldo || []).flatMap(x => x.previstos || []).filter(x => x.fecha.slice(0, 7) === presMes) : [];
+  const pendB = { ess: 0, noess: 0, imp: 0, otros: 0 }; pend.forEach(x => { pendB[bloqueDe(x.categoria)] += x.importe; });
+  const pendTot = pend.reduce((t, x) => t + x.importe, 0), ddmm = f => f.slice(8, 10) + '/' + f.slice(5, 7);
+  const pendTxt = b => pend.filter(x => !b || bloqueDe(x.categoria) === b).map(x => `${x.concepto.toLowerCase()} ${fmt2(x.importe)} el ${ddmm(x.fecha)}`).join(', ');
+  const K = kpisVersion(vig), disp = presTotal - gastGrupos - pendTot;
   const dia = (() => { if (presMes !== mesHoy || disp <= 0) return ''; const dias = new Date(hoy0.getFullYear(), hoy0.getMonth() + 1, 0).getDate() - hoy0.getDate() + 1; return ` · ${fmt(disp / dias)}/día`; })();
-  // lo real del mes, debajo de cada cifra; si te pasas, una etiqueta roja con cuánto
-  const gast = (r, pl) => `gastado ${fmt(r)}` + (r - pl >= 0.5 ? ` <span class="tmal">+${fmt(r - pl)}</span>` : '');
-  const ahorroReal = a.ingresos - gastGrupos - a.inv;
+  // lo real del mes, debajo de cada cifra (y lo que falta por cargar); si te pasas, una etiqueta roja con cuánto
+  const gast = (r, pl, pe = 0) => `gastado ${fmt(r)}` + (pe >= 0.5 ? ` · faltan ${fmt(pe)}` : '') + (r + pe - pl >= 0.5 ? ` <span class="tmal">+${fmt(r + pe - pl)}</span>` : '');
+  const ahorroReal = a.ingresos - gastGrupos - a.inv, ahorroFin = ahorroReal - pendTot, vsPlan = ahorroFin - K.ahorro;
+  const compensa = [['esenciales', K.ess, a.ess, pendB.ess], ['no esenciales', K.noess, a.noess, pendB.noess], ['impuestos', K.imp, a.imp, pendB.imp], ['otros', K.otros, a.otros, pendB.otros]]
+    .filter(([, pl, r, pe]) => Math.abs(pl - r - pe) >= 0.5).map(([n, pl, r, pe]) => `${n}, ${pl - r - pe >= 0 ? 'te sobran ' + fmt(pl - r - pe) : 'te pasas ' + fmt(r + pe - pl)}`).join('; ');
   const t = [  // fórmula del presupuesto: ingresos = esenciales + no esenciales + otros + inversión + para ahorrar
     ['Ingresos al mes', K.ing, 'yellow', `ingresado ${fmt(a.ingresos)}${K.mediana ? ' · mediana' : ''}`, K.mediana ? 'No has puesto ingresos en este presupuesto: se usa la mediana de los últimos 6 meses cerrados. Debajo, lo ingresado este mes' : 'Los ingresos que pusiste en el presupuesto y, debajo, lo ingresado este mes'],
-    ['Esenciales', K.ess, 'blue', gast(a.ess, K.ess), 'Presupuesto de gastos esenciales del mes y, debajo, lo gastado'],
-    ['No esenciales', K.noess, 'orange', gast(a.noess, K.noess), 'Presupuesto de gastos no esenciales del mes y, debajo, lo gastado'],
-    ['Impuestos', K.imp, 'pink', gast(a.imp, K.imp), 'Cuota de autónomos, IRPF e IVA y plazos de deuda con Hacienda: presupuesto y, debajo, lo pagado'],
-    ['Otros', K.otros, 'gray', gast(a.otros, K.otros), 'Grupos fuera de esencial / no esencial (Otros…): presupuesto y, debajo, lo gastado'],
+    ['Esenciales', K.ess, 'blue', gast(a.ess, K.ess, pendB.ess), 'Presupuesto de gastos esenciales del mes y, debajo, lo gastado'],
+    ['No esenciales', K.noess, 'orange', gast(a.noess, K.noess, pendB.noess), 'Presupuesto de gastos no esenciales del mes y, debajo, lo gastado'],
+    ['Impuestos', K.imp, 'pink', gast(a.imp, K.imp, pendB.imp), 'Cuota de autónomos, IRPF e IVA y plazos de deuda con Hacienda: presupuesto y, debajo, lo pagado' + (pendB.imp >= 0.5 ? ` y lo que falta por cargar este mes (${pendTxt('imp')})` : '')],
+    ['Otros', K.otros, 'var(--s9)', gast(a.otros, K.otros, pendB.otros), 'Grupos fuera de esencial / no esencial (Otros…): presupuesto y, debajo, lo gastado'],
     ['Inversión', K.inv, 'violet', `invertido ${fmt(a.inv)}${K.inv ? ' · ' + Math.round(a.inv / K.inv * 100) + ' %' : ''}`, 'Inversión objetivo del mes y, debajo, lo invertido'],
-    ['Para ahorrar', K.ahorro, K.ahorro >= 0 ? 'aqua' : 'orange', `llevas ${fmt(ahorroReal)}`, 'Arriba, lo que el presupuesto deja para ahorrar: ingresos − gastos − inversión previstos. Debajo, lo que llevas de verdad este mes: ingresado − gastado − invertido (sin contar reembolsos sueltos) (a principio de mes sale alto porque el sueldo ya ha entrado y aún quedan gastos)'],
-    ['Disponible para gastar', disp, disp >= 0 ? 'aqua' : 'orange', `de ${fmt(presTotal)}${dia}`, 'Lo que te queda del presupuesto de gastos del mes: presupuesto menos lo gastado en sus grupos (lo mismo que suman las barras; los reembolsos sueltos no cuentan)' + (dia ? ', y cuánto toca al día los días que quedan' : '')],
+    ['Para ahorrar', K.ahorro, 'var(--s10)', `llevas ${fmt(ahorroReal)}` + (presMes <= mesHoy && vsPlan <= -0.5 ? ` <span class="tmal">−${fmt(-vsPlan)}</span>` : ''),
+      'Arriba, lo que el presupuesto deja para ahorrar: ingresos − gastos − inversión previstos. En negativo quiere decir que el presupuesto gasta e invierte más de lo que ingresas, y esa diferencia sale de tus ahorros. Debajo, lo que llevas de verdad: ingresado − gastado − invertido. Si lo de abajo queda por encima de lo de arriba, vas mejor de lo previsto; si queda por debajo, sale en rojo cuánto (a principio de mes sale alto porque el sueldo ya ha entrado y aún quedan gastos).'
+      + (presMes <= mesHoy ? ` Ahora: ${pendTot >= 0.5 ? `con lo que falta por cargar (${fmt(pendTot)}) cerrarías en ${fmt(ahorroFin)}, ` : ''}${Math.abs(vsPlan) < 0.5 ? 'justo lo previsto' : `${fmt(Math.abs(vsPlan))} ${vsPlan >= 0 ? 'mejor' : 'peor'} de lo previsto`}.` : '')],
+    ['Disponible para gastar', disp, 'aqua', `de ${fmt(presTotal)}` + (pendTot >= 0.5 ? ` · ${fmt(pendTot)} por cargar` : '') + dia,
+      `Lo que te queda del presupuesto de gastos del mes, todos los bloques juntos: lo que te pasas en uno se compensa con lo que te sobra en otro. Presupuesto ${fmt(presTotal)} − gastado ${fmt(gastGrupos)}` + (pendTot >= 0.5 ? ` − lo que falta por cargar este mes ${fmt(pendTot)} (${pendTxt()})` : '') + ` = ${fmt(disp)}.`
+      + (compensa ? ` Por bloques: ${compensa}.` : '') + ' La inversión va aparte (no entra aquí). Los reembolsos sueltos no cuentan.' + (dia ? ' Debajo, cuánto toca al día los días que quedan.' : '')],
   ];
   $('tilesPres').innerHTML = t.map(([l, v, c, sub, desc]) => tileHTML(l, v, c, desc, periodo).replace(/<\/div>$/, `<div class="sub">${sub}</div></div>`)).join(''); hoverTips($('tilesPres'));
   const ritmo = presMes < mesHoy ? 1 : presMes > mesHoy ? 0 : hoy0.getDate() / new Date(hoy0.getFullYear(), hoy0.getMonth() + 1, 0).getDate();
@@ -924,11 +937,12 @@ function renderPresupuesto(sinConfig) {
   $('bloques').innerHTML = barraInv + gGasto.filter(g => (+B.grupos[g.nombre] || 0) || Math.abs(a.grupos[g.nombre] || 0) >= 0.5).map(g => {  // sin presupuesto ni gasto, no se pinta
     const pres = +B.grupos[g.nombre] || 0, gs = a.grupos[g.nombre] || 0, p = pres ? gs / pres : (gs > 0 ? 2 : 0);
     const pasado = gs - pres >= 0.5, col = pasado ? 'var(--s8)' : p > .8 ? 'var(--s4)' : 'var(--s3)';
+    const pg = pend.filter(x => grupoDe(x.categoria) === g.nombre).reduce((t, x) => t + x.importe, 0);  // cargos del mes que aún no han pasado
     const top = g.sub.filter(c => a.cats[c]).sort((x, y) => a.cats[y] - a.cats[x]).slice(0, 4).map(c => `${c.toLowerCase()} ${fmt(a.cats[c])}`).join(' · ');
     const tip = `${esc(g.nombre)}|${top ? top.split(' · ').join('<br>') : 'Sin gasto en el periodo'}`.replace(/"/g, '&quot;');
     return `<div style="margin:8px 0 14px"><div class="hl"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px"><b style="display:flex;align-items:center;min-width:0"><i class="gsq" style="background:${colorGrupo(g.nombre) || 'var(--s9)'}"></i>${g.nombre}</b><span style="white-space:nowrap"><b>${fmt(gs)}</b> <span class="muted">de ${fmt(pres)}</span></span></div>
       <div class="track" data-tip="${tip}" style="position:relative;height:12px;background:color-mix(in srgb, ${col} 28%, var(--surface-2));border-radius:4px;overflow:hidden;margin:5px 0"><div data-tip="${tip}" style="height:100%;width:${Math.min(100, p * 100)}%;background:${col};border-radius:4px"></div>${ritmo > 0 && ritmo < 0.995 ? `<div data-tip="${tip}" style="position:absolute;top:0;bottom:0;left:calc(${ritmo * 100}% - 1px);width:2px;background:var(--text)"></div>` : ''}</div>
-      <div class="muted" style="font-size:12px">${pasado ? '<span style="color:var(--s8)">Pasado en ' + fmt(gs - pres) + '</span>' : gs >= pres - 0.5 && pres ? 'Justo en el límite' : 'Quedan ' + fmt(pres - gs)}</div></div>${subBarras(g, B, a, pres, gs)}</div>`;
+      <div class="muted" style="font-size:12px">${pasado ? '<span style="color:var(--s8)">Pasado en ' + fmt(gs - pres) + '</span>' : gs >= pres - 0.5 && pres ? 'Justo en el límite' : 'Quedan ' + fmt(pres - gs)}${pg >= 0.5 ? ` · ${fmt(pg)} aún por cargar` : ''}</div></div>${subBarras(g, B, a, pres, gs)}</div>`;
   }).join(''); hoverTips($('bloques'));
   // metas: el progreso puede ser manual o salir solo del saldo de una cuenta (o de todas). Si varias metas
   // tiran de la misma fuente, se llenan en orden: la primera hasta su objetivo y lo que sobra pasa a la siguiente.

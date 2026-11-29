@@ -209,7 +209,8 @@ def main():
                 for x in d.get("_plazos", []):
                     f = date.fromisoformat(x["fecha"])
                     if hasta < f <= tope:
-                        previstos.append({"concepto": "Plazo " + d["nombre"].split("(")[0].strip(), "fecha": x["fecha"], "importe": r2(x["importe"])})
+                        previstos.append({"concepto": "Plazo " + d["nombre"].split("(")[0].strip(), "fecha": x["fecha"], "importe": r2(x["importe"]),
+                                          "categoria": d.get("categoria") or "Deuda Hacienda"})
         for sub in cfg.get("recurrentes") or []:
             ult = con.execute("SELECT fecha, importe FROM movimientos WHERE cuenta=? AND categoria=? AND importe<0 ORDER BY fecha DESC LIMIT 1", (cta, sub)).fetchone()
             if not ult or (hoy_d - date.fromisoformat(ult["fecha"])).days > 62:  # ya no se cobra
@@ -217,7 +218,7 @@ def main():
             f = mes_mas(date.fromisoformat(ult["fecha"]))
             while f <= tope:
                 if f > hasta:
-                    previstos.append({"concepto": sub, "fecha": f.isoformat(), "importe": r2(-ult["importe"])})
+                    previstos.append({"concepto": sub, "fecha": f.isoformat(), "importe": r2(-ult["importe"]), "categoria": sub})
                 f = mes_mas(f)
         previstos.sort(key=lambda x: x["fecha"])
         necesario = r2(sum(x["importe"] for x in previstos))

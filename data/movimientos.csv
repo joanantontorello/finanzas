@@ -1841,7 +1841,7 @@ fecha,cuenta,concepto,importe,tu_parte,tipo,grupo,subcategoria,ambito,estado
 2026-11-24,Trade Republic,"[Operar] Sell trade US1921085049 COEUR MINING INC., quantity: 78.469838",798.22,798.22,Inversion,Inversiones,Acciones,Personal,auto
 2026-11-25,Conjunta,[Card Payment] Ahorra Mas,-3.53,-1.76,Gasto,Otros,Imprevistos,Personal,auto
 2026-11-25,Revolut,[Topup] Money added via BIZUM · Ref: Sin concepto,13.0,13.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
-2026-11-25,Revolut,[Topup] Money added via BIZUM · Ref: Pago error Amazon,14.24,14.24,Reembolso,Ocio y vida social,Compras impulsivas,Personal,revisado
+2026-11-25,Revolut,[Topup] Money added via BIZUM · Ref: Pago error Amazon,14.24,14.24,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
 2026-11-25,Trade Republic,[Transacción con tarjeta] MPASS,-0.5,-0.5,Gasto,Transporte,BiciMAD,Personal,auto
 2026-11-26,Conjunta,[Card Payment] Carrefour,-2.9,-1.45,Gasto,Vivienda y suministros,Supermercado,Personal,auto
 2026-11-26,Trade Republic,[Transacción con tarjeta] TradingView1*Product,-152.46,-152.46,Gasto,,,Personal,pendiente
@@ -1850,6 +1850,6 @@ fecha,cuenta,concepto,importe,tu_parte,tipo,grupo,subcategoria,ambito,estado
 2026-11-27,Trade Republic,[Recibos domiciliados] Sepa Direct Debit transfer to DIGI SPAIN TELECOM SA (ES9521008674140200010616),-10.0,-5.0,Gasto,Vivienda y suministros,Internet y teléfono,Personal,auto
 2026-11-27,Trade Republic,[Transacción con tarjeta] SumUp *Julian Gimenez de,-70.0,-70.0,Gasto,Salud y deporte,Psicología,Personal,auto
 2026-11-27,Trade Republic,[Transferencia] Outgoing transfer for Kateryna Soltuchenko (ES2615860001472321062211),-115.0,-115.0,Gasto,Otros,Ajustes con Kate,Personal,pendiente
-2026-11-28,Trade Republic,[Transacción con tarjeta] WWW.AMAZON*YI6055S55,-14.24,-14.24,Gasto,Ocio y vida social,Compras impulsivas,Personal,auto
+2026-11-28,Trade Republic,[Transacción con tarjeta] WWW.AMAZON*YI6055S55,-14.24,-14.24,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
 2026-11-28,Trade Republic,[Transacción con tarjeta] MPASS,-1.0,-1.0,Gasto,Transporte,BiciMAD,Personal,auto
 2026-11-28,Trade Republic,[Transacción con tarjeta] MC DONALDS SANTS ESTACIO,-15.81,-15.81,Gasto,Ocio y vida social,Restaurantes,Personal,auto

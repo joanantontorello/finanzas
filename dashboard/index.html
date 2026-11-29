@@ -1964,10 +1964,10 @@ function abrirMultiActivo(btn) {
 }
 
 // ---- logos: bancos y activos (el icono lo sirve el servicio de favicons de Google a partir del dominio)
-const LOGO = d => `https://www.google.com/s2/favicons?domain=${d}&sz=64`;
+const LOGO = d => d.includes('/') ? d : `https://www.google.com/s2/favicons?domain=${d}&sz=64`;  // 'logos/x.png' = logo guardado en el dashboard
 const BANCO = { 'Revolut': 'revolut.com', 'Conjunta': 'revolut.com', 'BBVA': 'bbva.es', 'Trade Republic': 'traderepublic.com' };
 // ISIN → [nombre, dominio]. Si compras un valor nuevo, añádelo aquí.
-const ACTIVOS = { CA6445351068: ['New Gold', 'newgold.com'], US0231351067: ['Amazon', 'amazon.com'], US1921085049: ['Coeur Mining', 'coeur.com'], US30303M1027: ['Meta', 'meta.com'],
+const ACTIVOS = { CA6445351068: ['New Gold', 'newgold.com'], US0231351067: ['Amazon', 'amazon.com'], US1921085049: ['Coeur Mining', 'coeur.com'], US30303M1027: ['Meta', 'meta.com'], US02079K3059: ['Alphabet (Google)', 'google.com'], US8740391003: ['TSMC', 'logos/tsmc.png'],
   US4581401001: ['Intel', 'intel.com'], US5801351017: ["McDonald's", 'mcdonalds.com'], US67066G1040: ['NVIDIA', 'nvidia.com'], XF000BTC0017: ['Bitcoin', 'bitcoin.org'], XF000ETH0019: ['Ethereum', 'ethereum.org'],
   IE00BK5BQT80: ['Vanguard FTSE All-World', 'vanguard.com'], LU1681045370: ['Amundi MSCI Emerging Markets', 'amundi.com'], LU0290358497: ['Xtrackers EUR Overnight Rate', 'xtrackers.com'] };
 function logoImg(dom, nombre, cls) {

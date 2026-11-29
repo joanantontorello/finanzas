@@ -1254,8 +1254,8 @@ function init() {
   $('avisos').onclick = e => { const l = e.target.closest('a[data-view]'); if (l) { e.preventDefault(); showView(l.dataset.view); } };
   const years = [...new Set(D.movimientos.map(m => m.mes.slice(0,4)))].sort();
   state.year = years[years.length-1];
-  $('years').innerHTML = years.map(y => `<button data-v="${y}" class="${y===state.year?'on':''}">${y}</button>`).join('');
-  $('years').onclick = e => { if (e.target.dataset.v) { state.year = e.target.dataset.v; seg('years', state.year); setPeriodo('anio'); } };
+  $('years').innerHTML = years.map(y => `<button data-v="${y}" class="${y===state.year?'on':''}">${y}</button>`).join('') + `<button data-v="max" title="Todo: desde lo primero que hay hasta hoy">Máximo</button>`;
+  $('years').onclick = e => { if (e.target.dataset.v) { state.year = e.target.dataset.v; seg('years', state.year); const q = $('quick').querySelector('[data-q="anio"]'); if (q) q.textContent = state.year === 'max' ? 'Todo' : 'Año'; setPeriodo('anio'); } };
   $('quick').onclick = e => { if (e.target.dataset.q) setPeriodo(e.target.dataset.q); };
   $('desde').onchange = e => { state.desde = e.target.value; if (state.hasta < state.desde) state.hasta = state.desde; seg('quick', ''); render(); };
   $('hasta').onchange = e => { state.hasta = e.target.value; if (state.hasta < state.desde) state.desde = state.hasta; seg('quick', ''); render(); };
@@ -1298,7 +1298,8 @@ function showView(v) {
 let anchoVentana = innerWidth, rzT;
 addEventListener('resize', () => { if (innerWidth === anchoVentana) return; anchoVentana = innerWidth; clearTimeout(rzT); rzT = setTimeout(() => D && render(), 200); });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[tabindex="0"]:not(button):not(input):not(select)')) { e.preventDefault(); e.target.click(); } });
-function mesesAnio() { return [...new Set(D.movimientos.filter(m => m.mes.startsWith(state.year) && m.tipo !== 'Traspaso').map(m => m.mes))].sort(); }
+const enAnio = mes => state.year === 'max' || mes.startsWith(state.year);  // «Máximo» = todos los meses
+function mesesAnio() { return [...new Set(D.movimientos.filter(m => enAnio(m.mes) && m.tipo !== 'Traspaso').map(m => m.mes))].sort(); }
 function setPeriodo(q) {
   const ms = mesesAnio();
   if (q === 'anio') { state.desde = ms[0]; state.hasta = ms[ms.length-1]; }
@@ -1336,7 +1337,7 @@ function periodoLabel() { return state.desde === state.hasta ? mesLargo(state.de
 function render() {
   $('desde').innerHTML = mesesAnio().map(m => `<option value="${m}" ${m===state.desde?'selected':''}>${mesLabel(m)}</option>`).join('');
   $('hasta').innerHTML = mesesAnio().map(m => `<option value="${m}" ${m===state.hasta?'selected':''}>${mesLabel(m)}</option>`).join('');
-  const rowsY = base(m => m.mes.startsWith(state.year));
+  const rowsY = base(m => enAnio(m.mes));
   const meses = mesesAnio();
   const porMes = meses.map(mes => ({ mes, ...agg(rowsY.filter(m => m.mes === mes)) }));
   const rowsP = rowsY.filter(enPeriodo);
@@ -1344,8 +1345,8 @@ function render() {
   const n = Math.max(new Set(rowsP.map(m => m.mes)).size, 1);
   const periodo = periodoLabel();
 
-  const prevY = String(+state.year - 1);
-  const prevRows = base(m => m.mes.startsWith(prevY));
+  const prevY = state.year === 'max' ? null : String(+state.year - 1);  // con «Máximo» no hay año anterior con el que comparar
+  const prevRows = prevY ? base(m => m.mes.startsWith(prevY)) : [];
   const prevN = new Set(prevRows.map(m => m.mes)).size;
   const prev = prevN ? agg(prevRows) : null;
   const delta = (cur, key) => { if (!prev) return ''; const p = prev[key]/prevN, c = cur/n; if (!p) return ''; const d = (c-p)/Math.abs(p); return `<span class="${(key==='gasto'? d<0 : d>0)?'up':'down'}">${d>0?'+':''}${Math.round(d*100)} % vs media ${prevY}</span>`; };
@@ -1571,7 +1572,7 @@ function barChart(el, pm, series, opts) {
   hoverTips(el);
 }
 function chartMeses(pm) {
-  $('mesesTitle').textContent = 'Por mes · ' + state.year;
+  $('mesesTitle').textContent = 'Por mes · ' + (state.year === 'max' ? 'todo' : state.year);
   barChart($('chartMeses'), pm, [{key:'ingresos', color:'var(--s1)', label:'Ingresos'}, {key:'gasto', color:'var(--s2)', label:'Gasto neto'}, {key:'inv', color:'var(--s7)', label:'Invertido'}], {});
 }
 function chartBeneficio(pm) {
@@ -1630,7 +1631,7 @@ function renderEvo() {
   const etiqueta = !sel.length ? 'todo el gasto neto' : sel.length <= 3 ? nombre.join(' + ') : `${sel.length} categorías`;
   $('evoCat').textContent = etiqueta; $('evoCat').title = nombre.join(' + ');
   const meses = mesesAnio();
-  const rowsY = base(m => m.mes.startsWith(state.year) && (m.tipo === 'Gasto' || m.tipo === 'Reembolso') && (!sel.length || sel.some(c => matchCat(m, c))));
+  const rowsY = base(m => enAnio(m.mes) && (m.tipo === 'Gasto' || m.tipo === 'Reembolso') && (!sel.length || sel.some(c => matchCat(m, c))));
   const pm = meses.map(mes => ({ mes, v: -rowsY.filter(m => m.mes === mes).reduce((a, m) => a + m.mio, 0) }));
   const enP = pm.filter(enPeriodo); const media = enP.length ? enP.reduce((a,p) => a + p.v, 0)/enP.length : 0;
   const tot = enP.reduce((a,p) => a + p.v, 0);
@@ -1725,7 +1726,7 @@ function renderConjunta() {
   $('conjTitle').textContent = 'Cuenta conjunta' + (D.perfil && D.perfil.pareja_nombre ? ' con ' + D.perfil.pareja_nombre : '');
   const c = D.conjunta;
   if (!c || !c.gasto_total) { $('conjunta').innerHTML = '<span class="muted">Sin datos</span>'; return; }
-  const meses = Object.entries(c.por_mes).filter(([m]) => m.startsWith(state.year));
+  const meses = Object.entries(c.por_mes).filter(([m]) => enAnio(m));
   $('conjunta').innerHTML = `
     <span>Has aportado tú</span><b>${fmt2(c.aportado_yo)}</b>
     <span>Ha aportado ${PAREJA}</span><b>${fmt2(c.aportado_pareja)}</b>

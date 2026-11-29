@@ -162,6 +162,13 @@
     .rep .r { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "nm pc eu" "tr tr tr"; gap: 6px 12px; }
     .rep .nm { grid-area: nm; } .rep .tr { grid-area: tr; } .rep .pc { grid-area: pc; } .rep .eu { grid-area: eu; }
   }
+  /* filtro por tipo de activo (varios a la vez) y donut del reparto */
+  .repfs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .repf { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: 12.5px; background: var(--surface-2); color: var(--text-3); }
+  .repf i { width: 10px; height: 10px; border-radius: 3px; opacity: .35; } .repf:hover { color: var(--text); }
+  .repf[aria-pressed="true"] { background: var(--surface-3); color: var(--text); } .repf[aria-pressed="true"] i { opacity: 1; }
+  .repdonut { grid-template-columns: 220px minmax(0, 440px); gap: 32px; margin-top: 10px; }
+  @media (max-width: 1100px) { .repdonut { grid-template-columns: 1fr; } .repdonut > div:first-child { max-width: 260px; width: 100%; margin: 0 auto; } }
   .cats .num { text-align: right; font-variant-numeric: tabular-nums; }
   .pattools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; } .pattools .legend { margin: 0; }
   .patbtns { display: inline-flex; gap: 4px; } .patbtns button { border: 0; border-radius: 8px; padding: 5px 10px; min-width: 32px; cursor: pointer; font: inherit; font-size: 12.5px; background: var(--surface-2); color: var(--text-2); }
@@ -511,8 +518,9 @@
       <div class="card mt">
         <h2>Reparto de la cartera</h2>
         <div class="hint" id="repHint">Qué parte de tu cartera está en cada activo, según su valor de mercado de hoy.</div>
-        <div class="legend" id="repLegend"></div>
+        <div class="pattools"><div class="repfs" id="repFiltro" role="group" aria-label="Filtrar por tipo de activo"></div><span class="patbtns"><span class="patseg" id="repModo" role="group" aria-label="Ver como"><button data-rm="lista" aria-pressed="true">Lista</button><button data-rm="donut" aria-pressed="false">Donut</button></span></span></div>
         <div class="rep" id="repCartera"></div>
+        <div class="donut repdonut" id="repDonutBox" style="display:none"><div id="repDonut"></div><div class="dl" id="repDonutLegend"></div></div>
       </div>
       <div class="card mt">
         <h2>Operaciones de <button class="selbtn" id="invAct" aria-haspopup="listbox" aria-label="Filtrar por activo"></button> <span class="muted" id="invOpsRes" style="font-size:12px;font-weight:400"></span></h2>
@@ -1574,7 +1582,7 @@ function donut(el, legendEl, items, onClick, colorFn, centro) {
   // items: [[name, value]] positive only, sorted desc
   const tot = items.reduce((a, it) => a + it[1], 0);
   if (!tot) { el.innerHTML = ''; legendEl.innerHTML = '<p class="muted">Sin datos</p>'; return; }
-  const top = items.slice(0, 7); const otros = items.slice(7).reduce((a, it) => a + it[1], 0);
+  const top = items.slice(0, 7), cola = items.slice(7), otros = cola.reduce((a, it) => a + it[1], 0);
   if (otros > 0) top.push(['Resto', otros]);
   const col = (name, i) => name === 'Resto' ? 'var(--s9)' : (colorFn && colorFn(name)) || SERIES[i % SERIES.length];
   const R = 80, r = 52, C = 90; let a0 = -Math.PI/2, s = `<svg viewBox="0 0 180 180" role="img" aria-label="Reparto: ${top.map(it => it[0] + ' ' + Math.round(it[1]/tot*100) + ' %').join(', ')}">`;
@@ -1582,7 +1590,7 @@ function donut(el, legendEl, items, onClick, colorFn, centro) {
     const frac = it[1]/tot, a1 = a0 + frac*2*Math.PI, big = frac > .5 ? 1 : 0;
     const p = (ang, rad) => [C + rad*Math.cos(ang), C + rad*Math.sin(ang)];
     const [x0,y0] = p(a0,R), [x1,y1] = p(a1,R), [x2,y2] = p(a1,r), [x3,y3] = p(a0,r);
-    s += `<path class="bar" data-s="${it[0]}" data-tip="${it[0]}|${fmt2(it[1])} · ${Math.round(frac*100)} %" d="M${x0},${y0} A${R},${R} 0 ${big} 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 ${big} 0 ${x3},${y3} Z" fill="${col(it[0], i)}" stroke="var(--surface)" stroke-width="2"/>`;
+    s += `<path class="bar" data-s="${it[0]}" data-tip="${it[0]}|${fmt2(it[1])} · ${Math.round(frac*100)} %${it[0] === 'Resto' && cola.length ? '<br>' + cola.map(c => c[0]).join(', ') : ''}" d="M${x0},${y0} A${R},${R} 0 ${big} 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 ${big} 0 ${x3},${y3} Z" fill="${col(it[0], i)}" stroke="var(--surface)" stroke-width="2"/>`;
     a0 = a1;
   });
   s += `<text x="${C}" y="${C-4}" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--text)">${fmt(tot)}</text><text x="${C}" y="${C+12}" text-anchor="middle" class="axis">${centro || 'total'}</text></svg>`;
@@ -1665,29 +1673,51 @@ function renderInversiones(pm, sel, periodo, rowsP) {
   $('tbodyInv').innerHTML = ops.map(m => { const a = activo(m), col = colInv(m.categoria || 'Sin categoría');
     return `<tr><td>${m.fecha}</td><td class="n ${m.importe>0?'pos':''}">${fmt2(m.importe)}</td><td><span class="pill" style="background:color-mix(in srgb, ${col} 24%, transparent);color:var(--text)">${m.categoria || '–'}</span></td><td title="${m.concepto.replace(/"/g,'&quot;')}"><div class="act">${logoImg(a.dom, a.nombre)}<div><b>${a.nombre}</b><small>${a.detalle}</small></div></div></td></tr>`; }).join('') || '<tr><td colspan="4" class="muted">Sin operaciones en el periodo</td></tr>';
 }
-// reparto de la cartera por activo, a valor de mercado de hoy (no depende de los filtros); color = tipo de activo
+// reparto de la cartera por activo, a valor de mercado de hoy (no depende de los filtros de arriba): en lista o en donut,
+// con filtro por tipo de activo (varios a la vez). El color dice el tipo de activo y el tono, cada activo (no cambia al filtrar)
+const REP = { modo: 'lista', off: new Set() };  // off = tipos de activo que no se ven
+try { const v = JSON.parse(localStorage.getItem('repCartera') || 'null'); if (v) { REP.modo = v.modo === 'donut' ? 'donut' : 'lista'; REP.off = new Set(v.off || []); } } catch (e) {}
+function repGuardar() { try { localStorage.setItem('repCartera', JSON.stringify({ modo: REP.modo, off: [...REP.off] })); } catch (e) {} }
+const TONOS = [[0, ''], [30, '#fff'], [30, '#000'], [50, '#fff'], [45, '#000'], [15, '#fff'], [15, '#000'], [65, '#fff']];
+const tono = (base, k) => { const [p, w] = TONOS[k % TONOS.length]; return p ? `color-mix(in oklab, ${base}, ${w} ${p}%)` : base; };
 function renderReparto(colInv) {
   const P0 = D.estados && D.estados.patrimonio, el = $('repCartera');
   const pos = ((P0 && P0.posiciones) || []).filter(x => x.valor > 0);
-  if (!pos.length) { el.innerHTML = '<p class="muted">Sin datos</p>'; $('repLegend').innerHTML = ''; return; }
+  if (!pos.length) { el.innerHTML = '<p class="muted">Sin datos</p>'; $('repFiltro').innerHTML = ''; $('repDonutBox').style.display = 'none'; return; }
   const V = P0.velas || [], ult = V[V.length - 1] || {}, dia = P0.diario || [];
-  const sumPos = pos.reduce((a, x) => a + x.valor, 0), resto = (ult.inversiones || sumPos) - sumPos, tot = sumPos + (resto > 1 ? resto : 0);
+  const sumPos = pos.reduce((a, x) => a + x.valor, 0), resto = (ult.inversiones || sumPos) - sumPos, totAll = sumPos + (resto > 1 ? resto : 0);
   const clase = {};  // ISIN -> tipo de activo, sacado de sus operaciones
   D.movimientos.forEach(m => { if (m.tipo !== 'Inversion' || !m.categoria) return; const i = (m.concepto.match(/\b([A-Z]{2}[A-Z0-9]{9}\d)\b/) || [])[1]; if (i) clase[i] = m.categoria; });
   const cls = isin => clase[isin] || (/^XF/.test(isin) ? 'Criptomonedas' : /^(IE|LU)/.test(isin) ? 'Fondos indexados y ETF' : 'Acciones');
-  const pct = v => (v / tot * 100).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
   const filas = pos.map(x => ({ nombre: (ACTIVOS[x.isin] || [])[0] || x.ticker || x.isin, dom: (ACTIVOS[x.isin] || [])[1], v: x.valor, ap: x.aportado, c: cls(x.isin) }));
-  if (resto > 1) filas.push({ nombre: 'Sin valorar (a coste)', dom: null, v: resto, ap: resto, c: null });
   filas.sort((a, b) => b.v - a.v);
-  $('repLegend').innerHTML = [...new Set(filas.map(x => x.c).filter(Boolean))].map(c => `<span><i style="background:${colInv(c)}"></i>${c}</span>`).join('');
+  const k = {}; filas.forEach(x => { k[x.c] = k[x.c] || 0; x.col = tono(colInv(x.c), k[x.c]++); });
+  if (resto > 1) filas.push({ nombre: 'Sin valorar (a coste)', dom: null, v: resto, ap: resto, c: null, col: 'var(--s9)' });
+  const tipos = [...new Set(filas.map(x => x.c).filter(Boolean))].sort();
+  if (tipos.every(t => REP.off.has(t))) REP.off.clear();  // nunca todo apagado
+  const filtrado = tipos.some(t => REP.off.has(t)), vis = filas.filter(x => x.c ? !REP.off.has(x.c) : !filtrado);
+  const tot = vis.reduce((a, x) => a + x.v, 0) || 1;
+  const p1 = (v, t) => (v / t * 100).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
+  $('repFiltro').innerHTML = tipos.map(t => `<button class="repf" data-c="${t}" aria-pressed="${!REP.off.has(t)}"><i style="background:${colInv(t)}"></i>${t}</button>`).join('');
+  $('repFiltro').onclick = e => { const b = e.target.closest('button[data-c]'); if (!b) return; const t = b.dataset.c; if (REP.off.has(t)) REP.off.delete(t); else REP.off.add(t); repGuardar(); renderReparto(colInv); };
+  $('repModo').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rm === REP.modo)));
+  $('repModo').onclick = e => { const b = e.target.closest('button[data-rm]'); if (!b) return; REP.modo = b.dataset.rm; repGuardar(); renderReparto(colInv); };
   const f = dia.length ? dia[dia.length - 1][0].split('-').reverse().join('/') : null;
-  $('repHint').textContent = `Qué parte de tu cartera (${fmt(tot)}${f ? ' a ' + f : ''}) está en cada activo, según su valor de mercado. Es la foto de hoy: no cambia con los filtros de arriba. Pasa el ratón por un activo para ver lo aportado y lo que gana o pierde.`;
-  el.innerHTML = filas.map(x => {
+  $('repHint').textContent = `Qué parte de tu cartera (${fmt(totAll)}${f ? ' a ' + f : ''}) está en cada activo, según su valor de mercado. Es la foto de hoy: no cambia con los filtros de arriba. Pulsa un tipo de activo para quitarlo o volver a ponerlo (puedes dejar uno o varios); los porcentajes son sobre lo que tengas seleccionado. El color dice el tipo de activo y el tono, cada activo.`;
+  const lista = REP.modo !== 'donut';
+  el.style.display = lista ? '' : 'none'; $('repDonutBox').style.display = lista ? 'none' : '';
+  if (!lista) {
+    const CORTO = { 'Fondos indexados y ETF': 'fondos y ETF', 'Acciones': 'acciones', 'Criptomonedas': 'cripto' };
+    const selT = tipos.filter(t => !REP.off.has(t)), colN = Object.fromEntries(vis.map(x => [x.nombre, x.col]));
+    donut($('repDonut'), $('repDonutLegend'), vis.map(x => [x.nombre, x.v]), null, n => colN[n], !filtrado ? 'cartera' : selT.length === 1 ? (CORTO[selT[0]] || selT[0].toLowerCase()) : 'seleccionado');
+    return;
+  }
+  el.innerHTML = vis.map(x => {
     const g = x.v - x.ap, gp = x.ap > 0 ? ` (${g >= 0 ? '+' : '−'}${Math.abs(g / x.ap * 100).toFixed(1).replace('.', ',')} %)` : '';
-    const tip = `${x.nombre}|${fmt2(x.v)} · ${pct(x.v)} de la cartera<br>aportado ${fmt2(x.ap)} · ${g >= 0 ? '+' : '−'}${fmt2(Math.abs(g))}${gp}`;
+    const tip = `${x.nombre}|${fmt2(x.v)} · ${p1(x.v, tot)}${filtrado ? ` de lo seleccionado · ${p1(x.v, totAll)} de toda la cartera` : ' de la cartera'}<br>aportado ${fmt2(x.ap)} · ${g >= 0 ? '+' : '−'}${fmt2(Math.abs(g))}${gp}`;
     return `<div class="r" data-tip="${tip.replace(/"/g, '&quot;')}"><div class="nm">${logoImg(x.dom, x.nombre)}<span>${x.nombre}</span></div>`
-      + `<div class="tr"><div class="fl" style="width:${(x.v / tot * 100).toFixed(2)}%;background:${x.c ? colInv(x.c) : 'var(--s9)'}"></div></div>`
-      + `<div class="pc">${pct(x.v)}</div><div class="eu">${fmt(x.v)}</div></div>`;
+      + `<div class="tr"><div class="fl" style="width:${(x.v / tot * 100).toFixed(2)}%;background:${x.col}"></div></div>`
+      + `<div class="pc">${p1(x.v, tot)}</div><div class="eu">${fmt(x.v)}</div></div>`;
   }).join('');
   hoverTips(el);
 }

@@ -148,6 +148,20 @@
   .cats .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cats .name small { color: var(--text-3); margin-left: 4px; }
   .cats .track { height: 14px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
   .cats .fill { height: 100%; background: var(--seq); border-radius: 4px; } .cats .fill.neg { background: var(--s3); }
+  /* reparto de la cartera por activo: nombre, barra sobre el 100 % de la cartera, % y € */
+  .rep { display: grid; gap: 2px; font-size: 13px; }
+  .rep .r { display: grid; grid-template-columns: minmax(0, 220px) minmax(80px, 1fr) 64px 84px; align-items: center; gap: 14px; padding: 5px 8px; border-radius: 8px; }
+  .rep .r:hover { background: var(--surface-2); } .rep .r > * { pointer-events: none; }
+  .rep .nm { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 600; }
+  .rep .nm span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rep .tr { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; } .rep .r:hover .tr { background: var(--surface-3); }
+  .rep .fl { height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; }
+  .rep .pc { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .rep .eu { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) {
+    .rep .r { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "nm pc eu" "tr tr tr"; gap: 6px 12px; }
+    .rep .nm { grid-area: nm; } .rep .tr { grid-area: tr; } .rep .pc { grid-area: pc; } .rep .eu { grid-area: eu; }
+  }
   .cats .num { text-align: right; font-variant-numeric: tabular-nums; }
   .pattools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; } .pattools .legend { margin: 0; }
   .patbtns { display: inline-flex; gap: 4px; } .patbtns button { border: 0; border-radius: 8px; padding: 5px 10px; min-width: 32px; cursor: pointer; font: inherit; font-size: 12.5px; background: var(--surface-2); color: var(--text-2); }
@@ -493,6 +507,12 @@
           <div class="hint">Porcentaje sobre el total aportado en el periodo (no es el valor de mercado).</div>
           <div class="donut"><div id="donutInv"></div><div class="dl" id="donutInvLegend"></div></div>
         </div>
+      </div>
+      <div class="card mt">
+        <h2>Reparto de la cartera</h2>
+        <div class="hint" id="repHint">Qué parte de tu cartera está en cada activo, según su valor de mercado de hoy.</div>
+        <div class="legend" id="repLegend"></div>
+        <div class="rep" id="repCartera"></div>
       </div>
       <div class="card mt">
         <h2>Operaciones de <button class="selbtn" id="invAct" aria-haspopup="listbox" aria-label="Filtrar por activo"></button> <span class="muted" id="invOpsRes" style="font-size:12px;font-weight:400"></span></h2>
@@ -1623,12 +1643,39 @@ function renderInversiones(pm, sel, periodo, rowsP) {
   $('invLegend').innerHTML = series.map(s => `<span data-s="${s.label}"><i style="background:${s.color}"></i>${s.label}</span>`).join('');
   barChart($('chartInv'), pmi, series, {});
   donut($('donutInv'), $('donutInvLegend'), Object.entries(sel.invCats).filter(([c,v]) => v > 0).sort((a,b) => b[1]-a[1]), null, colInv);
+  renderReparto(colInv);
   const sel_ = state.invActs;
   const ops = rowsP.filter(m => m.tipo === 'Inversion' && (!sel_.length || sel_.includes(activo(m).nombre))).sort((a,b) => b.fecha.localeCompare(a.fecha));
   $('invAct').textContent = !sel_.length ? 'todos los activos' : sel_.length <= 3 ? sel_.join(' + ') : sel_.length + ' activos';
   $('invOpsRes').textContent = sel_.length ? `· ${ops.length} ${ops.length === 1 ? 'operación' : 'operaciones'} · ${fmt(-ops.reduce((t, m) => t + m.importe, 0))}` : '';
   $('tbodyInv').innerHTML = ops.map(m => { const a = activo(m), col = colInv(m.categoria || 'Sin categoría');
     return `<tr><td>${m.fecha}</td><td class="n ${m.importe>0?'pos':''}">${fmt2(m.importe)}</td><td><span class="pill" style="background:color-mix(in srgb, ${col} 24%, transparent);color:var(--text)">${m.categoria || '–'}</span></td><td title="${m.concepto.replace(/"/g,'&quot;')}"><div class="act">${logoImg(a.dom, a.nombre)}<div><b>${a.nombre}</b><small>${a.detalle}</small></div></div></td></tr>`; }).join('') || '<tr><td colspan="4" class="muted">Sin operaciones en el periodo</td></tr>';
+}
+// reparto de la cartera por activo, a valor de mercado de hoy (no depende de los filtros); color = tipo de activo
+function renderReparto(colInv) {
+  const P0 = D.estados && D.estados.patrimonio, el = $('repCartera');
+  const pos = ((P0 && P0.posiciones) || []).filter(x => x.valor > 0);
+  if (!pos.length) { el.innerHTML = '<p class="muted">Sin datos</p>'; $('repLegend').innerHTML = ''; return; }
+  const V = P0.velas || [], ult = V[V.length - 1] || {}, dia = P0.diario || [];
+  const sumPos = pos.reduce((a, x) => a + x.valor, 0), resto = (ult.inversiones || sumPos) - sumPos, tot = sumPos + (resto > 1 ? resto : 0);
+  const clase = {};  // ISIN -> tipo de activo, sacado de sus operaciones
+  D.movimientos.forEach(m => { if (m.tipo !== 'Inversion' || !m.categoria) return; const i = (m.concepto.match(/\b([A-Z]{2}[A-Z0-9]{9}\d)\b/) || [])[1]; if (i) clase[i] = m.categoria; });
+  const cls = isin => clase[isin] || (/^XF/.test(isin) ? 'Criptomonedas' : /^(IE|LU)/.test(isin) ? 'Fondos indexados y ETF' : 'Acciones');
+  const pct = v => (v / tot * 100).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
+  const filas = pos.map(x => ({ nombre: (ACTIVOS[x.isin] || [])[0] || x.ticker || x.isin, dom: (ACTIVOS[x.isin] || [])[1], v: x.valor, ap: x.aportado, c: cls(x.isin) }));
+  if (resto > 1) filas.push({ nombre: 'Sin valorar (a coste)', dom: null, v: resto, ap: resto, c: null });
+  filas.sort((a, b) => b.v - a.v);
+  $('repLegend').innerHTML = [...new Set(filas.map(x => x.c).filter(Boolean))].map(c => `<span><i style="background:${colInv(c)}"></i>${c}</span>`).join('');
+  const f = dia.length ? dia[dia.length - 1][0].split('-').reverse().join('/') : null;
+  $('repHint').textContent = `Qué parte de tu cartera (${fmt(tot)}${f ? ' a ' + f : ''}) está en cada activo, según su valor de mercado. Es la foto de hoy: no cambia con los filtros de arriba. Pasa el ratón por un activo para ver lo aportado y lo que gana o pierde.`;
+  el.innerHTML = filas.map(x => {
+    const g = x.v - x.ap, gp = x.ap > 0 ? ` (${g >= 0 ? '+' : '−'}${Math.abs(g / x.ap * 100).toFixed(1).replace('.', ',')} %)` : '';
+    const tip = `${x.nombre}|${fmt2(x.v)} · ${pct(x.v)} de la cartera<br>aportado ${fmt2(x.ap)} · ${g >= 0 ? '+' : '−'}${fmt2(Math.abs(g))}${gp}`;
+    return `<div class="r" data-tip="${tip.replace(/"/g, '&quot;')}"><div class="nm">${logoImg(x.dom, x.nombre)}<span>${x.nombre}</span></div>`
+      + `<div class="tr"><div class="fl" style="width:${(x.v / tot * 100).toFixed(2)}%;background:${x.c ? colInv(x.c) : 'var(--s9)'}"></div></div>`
+      + `<div class="pc">${pct(x.v)}</div><div class="eu">${fmt(x.v)}</div></div>`;
+  }).join('');
+  hoverTips(el);
 }
 function renderConjunta() {
   $('conjTitle').textContent = 'Cuenta conjunta' + (D.perfil && D.perfil.pareja_nombre ? ' con ' + D.perfil.pareja_nombre : '');

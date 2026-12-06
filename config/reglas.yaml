@@ -65,7 +65,7 @@
 - {id: streaming,          match: "Amazon Prime|DISNEY PLUS|Disney Plus|^\\[Card Payment\\] Max$|Netflix|NETFLIX|HBO|Crunchyroll|YouTube|YOUTUBE", tipo: Gasto, categoria: "Streaming de vídeo"}
 - {id: musica,             match: "Spotify|SPOTIFY",                                                                tipo: Gasto, categoria: "Música"}
 - {id: formacion_llados,   match: "LLADOS UNIVERSITY",                                                              tipo: Gasto, categoria: "Mentoría y cursos"}
-- {id: idiomas,            match: "italki|russianincontext",                                                        tipo: Gasto, categoria: "Mentoría y cursos", nota: clases de ruso}
+- {id: idiomas,            match: "italki|russianincontext",                                                        tipo: Gasto, categoria: "Aprender Ruso", nota: clases de ruso}
 - {id: libros,             match: "Casa del Libro|CASA DEL LIBRO|LIBRERIA|Llibreria|LLIBRERIA|Libreria|Kindle|KINDLE|Audible|AUDIBLE", tipo: Gasto, categoria: "Libros"}
 - {id: whop_fidelio,       match: "WHOP\\*FIDELIO|WHOP EU",                                                         tipo: Gasto, categoria: "Herramientas de trabajo", ambito: Trabajo, nota: compras de prueba en Whop}
 - {id: streamyard,         match: "STREAMYARD|StreamYard",                                                          tipo: Gasto, categoria: "Herramientas de trabajo", ambito: Trabajo}
@@ -81,10 +81,8 @@
 - {id: vuelos,             match: "VUELING|Vueling|RYANAIR|Ryanair|IBERIA|Iberia|EASYJET|easyJet|AIR EUROPA|Air Europa|VOLOTEA|Volotea", tipo: Gasto, categoria: "Vuelos"}
 
 # --- aprendidas de las correcciones del dashboard (van antes que las genéricas para ganarles)
-- {"id": "auto_italki", "match": "italki", "tipo": "Gasto", "categoria": "Aprender Ruso", "ambito": null, "nota": "aprendida de la corrección #863"}
-- {"id": "auto_www_russianincontext", "match": "Www\\.russianincontext", "tipo": "Gasto", "categoria": "Aprender Ruso", "ambito": null, "nota": "aprendida de la corrección #875"}
-- {"id": "auto_italki", "match": "italki", "tipo": "Gasto", "categoria": "Aprender Ruso", "ambito": null, "nota": "aprendida de la corrección #863"}
-- {"id": "auto_www_russianincontext", "match": "Www\\.russianincontext", "tipo": "Gasto", "categoria": "Aprender Ruso", "ambito": null, "nota": "aprendida de la corrección #875"}
+- {"id": "auto_mercat_de_la", "match": "Mercat\\ De\\ La", "tipo": "Gasto", "categoria": "Supermercado", "ambito": null, "nota": "aprendida de la corrección #1857"}
+- {"id": "auto_muchas_gracias", "match": "Muchas\\ Gracias", "tipo": "Gasto", "categoria": "Citas y pareja", "ambito": null, "nota": "aprendida de la corrección #1874"}
 - {"id": "auto_okuro_madrid", "match": "Okuro\\ Madrid", "tipo": "Gasto", "categoria": "Citas y pareja", "ambito": null, "nota": "aprendida de la corrección #1827"}
 - {"id": "auto_tradingview", "match": "TradingView", "tipo": "Gasto", "categoria": "Herramientas de trabajo", "ambito": "Trabajo", "nota": "aprendida de la corrección #1847"}
 - {"id": "auto_cafe_del_art", "match": "CAFE\\ DEL\\ ART", "tipo": "Gasto", "categoria": "Citas y pareja", "ambito": null, "nota": "aprendida de la corrección #1799"}

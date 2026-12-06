@@ -252,7 +252,7 @@ def _clave_aprendizaje(concepto):
 
 
 # comercios donde se compra de todo: una corrección no dice nada sobre la siguiente compra
-NO_APRENDER = ("MONEY ADDED", "CARD REFUND", "TRANSFERENCIA RECIBIDA", "PAGO DE IMPUESTOS", "TOP-UP", "TRANSFER FROM", "PAYMENT FROM", "AMAZON", "EL CORTE INGL", "MEDIA MARKT", "CORTE INGLES", "FNAC", "IKEA", "DECATHLON", "CARREFOUR", "ALCAMPO", "SUMUP", "PAYPAL", "GLOVO")
+NO_APRENDER = ("MONEY ADDED", "CARD REFUND", "TRANSFERENCIA RECIBIDA", "PAGO DE IMPUESTOS", "TOP-UP", "TRANSFER FROM", "PAYMENT FROM", "AMAZON", "EL CORTE INGL", "MEDIA MARKT", "CORTE INGLES", "FNAC", "IKEA", "DECATHLON", "CARREFOUR", "ALCAMPO", "SUMUP", "PAYPAL", "GLOVO", "UBER")  # Uber: casi siempre taxi; una corrección suelta no se generaliza
 
 
 def aprender(con, categorias):
@@ -287,7 +287,7 @@ def aprender(con, categorias):
         if conflicto:
             continue
         slug = re.sub(r"[^a-z0-9]+", "_", clave.lower()).strip("_")[:40]
-        if f"id: auto_{slug}" in reglas_txt or any(r["id"] == f"auto_{slug}" for r in nuevas):
+        if f"auto_{slug}" in {r["id"] for r in reglas} or any(r["id"] == f"auto_{slug}" for r in nuevas):  # ya aprendida (aunque otra regla anterior le gane)
             continue
         tipo = categorias.get(cat, {}).get("tipo", row["tipo"] or "Gasto")
         ambito = o.get("ambito") or categorias.get(cat, {}).get("ambito", "Personal")

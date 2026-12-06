@@ -1354,8 +1354,8 @@ function render() {
   const t = [
     ['Ingresos', sel.ingresos, 'blue', `${fmt(sel.ingresos/n)} / mes ` + delta(sel.ingresos, 'ingresos')],
     ['Gasto neto', sel.gasto, 'orange', `lo que has gastado en vivir: esencial, no esencial, impuestos y otros, menos los reembolsos. No incluye lo invertido ni los traspasos entre cuentas. ${fmt(sel.gasto/n)} / mes · no esencial ${pct(sel.pctNoEss)} ` + delta(sel.gasto, 'gasto')],
-    ['Invertido', sel.inv, 'violet', `lo que has metido en inversiones (compras menos ventas). No es gasto: es dinero que sigue siendo tuyo. Gasto neto + invertido = todo lo que ha salido (${fmt(sel.gasto + sel.inv)}). ${fmt(sel.inv/n)} / mes`],
     ['Beneficio', sel.beneficio, sel.beneficio >= 0 ? 'aqua' : 'orange', `ingresos − gasto neto: lo que te sobra después de vivir, antes de invertir. Tasa de ahorro ${pct(sel.tasa)} · ${fmt(sel.beneficio/n)} / mes`],
+    ['Invertido', sel.inv, 'violet', `lo que has metido en inversiones (compras menos ventas). No es gasto: es dinero que sigue siendo tuyo. Gasto neto + invertido = todo lo que ha salido (${fmt(sel.gasto + sel.inv)}). ${fmt(sel.inv/n)} / mes`],
     ['Variación de caja', sel.caja, 'yellow', 'beneficio − invertido (= ingresos − todo lo que ha salido): lo que sube o baja tu dinero en cuentas'],
     ['Beneficio trabajo', sel.ingT - sel.gasT, 'gray', `sueldo ${fmt(sel.ingT)} − gastos ${fmt(sel.gasT)}`],
     ['Saldo en cuentas hoy', D.saldo_total, 'pink', 'último extracto de cada cuenta, conjunta al 50 %', true],

@@ -915,7 +915,9 @@ function renderPresupuesto(sinConfig) {
   const dia = (() => { if (presMes !== mesHoy || disp <= 0) return ''; const dias = new Date(hoy0.getFullYear(), hoy0.getMonth() + 1, 0).getDate() - hoy0.getDate() + 1; return ` · ${fmt(disp / dias)}/día`; })();
   // lo real del mes, debajo de cada cifra (y lo que falta por cargar); si te pasas, una etiqueta roja con cuánto
   const gast = (r, pl, pe = 0) => `gastado ${fmt(r)}` + (pe >= 0.5 ? ` · faltan ${fmt(pe)}` : '') + (r + pe - pl >= 0.5 ? ` <span class="tmal">+${fmt(r + pe - pl)}</span>` : '');
-  const ahorroReal = a.ingresos - gastGrupos - a.inv, ahorroFin = ahorroReal - pendTot, vsPlan = ahorroFin - K.ahorro;
+  // cierre previsto del mes en curso: con los ingresos presupuestados si aún no han entrado (el sueldo) y los cargos programados
+  const faltaIng = presMes === mesHoy ? Math.max(0, K.ing - a.ingresos) : 0;
+  const ahorroReal = a.ingresos - gastGrupos - a.inv, ahorroFin = ahorroReal + faltaIng - pendTot, vsPlan = ahorroFin - K.ahorro;
   const compensa = [['esenciales', K.ess, a.ess, pendB.ess], ['no esenciales', K.noess, a.noess, pendB.noess], ['impuestos', K.imp, a.imp, pendB.imp], ['otros', K.otros, a.otros, pendB.otros]]
     .filter(([, pl, r, pe]) => Math.abs(pl - r - pe) >= 0.5).map(([n, pl, r, pe]) => `${n}, ${pl - r - pe >= 0 ? 'te sobran ' + fmt(pl - r - pe) : 'te pasas ' + fmt(r + pe - pl)}`).join('; ');
   const t = [  // fórmula del presupuesto: ingresos = esenciales + no esenciales + otros + inversión + para ahorrar
@@ -927,7 +929,7 @@ function renderPresupuesto(sinConfig) {
     ['Inversión', K.inv, 'violet', `invertido ${fmt(a.inv)}${K.inv ? ' · ' + Math.round(a.inv / K.inv * 100) + ' %' : ''}`, 'Inversión objetivo del mes y, debajo, lo invertido'],
     ['Para ahorrar', K.ahorro, 'var(--s10)', `llevas ${fmt(ahorroReal)}` + (presMes <= mesHoy && vsPlan <= -0.5 ? ` <span class="tmal">−${fmt(-vsPlan)}</span>` : ''),
       'Arriba, lo que el presupuesto deja para ahorrar: ingresos − gastos − inversión previstos. En negativo quiere decir que el presupuesto gasta e invierte más de lo que ingresas, y esa diferencia sale de tus ahorros. Debajo, lo que llevas de verdad: ingresado − gastado − invertido. Si lo de abajo queda por encima de lo de arriba, vas mejor de lo previsto; si queda por debajo, sale en rojo cuánto (a principio de mes sale alto porque el sueldo ya ha entrado y aún quedan gastos).'
-      + (presMes <= mesHoy ? ` Ahora: ${pendTot >= 0.5 ? `con lo que falta por cargar (${fmt(pendTot)}) cerrarías en ${fmt(ahorroFin)}, ` : ''}${Math.abs(vsPlan) < 0.5 ? 'justo lo previsto' : `${fmt(Math.abs(vsPlan))} ${vsPlan >= 0 ? 'mejor' : 'peor'} de lo previsto`}.` : '')],
+      + (presMes <= mesHoy ? ` Ahora: ${faltaIng >= 0.5 || pendTot >= 0.5 ? `contando ${[faltaIng >= 0.5 ? `los ingresos que faltan por entrar (${fmt(faltaIng)})` : '', pendTot >= 0.5 ? `lo que falta por cargar (${fmt(pendTot)})` : ''].filter(Boolean).join(' y ')}, cerrarías en ${fmt(ahorroFin)}, ` : ''}${Math.abs(vsPlan) < 0.5 ? 'justo lo previsto' : `${fmt(Math.abs(vsPlan))} ${vsPlan >= 0 ? 'mejor' : 'peor'} de lo previsto`}.` : '')],
     ['Disponible para gastar', disp, 'aqua', `de ${fmt(presTotal)}` + (pendTot >= 0.5 ? ` · ${fmt(pendTot)} por cargar` : '') + dia,
       `Lo que te queda del presupuesto de gastos del mes, todos los bloques juntos: lo que te pasas en uno se compensa con lo que te sobra en otro. Presupuesto ${fmt(presTotal)} − gastado ${fmt(gastGrupos)}` + (pendTot >= 0.5 ? ` − lo que falta por cargar este mes ${fmt(pendTot)} (${pendTxt()})` : '') + ` = ${fmt(disp)}.`
       + (compensa ? ` Por bloques: ${compensa}.` : '') + ' La inversión va aparte (no entra aquí). Los reembolsos sueltos no cuentan.' + (dia ? ' Debajo, cuánto toca al día los días que quedan.' : '')],

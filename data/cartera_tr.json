@@ -281,5 +281,110 @@
     "valor": 1437.98
    }
   ]
+ },
+ "2026-12-06": {
+  "fecha": "2026-12-06",
+  "valores": 15081.52,
+  "crypto": 2187.47,
+  "efectivo": 94.24,
+  "total": 17363.23,
+  "posiciones": [
+   {
+    "isin": "IE00B5BMR087",
+    "nombre": "Core S&P 500 USD (Acc)",
+    "unidades": 0.077248,
+    "precio": 726.86,
+    "fecha_precio": "2026-12-04",
+    "valor": 56.15
+   },
+   {
+    "isin": "US5801351017",
+    "nombre": "McDonald's Corp. Registered Shares DL-,01",
+    "unidades": 3.616615,
+    "precio": 260.9,
+    "fecha_precio": "2026-12-04",
+    "valor": 943.57
+   },
+   {
+    "isin": "US0231351067",
+    "nombre": "Amazon.com Inc. Registered Shares DL -,01",
+    "unidades": 0.489356,
+    "precio": 234.5,
+    "fecha_precio": "2026-12-04",
+    "valor": 114.75
+   },
+   {
+    "isin": "US1921085049",
+    "nombre": "Coeur Mining Inc. Registered Shares DL 0,01",
+    "unidades": 27.014409,
+    "precio": 12.34,
+    "fecha_precio": "2026-12-04",
+    "valor": 333.22
+   },
+   {
+    "isin": "LU1681045370",
+    "nombre": "MSCI Emerging Markets EUR (Acc)",
+    "unidades": 490.23457,
+    "precio": 7.23,
+    "fecha_precio": "2026-12-04",
+    "valor": 3546.55
+   },
+   {
+    "isin": "IE00BK5BQT80",
+    "nombre": "FTSE All-World USD (Acc)",
+    "unidades": 45.909439,
+    "precio": 168.18,
+    "fecha_precio": "2026-12-04",
+    "valor": 7721.05
+   },
+   {
+    "isin": "US8740391003",
+    "nombre": "Taiwan Semiconduct.Manufact.Co Reg.Shs (Spons.ADRs)/5 TA 10",
+    "unidades": 0.595238,
+    "precio": 330.5,
+    "fecha_precio": "2026-12-04",
+    "valor": 196.73
+   },
+   {
+    "isin": "US02079K3059",
+    "nombre": "Alphabet Inc. Reg. Shs Cap.Stk Cl. A DL-,001",
+    "unidades": 1.536393,
+    "precio": 263.6,
+    "fecha_precio": "2026-12-04",
+    "valor": 404.99
+   },
+   {
+    "isin": "US67066G1040",
+    "nombre": "NVIDIA Corp. Registered Shares DL-,001",
+    "unidades": 11.660331,
+    "precio": 126.3,
+    "fecha_precio": "2026-12-04",
+    "valor": 1472.7
+   },
+   {
+    "isin": "US30303M1027",
+    "nombre": "Meta Platforms Inc. Reg.Shares Cl.A DL-,000006",
+    "unidades": 0.506179,
+    "precio": 576.5,
+    "fecha_precio": "2026-12-04",
+    "valor": 291.81
+   },
+   {
+    "isin": "XF000ETH0019",
+    "nombre": "Ethereum ETH",
+    "unidades": 0.766386,
+    "precio": 1339.85,
+    "fecha_precio": "2026-12-06",
+    "valor": 1026.84
+   },
+   {
+    "isin": "XF000BTC0017",
+    "nombre": "Bitcoin BTC",
+    "unidades": 0.026877,
+    "precio": 43183.11,
+    "fecha_precio": "2026-12-06",
+    "valor": 1160.63
+   }
+  ]
  }
 }

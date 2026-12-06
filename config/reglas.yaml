@@ -81,6 +81,10 @@
 - {id: vuelos,             match: "VUELING|Vueling|RYANAIR|Ryanair|IBERIA|Iberia|EASYJET|easyJet|AIR EUROPA|Air Europa|VOLOTEA|Volotea", tipo: Gasto, categoria: "Vuelos"}
 
 # --- aprendidas de las correcciones del dashboard (van antes que las genéricas para ganarles)
+- {"id": "auto_italki", "match": "italki", "tipo": "Gasto", "categoria": "Aprender Ruso", "ambito": null, "nota": "aprendida de la corrección #863"}
+- {"id": "auto_www_russianincontext", "match": "Www\\.russianincontext", "tipo": "Gasto", "categoria": "Aprender Ruso", "ambito": null, "nota": "aprendida de la corrección #875"}
+- {"id": "auto_italki", "match": "italki", "tipo": "Gasto", "categoria": "Aprender Ruso", "ambito": null, "nota": "aprendida de la corrección #863"}
+- {"id": "auto_www_russianincontext", "match": "Www\\.russianincontext", "tipo": "Gasto", "categoria": "Aprender Ruso", "ambito": null, "nota": "aprendida de la corrección #875"}
 - {"id": "auto_okuro_madrid", "match": "Okuro\\ Madrid", "tipo": "Gasto", "categoria": "Citas y pareja", "ambito": null, "nota": "aprendida de la corrección #1827"}
 - {"id": "auto_tradingview", "match": "TradingView", "tipo": "Gasto", "categoria": "Herramientas de trabajo", "ambito": "Trabajo", "nota": "aprendida de la corrección #1847"}
 - {"id": "auto_cafe_del_art", "match": "CAFE\\ DEL\\ ART", "tipo": "Gasto", "categoria": "Citas y pareja", "ambito": null, "nota": "aprendida de la corrección #1799"}

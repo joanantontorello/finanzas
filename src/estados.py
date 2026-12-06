@@ -164,8 +164,14 @@ def calcular(rows, flat, roles, root, hoy=None):
     huchas = sorted((x["fecha"], -x["importe"] * (0.5 if x["cuenta"] == "Conjunta" else 1.0))
                     for x in rows if x.get("regla") == "ahorro_revolut")
     inversiones = sorted((x["fecha"], -x["mio"]) for x in rows if x["tipo"] == "Inversion")
-    a_devolver = sorted((x["fecha"], x["importe"]) for x in rows if x.get("regla") == "madre" or
-                        (x.get("nota") or "").startswith("de tu madre"))
+    def acreedor(x):  # dinero recibido que hay que devolver: el de tu madre y los préstamos («préstamo de X: …» en la nota)
+        n = x.get("nota") or ""
+        if x.get("regla") == "madre" or n.startswith("de tu madre"):
+            return "Tu madre"
+        if n.startswith("préstamo de "):
+            return n[len("préstamo de "):].split(":")[0].strip() or "Otros"
+        return None
+    a_devolver = sorted((x["fecha"], x["importe"], acreedor(x)) for x in rows if acreedor(x))
     deudas = []
     dp = root / "config" / "deudas.yaml"
     if dp.exists():
@@ -194,13 +200,18 @@ def calcular(rows, flat, roles, root, hoy=None):
         for d in deudas:
             if d["desde"] <= fin_s:
                 deuda += sum(i for f, i in d["plazos"] if f > fin_s)
-        devolver = acumulado(a_devolver, fin_s)
+        por_acreedor = defaultdict(float)
+        for f, v, q in a_devolver:
+            if f <= fin_s:
+                por_acreedor[q] += v
+        devolver = sum(por_acreedor.values())
         activos = (caja + hucha + inv) if caja is not None else None  # sin saldos de banco (2025) no hay balance fiable
         pasivos = deuda + max(devolver, 0)
         return {
             "activos": r2(activos), "caja": r2(caja), "activos|caja": detalle_caja, "hucha": r2(hucha), "inversiones": r2(inv),
             "inversiones|": {"Aportado (precio de compra)": r2(coste), "Plusvalías latentes": r2(inv - coste)},
             "pasivos": r2(pasivos), "deuda_hacienda": r2(deuda), "a_devolver": r2(max(devolver, 0)),
+            "a_devolver|": {q: r2(v) for q, v in sorted(por_acreedor.items()) if abs(v) >= 0.005},
             "patrimonio": r2(activos - pasivos) if activos is not None else None, "caja_conocida": "Revolut" in detalle_caja and "Trade Republic" in detalle_caja,  # antes de tener saldos de la cuenta principal el balance no es fiable
         }
 

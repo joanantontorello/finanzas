@@ -46,3 +46,31 @@
   importe: 140.31
   tipo: Traspaso
   categoria: Traspaso entre cuentas
+# Efectivo que te dio tu abuela en octubre (100 €, para regalos): ingreso de octubre. Lo gastaste en diciembre:
+# peluquería (24 €) y la comida con tu madre, tu hermano y Kate (74,30 €). El efectivo no pasa por ninguna cuenta,
+# por eso cada mes lleva su compensación como traspaso (te quedan 1,70 € en la cartera).
+- fecha: 2026-10-31
+  concepto: "Regalo de tu abuela en efectivo (para regalos)"
+  importe: 100
+  tipo: Ingreso
+  categoria: Otros ingresos
+- fecha: 2026-10-31
+  concepto: "Compensación: el efectivo de tu abuela no entra en ninguna cuenta (lo llevas en la cartera)"
+  importe: -100
+  tipo: Traspaso
+  categoria: Traspaso entre cuentas
+- fecha: 2026-12-03
+  concepto: "Peluquería (corte de pelo), pagada con el efectivo de tu abuela"
+  importe: -24
+  tipo: Gasto
+  categoria: Peluquería y autocuidado
+- fecha: 2026-12-06
+  concepto: "Comida con tu madre, tu hermano y Kate (invitas tú), pagada con el efectivo de tu abuela"
+  importe: -74.30
+  tipo: Gasto
+  categoria: Restaurantes
+- fecha: 2026-12-06
+  concepto: "Compensación: la peluquería y la comida salen del efectivo de tu abuela (de octubre), no de una cuenta"
+  importe: 98.30
+  tipo: Traspaso
+  categoria: Traspaso entre cuentas

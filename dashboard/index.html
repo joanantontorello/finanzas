@@ -1767,10 +1767,10 @@ const FIN_DEF = {
       { k: 'inversiones', l: 'Inversiones (valor de mercado)', sub: 1, exp: 'inversiones|', d: 'Lo que valen hoy tus inversiones. Despliega para ver lo aportado (lo que pagaste) y las plusvalías latentes = valor de mercado − aportado: lo que ganas o pierdes si vendieras hoy.' },
       { k: 'pasivos', l: 'Total pasivos', main: 1, malo: 1, a: 'var(--tv2)' },
       { k: 'deuda_hacienda', l: 'Deuda con Hacienda pendiente', sub: 1 },
-      { k: 'a_devolver', l: 'Dinero recibido a devolver', sub: 1 },
+      { k: 'a_devolver', l: 'Dinero recibido a devolver', sub: 1, exp: 'a_devolver|', d: 'Dinero que te han dejado y tienes que devolver: préstamos de Kate y dinero de tu madre. Despliega para verlo por persona. Baja cuando se lo devuelves.' },
       { k: 'patrimonio', l: 'Patrimonio neto', main: 1, a: 'var(--tv5)' },
     ],
-    nota: 'Foto al cierre de cada periodo. Caja = último saldo de cada cuenta (conjunta al 50 %); solo existe desde enero de 2026, antes la hoja no guardaba saldos. Inversiones a valor de mercado: posiciones de los extractos × precios diarios, ajustados para cuadrar con el «Extracto del patrimonio neto» de Trade Republic; lo que no se puede valorar (hoja de 2025, eToro) va a precio de compra. Pasivos = plazos pendientes de los fraccionamientos de Hacienda y el dinero de tu madre a devolver.',
+    nota: 'Foto al cierre de cada periodo. Caja = último saldo de cada cuenta (conjunta al 50 %); solo existe desde enero de 2026, antes la hoja no guardaba saldos. Inversiones a valor de mercado: posiciones de los extractos × precios diarios, ajustados para cuadrar con el «Extracto del patrimonio neto» de Trade Republic; lo que no se puede valorar (hoja de 2025, eToro) va a precio de compra. Pasivos = plazos pendientes de los fraccionamientos de Hacienda y el dinero recibido a devolver (préstamos de Kate, dinero de tu madre).',
   },
   flujo: {
     serie: [{ k: 'operativo', l: 'Operativo', c: 'var(--tv1)' }, { k: 'inversion', l: 'Inversión', c: 'var(--tv4)' }, { k: 'financiacion', l: 'Financiación', c: 'var(--tv3)' }, { k: 'variacion', l: 'Variación de caja', c: 'var(--tv5)', t: 'line' }],
@@ -2059,7 +2059,7 @@ function abrirMultiActivo(btn) {
 const LOGO = d => d.includes('/') ? d : `https://www.google.com/s2/favicons?domain=${d}&sz=64`;  // 'logos/x.png' = logo guardado en el dashboard
 const BANCO = { 'Revolut': 'revolut.com', 'Conjunta': 'revolut.com', 'BBVA': 'bbva.es', 'Trade Republic': 'traderepublic.com' };
 // ISIN → [nombre, dominio]. Si compras un valor nuevo, añádelo aquí.
-const ACTIVOS = { CA6445351068: ['New Gold', 'newgold.com'], US0231351067: ['Amazon', 'amazon.com'], US1921085049: ['Coeur Mining', 'coeur.com'], US30303M1027: ['Meta', 'meta.com'], US02079K3059: ['Alphabet (Google)', 'google.com'], US8740391003: ['TSMC', 'logos/tsmc.png'],
+const ACTIVOS = { CA6445351068: ['New Gold', 'newgold.com'], US0231351067: ['Amazon', 'amazon.com'], US1921085049: ['Coeur Mining', 'coeur.com'], US30303M1027: ['Meta', 'meta.com'], US02079K3059: ['Alphabet (Google)', 'google.com'], US8740391003: ['TSMC', 'logos/tsmc.png'], IE00B5BMR087: ['iShares Core S&P 500', 'ishares.com'],
   US4581401001: ['Intel', 'intel.com'], US5801351017: ["McDonald's", 'mcdonalds.com'], US67066G1040: ['NVIDIA', 'nvidia.com'], XF000BTC0017: ['Bitcoin', 'bitcoin.org'], XF000ETH0019: ['Ethereum', 'ethereum.org'],
   IE00BK5BQT80: ['Vanguard FTSE All-World', 'vanguard.com'], LU1681045370: ['Amundi MSCI Emerging Markets', 'amundi.com'], LU0290358497: ['Xtrackers EUR Overnight Rate', 'xtrackers.com'] };
 function logoImg(dom, nombre, cls) {

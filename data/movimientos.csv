@@ -1894,5 +1894,5 @@ fecha,cuenta,concepto,importe,tu_parte,tipo,grupo,subcategoria,ambito,estado
 2026-12-06,Revolut,[Transfer] Bizum payment to: Alex M.D. · Ref: Devolucion,-139.12,-139.12,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
 2026-12-06,Ajustes,"Comida con tu madre, tu hermano y Kate (invitas tú), pagada con el efectivo de tu abuela",-74.3,-74.3,Gasto,Ocio y vida social,Restaurantes,Personal,revisado
 2026-12-06,Ajustes,"Compensación: la peluquería y la comida salen del efectivo de tu abuela (de octubre), no de una cuenta",98.3,98.3,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
-2026-12-06,Trade Republic,[Transacción con tarjeta] WHOP*WIT ACADEMY,-990.0,-990.0,Gasto,Formación,Mentoría y cursos,Personal,auto
+2026-12-06,Trade Republic,[Transacción con tarjeta] WHOP*WIT ACADEMY,-990.0,-990.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
 2026-12-06,Trade Republic,[Transacción con tarjeta] MPASS,-0.5,-0.5,Gasto,Transporte,BiciMAD,Personal,auto

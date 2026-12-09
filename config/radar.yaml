@@ -1,0 +1,32 @@
+# Radar de acciones de Joan. Lo lee src/radar.py.
+# - siempre: los 7 magníficos. No se quitan nunca.
+# - radar: lo que Joan añade para vigilar.
+# - Lo que ya tiene en cartera entra solo (posiciones de dashboard/data.json), no hace falta ponerlo aquí.
+# Los tickers son los de Yahoo Finance (a Yahoo solo se envía el ticker).
+
+siempre:
+  - {ticker: AAPL, nombre: Apple}
+  - {ticker: MSFT, nombre: Microsoft}
+  - {ticker: GOOGL, nombre: Alphabet (Google)}
+  - {ticker: AMZN, nombre: Amazon}
+  - {ticker: NVDA, nombre: NVIDIA}
+  - {ticker: META, nombre: Meta}
+  - {ticker: TSLA, nombre: Tesla}
+
+radar:
+  - {ticker: AMD, nombre: AMD}
+  - {ticker: CELH, nombre: Celsius}
+  - {ticker: ELF, nombre: e.l.f. Beauty}
+
+# Lo que Joan comenta de cada una (su opinión, con fecha): contexto para el agente, no una recomendación.
+notas:
+  - {fecha: 2026-12-09, ticker: GOOGL, texto: "Fundamentales sólidos; tras la caída en picado está lateral, puede estar acumulando."}
+  - {fecha: 2026-12-09, ticker: MSFT, texto: "A un ~3 % de la media de 200: posible momento de compra."}
+  - {fecha: 2026-12-09, ticker: NVDA, texto: "La ve barata tras la caída, pero no quiere acumular demasiado (ya pesa mucho en sus acciones)."}
+  - {fecha: 2026-12-09, ticker: TSLA, texto: "Apuesta de futuro; mirar fundamentales. Si entra, posición pequeña."}
+  - {fecha: 2026-12-09, ticker: META, texto: "En la media de 50; no es su favorita, prefiere comprar en la de 200."}
+  - {fecha: 2026-12-09, ticker: ELF, texto: "No: cara, lejos de su punto de compra."}
+  - {fecha: 2026-12-09, ticker: CELH, texto: "Cruzó la media de 200 y la de 50 se acerca: puede estar empezando tendencia alcista."}
+  - {fecha: 2026-12-09, ticker: AMZN, texto: "A un 4-5 % de la media de 200: compra posible, pero de menos cantidad."}
+  - {fecha: 2026-12-09, ticker: AMD, texto: "Muy cerca de la media de 200: compra posible."}
+  - {fecha: 2026-12-09, ticker: AAPL, texto: "No: demasiado separada de la media de 200; esperar a que se acerque."}

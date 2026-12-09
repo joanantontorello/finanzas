@@ -3,3 +3,9 @@ data
 src
 config
 docs
+.claude
+.rsc
+.rsc.json
+01-TOOLS
+02-DOCS
+CLAUDE.md

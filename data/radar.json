@@ -1,0 +1,247 @@
+{
+ "generado": "2026-12-09T18:08",
+ "acciones": [
+  {
+   "ticker": "NVDA",
+   "nombre": "NVIDIA",
+   "grupo": "siempre",
+   "fecha": "2026-12-09",
+   "cierre": 132.43,
+   "divisa": "USD",
+   "vs_media_200": -34.1,
+   "vs_media_50": -29.9,
+   "vs_maximo_1a": -44.6,
+   "ultimas_5": -12.7,
+   "en_cartera": 1586.35,
+   "peso_acciones": 41.2,
+   "peso_cartera": 9.1,
+   "notas": [
+    "2026-12-09: La ve barata tras la caída, pero no quiere acumular demasiado (ya pesa mucho en sus acciones)."
+   ]
+  },
+  {
+   "ticker": "CDE",
+   "nombre": "CDE",
+   "grupo": "cartera",
+   "fecha": "2026-12-09",
+   "cierre": 13.23,
+   "divisa": "USD",
+   "vs_media_200": -24.8,
+   "vs_media_50": -7.9,
+   "vs_maximo_1a": -51.3,
+   "ultimas_5": 2.6,
+   "en_cartera": 329.36,
+   "peso_acciones": 8.6,
+   "peso_cartera": 1.9,
+   "notas": []
+  },
+  {
+   "ticker": "GOOGL",
+   "nombre": "Alphabet (Google)",
+   "grupo": "siempre",
+   "fecha": "2026-12-09",
+   "cierre": 281.3,
+   "divisa": "USD",
+   "vs_media_200": -16.1,
+   "vs_media_50": -8.6,
+   "vs_maximo_1a": -30.1,
+   "ultimas_5": -3.5,
+   "en_cartera": 398.61,
+   "peso_acciones": 10.4,
+   "peso_cartera": 2.3,
+   "notas": [
+    "2026-12-09: Fundamentales sólidos; tras la caída en picado está lateral, puede estar acumulando."
+   ]
+  },
+  {
+   "ticker": "TSM",
+   "nombre": "TSM",
+   "grupo": "cartera",
+   "fecha": "2026-12-09",
+   "cierre": 338.42,
+   "divisa": "USD",
+   "vs_media_200": -16.0,
+   "vs_media_50": -15.9,
+   "vs_maximo_1a": -30.3,
+   "ultimas_5": -8.7,
+   "en_cartera": 185.83,
+   "peso_acciones": 4.8,
+   "peso_cartera": 1.1,
+   "notas": []
+  },
+  {
+   "ticker": "TSLA",
+   "nombre": "Tesla",
+   "grupo": "siempre",
+   "fecha": "2026-12-09",
+   "cierre": 355.96,
+   "divisa": "USD",
+   "vs_media_200": -6.4,
+   "vs_media_50": -6.9,
+   "vs_maximo_1a": -27.3,
+   "ultimas_5": -16.2,
+   "en_cartera": 0.0,
+   "peso_acciones": 0.0,
+   "peso_cartera": 0.0,
+   "notas": [
+    "2026-12-09: Apuesta de futuro; mirar fundamentales. Si entra, posición pequeña."
+   ]
+  },
+  {
+   "ticker": "AMD",
+   "nombre": "AMD",
+   "grupo": "radar",
+   "fecha": "2026-12-09",
+   "cierre": 434.13,
+   "divisa": "USD",
+   "vs_media_200": -2.2,
+   "vs_media_50": -16.5,
+   "vs_maximo_1a": -33.2,
+   "ultimas_5": -5.2,
+   "en_cartera": 0.0,
+   "peso_acciones": 0.0,
+   "peso_cartera": 0.0,
+   "notas": [
+    "2026-12-09: Muy cerca de la media de 200: compra posible."
+   ]
+  },
+  {
+   "ticker": "MCD",
+   "nombre": "MCD",
+   "grupo": "cartera",
+   "fecha": "2026-12-09",
+   "cierre": 282.28,
+   "divisa": "USD",
+   "vs_media_200": 1.7,
+   "vs_media_50": 8.2,
+   "vs_maximo_1a": -17.2,
+   "ultimas_5": 1.3,
+   "en_cartera": 930.09,
+   "peso_acciones": 24.2,
+   "peso_cartera": 5.3,
+   "notas": []
+  },
+  {
+   "ticker": "MSFT",
+   "nombre": "Microsoft",
+   "grupo": "siempre",
+   "fecha": "2026-12-09",
+   "cierre": 457.81,
+   "divisa": "USD",
+   "vs_media_200": 2.1,
+   "vs_media_50": -10.9,
+   "vs_maximo_1a": -17.6,
+   "ultimas_5": -3.9,
+   "en_cartera": 0.0,
+   "peso_acciones": 0.0,
+   "peso_cartera": 0.0,
+   "notas": [
+    "2026-12-09: A un ~3 % de la media de 200: posible momento de compra."
+   ]
+  },
+  {
+   "ticker": "META",
+   "nombre": "Meta",
+   "grupo": "siempre",
+   "fecha": "2026-12-09",
+   "cierre": 646.0,
+   "divisa": "USD",
+   "vs_media_200": 3.0,
+   "vs_media_50": -1.6,
+   "vs_maximo_1a": -16.9,
+   "ultimas_5": -0.0,
+   "en_cartera": 301.89,
+   "peso_acciones": 7.8,
+   "peso_cartera": 1.7,
+   "notas": [
+    "2026-12-09: En la media de 50; no es su favorita, prefiere comprar en la de 200."
+   ]
+  },
+  {
+   "ticker": "AMZN",
+   "nombre": "Amazon",
+   "grupo": "siempre",
+   "fecha": "2026-12-09",
+   "cierre": 258.19,
+   "divisa": "USD",
+   "vs_media_200": 4.0,
+   "vs_media_50": 0.7,
+   "vs_maximo_1a": -9.1,
+   "ultimas_5": -1.6,
+   "en_cartera": 116.14,
+   "peso_acciones": 3.0,
+   "peso_cartera": 0.7,
+   "notas": [
+    "2026-12-09: A un 4-5 % de la media de 200: compra posible, pero de menos cantidad."
+   ]
+  },
+  {
+   "ticker": "CELH",
+   "nombre": "Celsius",
+   "grupo": "radar",
+   "fecha": "2026-12-09",
+   "cierre": 34.69,
+   "divisa": "USD",
+   "vs_media_200": 8.4,
+   "vs_media_50": 15.5,
+   "vs_maximo_1a": -38.8,
+   "ultimas_5": 12.1,
+   "en_cartera": 0.0,
+   "peso_acciones": 0.0,
+   "peso_cartera": 0.0,
+   "notas": [
+    "2026-12-09: Cruzó la media de 200 y la de 50 se acerca: puede estar empezando tendencia alcista."
+   ]
+  },
+  {
+   "ticker": "AAPL",
+   "nombre": "Apple",
+   "grupo": "siempre",
+   "fecha": "2026-12-09",
+   "cierre": 351.14,
+   "divisa": "USD",
+   "vs_media_200": 13.9,
+   "vs_media_50": 1.6,
+   "vs_maximo_1a": -2.1,
+   "ultimas_5": 0.1,
+   "en_cartera": 0.0,
+   "peso_acciones": 0.0,
+   "peso_cartera": 0.0,
+   "notas": [
+    "2026-12-09: No: demasiado separada de la media de 200; esperar a que se acerque."
+   ]
+  },
+  {
+   "ticker": "ELF",
+   "nombre": "e.l.f. Beauty",
+   "grupo": "radar",
+   "fecha": "2026-12-09",
+   "cierre": 121.24,
+   "divisa": "USD",
+   "vs_media_200": 42.2,
+   "vs_media_50": 7.5,
+   "vs_maximo_1a": -3.2,
+   "ultimas_5": 1.0,
+   "en_cartera": 0.0,
+   "peso_acciones": 0.0,
+   "peso_cartera": 0.0,
+   "notas": [
+    "2026-12-09: No: cara, lejos de su punto de compra."
+   ]
+  }
+ ],
+ "reparto": {
+  "presupuesto": 1345.0,
+  "partes": 4,
+  "medias": 2,
+  "importes": [
+   300,
+   250,
+   250,
+   250,
+   150,
+   150
+  ],
+  "total": 1350
+ }
+}

@@ -7,7 +7,9 @@ Sistema de seguimiento de finanzas personales de Joan Anton. Todo local y gratis
 - `src/report.py` → genera `dashboard/data.json` y `data/movimientos.csv`.
 - `dashboard/` → página estática (index.html + data.json).
 - `docs/CHECKLIST.md` → el cierre mensual paso a paso.
-- Skill de Claude Code: `~/.claude/skills/cierre-finanzas` ("cierra el mes").
+- Proyecto de Claude Code con el arnés rsc: abre las sesiones de finanzas en esta carpeta. Contexto en `CLAUDE.md`, objetivos y KPIs en `02-DOCS/wiki/index.md`, cómo funciona en `02-DOCS/wiki/sistema.md`.
+- Skill `.claude/skills/cierre-finanzas` ("cierra el mes", "importa los extractos").
+- Radar de inversiones: `config/radar.yaml` + `python3 src/radar.py [--repartir 1000 --partes 5]`; checklist en `02-DOCS/wiki/inversiones/checklist.md`.
 
 ```bash
 python3 src/ingest.py            # importa inbox/

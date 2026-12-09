@@ -1,0 +1,33 @@
+# Finanzas de Joan · mapa
+
+Léelo antes de responder sobre dinero. Cómo funciona el sistema: [sistema.md](sistema.md). Inversiones: [inversiones/checklist.md](inversiones/checklist.md).
+
+## El plan
+1. **Ingresos** desde su empresa (`~/Mi-empresa`), que no tiene techo: 3.500 €/mes ahora (antes de impuestos), 5.000 €/mes en enero de 2027 y 10.000 €/mes desde febrero.
+2. **Todo lo posible a bolsa**, dejando entre 5.000 y 7.000 € de efectivo en cuentas, ni más ni menos.
+3. **Primer hito: 50.000 € invertidos.** Después, un flip de un piso para aumentar el capital.
+4. **Real estate:** con ese capital, la entrada de uno o varios pisos. El objetivo final es multiplicar el patrimonio y tener cash flow cada mes.
+
+## KPIs que vigilar (y en los que ser proactivo)
+| KPI | Objetivo | Cómo está (09/12/2026) |
+|---|---|---|
+| Ingresos al mes | 5.000 € en enero → 10.000 € desde febrero | ~3.640 € |
+| Efectivo en cuentas | 5.000-7.000 € | ~530 € el 06/12, antes de cobrar (ver «Saldo en cuentas hoy») |
+| Inversión al mes | el máximo posible; diciembre 1.000 € netos (~20 % de los ingresos) | dic.: −338 € netos (ventas); faltan las compras |
+| Cartera invertida | 50.000 € | ~17.400 € a valor de mercado (aportado ~19.400 €) |
+| Diversificación | ninguna acción demasiado grande | NVIDIA = 41 % de sus acciones, 9 % de la cartera |
+| Flujo de caja / ahorro del mes | en positivo cada mes (diciembre = el mes de tocar suelo) | nov.: variación de caja −73 € |
+| Deuda | a cero | Hacienda 2.179 € (plazos hasta nov. 2027) · Kate 1.625 € (se paga del bonus de enero) |
+
+En cada importación o cierre, di qué KPI se aleja del objetivo y propón una acción concreta: subir ingresos, recortar un bloque del presupuesto, mover efectivo de más a bolsa, reducir la concentración, adelantar deuda…
+
+## Cómo trabaja Joan
+- Pasa los extractos cada semana (Trade Republic PDF + CSV, Revolut, conjunta y BBVA) y el «Extracto del patrimonio neto» de TR. Corrige categorías y presupuesto desde el dashboard.
+- Invierte cada semana (DCA) en importes redondos y decide él. El radar le da los números con su checklist.
+- Quiere las cosas claras y visuales, sin letra pequeña. Las decisiones sobre su dinero son suyas: tú das datos, cuentas y opciones.
+
+## Dónde está cada cosa
+- Dashboard: https://finanzas-kappa-gold.vercel.app (Vercel Authentication).
+- Procedimiento semanal y de cierre: `.claude/skills/cierre-finanzas/SKILL.md`.
+- Radar: `config/radar.yaml` + `src/radar.py` → `data/radar.json`.
+- Plan del arnés rsc: `harness/`. Constitución SDD (borrador): `sdd/constitution.md`.

@@ -332,7 +332,8 @@ def construir(cfg, datos, errores, universo, de_cartera, pos, opiniones, hoy, me
         "resumen": resumen, "acciones": acciones, "fondos": fondos + otros_cripto, "sin_conviccion": sinconv,
         "sin_datos": sin_datos, "alertas": alertas, "telegram": tg,
         "checklist": {"apartados": ck.get("apartados"), "decision": ck.get("decision"), "recuerda": ck.get("recuerda"),
-                      "aviso": ck.get("aviso"), "fuente": ck.get("fuente")},
+                      "aviso": ck.get("aviso"), "fuente": ck.get("fuente"),
+                      "p23": ((ck.get("preguntas") or {}).get(23) or {}).get("texto")},
     }
 
 

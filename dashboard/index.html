@@ -356,6 +356,70 @@
     #v-movimientos td:nth-child(4) br { display: none; }
     .mcta { display: inline; }
   }
+  /* ---- radar de inversiones (pestaña «Radar»): plano, sin bordes, nada de letra pequeña */
+  .r-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 14px; }
+  .r-top h2 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  .r-top .r-cuando { color: var(--text-2); font-size: 14px; }
+  .r-aviso { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--s4) 22%, transparent); font-size: 14px; }
+  .r-ok { --rc: var(--s3); } .r-tramos { --rc: var(--s1); } .r-encima { --rc: var(--s4); } .r-no, .r-info { --rc: var(--s9); }
+  .r-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .r-chip { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 6px 14px 6px 6px; font: inherit; font-size: 14px; cursor: pointer; color: var(--text); background: color-mix(in srgb, var(--rc) 18%, transparent); }
+  .r-chip:hover { background: color-mix(in srgb, var(--rc) 30%, transparent); }
+  .r-chip img.logo, .r-chip span.logo { width: 24px; height: 24px; border-radius: 50%; }
+  .r-chip .r-cd { color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .r-sub { font-size: 14px; color: var(--text-2); margin: 14px 0 8px; font-weight: 600; }
+  .r-sub:first-of-type { margin-top: 0; }
+  .r-step { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 4px 0 14px; }
+  .r-step button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+  .r-step button:hover:not(:disabled) { background: var(--surface-3); } .r-step button:disabled { opacity: .35; cursor: default; }
+  .r-step b { font-size: 28px; min-width: 130px; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .r-rep { display: flex; flex-direction: column; gap: 2px; }
+  .r-rrow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 14px; }
+  .r-rrow:nth-child(odd) { background: color-mix(in srgb, var(--text) 3.5%, transparent); }
+  .r-rrow .r-rn { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .r-rrow .r-rn span { color: var(--text-2); }
+  .r-rrow .r-ri { font-weight: 650; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .r-nada { color: var(--text-2); font-size: 14px; margin: 4px 0; }
+  .r-sec { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 28px 0 10px; }
+  .r-sec h2 { font-size: 18px; margin: 0; }
+  .r-ley { display: flex; flex-wrap: wrap; gap: 16px; color: var(--text-2); font-size: 14px; margin: 0 0 12px; }
+  .r-ley i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 7px; }
+  .r-ley i.m { background: repeating-linear-gradient(90deg, var(--text-3) 0 5px, transparent 5px 8px); }
+  .r-ley i.b { height: 12px; background: color-mix(in srgb, var(--s3) 30%, transparent); }
+  .r-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); align-items: start; }
+  @media (max-width: 500px) { .r-cards { grid-template-columns: 1fr; } }
+  .r-card { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 76px; }
+  .r-head { display: flex; align-items: center; gap: 10px; }
+  .r-head img.logo, .r-head span.logo { width: 34px; height: 34px; border-radius: 9px; }
+  .r-name { display: flex; flex-direction: column; min-width: 0; }
+  .r-name b { font-size: 16px; } .r-name span { color: var(--text-2); font-size: 14px; }
+  .r-nota { margin-left: auto; flex: none; display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 10px; background: color-mix(in srgb, var(--rc) 20%, transparent); font-size: 14px; color: var(--text-2); }
+  .r-nota b { font-size: 20px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .r-precio { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--text-2); }
+  .r-precio b { font-size: 20px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .r-frase { margin: 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--rc) 16%, transparent); font-size: 14px; }
+  .r-tend { margin: 0; font-size: 14px; color: var(--text-2); }
+  .r-chart svg { display: block; width: 100%; height: auto; }
+  .r-stars { display: grid; grid-template-columns: repeat(auto-fit, minmax(62px, 1fr)); gap: 8px; }
+  .r-stars > div { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-2); }
+  .r-dots { display: flex; gap: 3px; } .r-dots i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--text) 13%, transparent); } .r-dots i.on { background: var(--s4); }
+  .r-dots em { font-style: normal; color: var(--text-3); }
+  .r-peso { margin: 0; font-size: 14px; color: var(--text-2); } .r-peso b { color: var(--text); }
+  .r-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .r-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 8px 14px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; min-height: 40px; }
+  .r-btn:hover { background: var(--surface-3); }
+  .r-btn .r-i { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; font: italic 600 12px/1 Georgia, serif; background: color-mix(in srgb, var(--text) 12%, transparent); }
+  .r-det { border-radius: 12px; background: color-mix(in srgb, var(--text) 4%, transparent); padding: 2px 14px 12px; font-size: 14px; }
+  .r-det h3 { font-size: 15px; margin: 16px 0 4px; }
+  .r-q { padding: 8px 0; } .r-q p { margin: 0 0 4px; } .r-q .r-qp { font-weight: 600; }
+  .r-qn { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 6px; margin-right: 6px; border-radius: 6px; background: var(--surface-3); font-size: 13px; font-weight: 650; }
+  .r-tag { color: var(--text-3); font-size: 13px; } .r-q-opinion .r-tag { color: color-mix(in srgb, var(--s2) 70%, var(--text)); }
+  .r-fuentes { margin: 4px 0; padding-left: 18px; } .r-fuentes a { color: var(--s1); }
+  .r-decide { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--s7) 14%, transparent); }
+  .r-tabla-w { overflow-x: auto; }
+  table.r-tabla { font-size: 14px; } table.r-tabla th { font-size: 13px; position: static; background: none; } table.r-tabla th, table.r-tabla td { border-top: 0; text-align: right; } table.r-tabla th:first-child, table.r-tabla td:first-child { text-align: left; }
+  table.r-tabla tr:nth-child(even) td { background: color-mix(in srgb, var(--text) 3.5%, transparent); }
+  .r-mini { display: flex; flex-direction: column; gap: 6px; font-size: 14px; } .r-mini div { display: flex; justify-content: space-between; gap: 10px; } .r-mini span { color: var(--text-2); }
 </style>
 </head>
 <body>
@@ -369,6 +433,7 @@
     <a href="#estados" data-view="estados" title="Estados financieros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></svg><span class="txt">Estados financieros</span></a>
     <a href="#presupuesto" data-view="presupuesto" title="Presupuesto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="txt">Presupuesto</span></a>
     <a href="#inversiones" data-view="inversiones" title="Inversiones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span class="txt">Inversiones</span></a>
+    <a href="#radar" data-view="radar" title="Radar de inversiones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M17 12a5 5 0 1 1-5-5"/><path d="M12 12l7.5-7.5"/><circle cx="12" cy="12" r="1"/></svg><span class="txt">Radar</span></a>
     <a href="#cuentas" data-view="cuentas" title="Estado de cuentas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V11M9.5 21V11M14.5 21V11M19 21V11"/><path d="M2.5 9L12 3.5 21.5 9z"/></svg><span class="txt">Estado de cuentas</span></a>
     <a href="#movimientos" data-view="movimientos" title="Movimientos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg><span class="txt">Movimientos</span></a>
     <a href="#pendientes" data-view="pendientes" title="Pendientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg><span class="txt">Pendientes</span> <small id="npend"></small></a>
@@ -526,6 +591,11 @@
         <h2>Operaciones de <button class="selbtn" id="invAct" aria-haspopup="listbox" aria-label="Filtrar por activo"></button> <span class="muted" id="invOpsRes" style="font-size:12px;font-weight:400"></span></h2>
         <div class="tablewrap"><table><thead><tr><th>Fecha</th><th style="text-align:right">Importe</th><th>Tipo</th><th>Concepto</th></tr></thead><tbody id="tbodyInv"></tbody></table></div>
       </div>
+    </section>
+
+    <!-- ================= RADAR DE INVERSIONES (radar.json, de src/radar.py) -->
+    <section class="view" id="v-radar">
+      <div id="radarBox"></div>
     </section>
 
     <!-- ================= ESTADO DE CUENTAS -->
@@ -1292,7 +1362,7 @@ function showView(v) {
   state.view = v;
   document.querySelectorAll('nav a[data-view]').forEach(a => { a.classList.toggle('on', a.dataset.view === v); if (a.dataset.view === v) a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $('filtros').style.display = ['estados', 'cuentas', 'pendientes', 'categorias', 'patrimonio', 'presupuesto'].includes(v) ? 'none' : '';  // ahí los filtros no cambian nada
+  $('filtros').style.display = ['estados', 'cuentas', 'pendientes', 'categorias', 'patrimonio', 'presupuesto', 'radar'].includes(v) ? 'none' : '';  // ahí los filtros no cambian nada
   try { history.replaceState(null, '', '#' + v); } catch (e) {}
   window.scrollTo(0, 0);
   if (D) render();  // los gráficos se dibujan al ancho real de la vista visible
@@ -1379,6 +1449,7 @@ function render() {
   renderEstados();
   renderCategorias();
   renderPatrimonio();
+  renderRadar();
 }
 
 // ---- patrimonio neto: velas mensuales (como una cotización) o línea diaria
@@ -2182,6 +2253,175 @@ function renderTable() {
   $('tbody').innerHTML = rows.slice(0, 600).map(m => `<tr><td>${m.fecha}<span class="mcta"> · ${m.cuenta}</span></td><td>${logoImg(BANCO[m.cuenta], m.cuenta, 'sm')}${m.cuenta}</td><td title="${m.concepto.replace(/"/g,'&quot;')}">${m.concepto.replace(/^\[[^\]]+\]\s*/, '')}</td><td><small class="muted">${m.categoria ? grupoDe(m.categoria) : ''}</small><br>${m.cuenta === 'Histórico' ? (m.categoria || '–') : selCat(m)}</td><td><span class="pill">${m.tipo || '?'}</span></td><td>${m.cuenta === 'Histórico' ? '' : ambSel(m)}</td><td>${m.cuenta === 'Histórico' ? '' : kateChk(m)}</td><td class="n ${m.importe<0?'':'pos'}">${fmt2(m.importe)}</td><td class="n muted">${m.mio !== m.importe ? fmt2(m.mio) : ''}</td><td>${m.estado==='pendiente' ? '<span class="pill pendiente">pendiente</span>' : m.estado==='revisado' ? '<span class="pill">✓</span>' : ''}</td></tr>`).join('')
     + (rows.length > 600 ? `<tr><td colspan="10" class="muted">… ${rows.length-600} más. Filtra para verlos.</td></tr>` : '');
 }
+// ---- radar de inversiones: radar.json, que escribe src/radar.py los lunes y jueves. Ordena tus valores y aplica tus
+// reglas (rango, fundamentales, nota de WIT); nunca dice qué comprar ni qué vender: la decisión es tuya.
+let RADAR = null, RADAR_CARGA = null;
+const RAD = { filtro: 'todas', cifra: null, abiertos: new Set(), por: {} };
+const R_SIM = { USD: '$', EUR: '€', GBP: '£', JPY: '¥', CHF: 'CHF', TWD: 'TWD' };
+const R_EST = { en_rango: ['ok', 'En tu rango'], tramos: ['tramos', 'Tramos pequeños'], encima: ['encima', 'Por encima de tu rango'], en_rango_no: ['no', 'No cumple'], debajo_no: ['no', 'No cumple'], en_rango_sin_datos: ['no', 'Faltan datos'], debajo_sin_datos: ['no', 'Faltan datos'], sin_media: ['no', 'Sin media de 200'], info: ['info', ''] };
+const R_AP = [['calidad', 'Calidad'], ['ventaja', 'Ventaja'], ['solidez', 'Solidez'], ['valoracion', 'Valoración'], ['entrada', 'Entrada']];
+const rH = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const rAttr = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const rUrl = u => /^https:\/\/[^\s"<>]+$/.test(u || '') ? rH(u) : '';
+const rNum = (x, d) => new Intl.NumberFormat('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
+const rPct = x => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + rNum(Math.abs(x), 1) + ' %';
+const rDin = (x, dv) => x == null ? '—' : rNum(x, Math.abs(x) >= 1000 ? 0 : 2) + ' ' + (R_SIM[dv] || dv || '');
+const rFecha = iso => iso ? String(iso).slice(0, 10).split('-').reverse().join('/') : '';
+function rGrande(x, dv) {
+  if (x == null) return '—';
+  const s = R_SIM[dv] || dv || '', m = s.length > 1 ? 'M ' : 'M', a = Math.abs(x), sg = x < 0 ? '−' : '';
+  return sg + (a >= 1e9 ? rNum(a / 1e9, 1) + ' mil ' + m + s : a >= 1e6 ? rNum(a / 1e6, 0) + ' ' + m + s : rNum(a, 0) + ' ' + s);
+}
+// la «i»: título y líneas (texto plano; se escapa para el atributo y para el bocadillo)
+function rTip(titulo, lineas) { const l = t => rH(String(t).replace(/\|/g, '/')); return rAttr(l(titulo) + '|' + [].concat(lineas).filter(Boolean).map(l).join('<br>')); }
+function rInfo(titulo, lineas, label) { return `<button class="info" data-tip="${rTip(titulo, lineas)}" aria-label="${rH(label || titulo)}">i</button>`; }
+
+function cargarRadar() {
+  if (!RADAR_CARGA) RADAR_CARGA = fetch('radar.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+    RADAR = d || false; RAD.por = {};
+    if (d) [...d.acciones, ...d.fondos, ...d.sin_conviccion].forEach(v => { RAD.por[v.ticker] = v; });
+    if (state.view === 'radar') renderRadar();
+  });
+  return RADAR_CARGA;
+}
+
+function renderRadar() {
+  const box = $('radarBox'); if (!box || state.view !== 'radar') return;  // se dibuja al abrir la pestaña: las gráficas necesitan su ancho
+  if (RADAR === null) { cargarRadar(); box.innerHTML = '<div class="card"><p class="r-nada">Cargando el radar…</p></div>'; return; }
+  if (!RADAR) { box.innerHTML = '<div class="card"><p class="r-nada">Todavía no hay informe del radar. Se prepara los lunes y jueves a las 17:30.</p></div>'; return; }
+  const R = RADAR, res = R.resumen, c = res.cuenta || {}, ck = R.checklist || {}, rg = (R.reglas || {}).rango || { desde: 0, hasta: 5 };
+  const rango = `de ${rNum(rg.desde, 0)} a +${rNum(rg.hasta, 0)} %`, hora = (R.generado || '').slice(11, 16);
+  let s = `<div class="r-top"><h2>Radar de inversiones</h2><span class="r-cuando">${R.dia ? 'Revisión del ' + rH(R.dia) + (hora ? ' a las ' + hora : '') : ''}</span>${rInfo('Cómo leer el radar', [`Ordena tus valores y aplica tus reglas. Cumplen los que están en tu rango (${rango} sobre la media de 200) con fundamentales que cumplen. Por debajo de la media, solo con fundamentales que cumplen y en tramos pequeños.`, 'La nota es la de las 5 estrellas de WIT, sobre 25. La decisión es tuya.', ck.aviso])}</div>`;
+  const todos = Object.values(RAD.por), viejos = todos.filter(v => v.aviso);
+  if (viejos.length) s += `<p class="r-aviso">⚠️ ${viejos.length === todos.length ? 'Yahoo no respondió: todo va con los datos guardados.' : 'Yahoo no respondió para ' + rH(viejos.map(v => v.nombre).join(', ')) + ': van con los datos guardados.'}</p>`;
+
+  // arriba: lo que queda del mes, cuántos cumplen, la referencia y los avisos de TradingView
+  const tile = (l, v, cls, info) => `<div class="tile ${cls}"><div class="lbl"><span>${rH(l)}</span>${rInfo(l, info)}</div><div class="val">${v}</div></div>`;
+  const cuentas = [`Objetivo (${c.version || 'presupuesto'}): ${fmt(c.objetivo)}.`, `Este mes has comprado ${fmt2(c.comprado || 0)} y vendido ${fmt2(c.vendido || 0)}: lo vendido se vuelve a invertir.`, c.queda != null ? `Exacto: ${fmt2(c.queda)}; en múltiplos de 50, ${fmt(res.queda)}.` : '', c.extractos_hasta ? `Extractos de Trade Republic hasta el ${rFecha(c.extractos_hasta)}.` : '', c.banda ? `Entre el 20 y el 30 % de tu ingreso (${fmt(c.ingreso)}) serían de ${fmt(c.banda[0])} a ${fmt(c.banda[1])} al mes.` : ''];
+  const tq = res.queda == null ? tile('Presupuesto de ' + res.mes, 'Sin presupuesto', 'orange', [`No hay presupuesto de inversión para ${res.mes}: revísalo en la pestaña Presupuesto.`])
+    : res.ya_esta ? tile('Inversión de ' + res.mes, 'Hecha', 'aqua', cuentas) : tile('Te quedan en ' + res.mes, fmt(res.queda), 'aqua', cuentas);
+  const nC = res.cumplen.length, nR = res.cumplen.filter(x => x.estado === 'en_rango').length, ref = res.referencia;
+  s += `<div class="grid tiles">${tq}${tile('Cumplen tus reglas', String(nC), 'violet', [`En tu rango: ${nR}. En tramos pequeños: ${nC - nR}.`, 'Bitcoin, Ethereum y Coeur van aparte (pregunta 23): no entran.'])}`
+    + (ref ? tile(ref.nombre, rPct(ref.dist200), 'blue', [ref.frase, 'Es la referencia del mercado: no entra en las cuentas.']) : '')
+    + tile('Avisos en TradingView', String((R.alertas || []).length), 'yellow', (R.alertas || []).length ? ['Te avisan si un valor con fundamentales que cumplen baja a su rango:'].concat(R.alertas.map(a => `${a.nombre}: a ${rDin(a.precio, a.divisa)}`)) : ['Ninguno: no hay valores con fundamentales que cumplen por encima de tu rango.']) + '</div>';
+
+  s += `<div class="grid cards half"><div class="card"><h2>Cumplen tus reglas hoy ${rInfo('Cumplen tus reglas', ['Ordenados por nota y, si empatan, por cercanía a la media de 200.', 'Toca uno para ir a su ficha.'])}</h2>${rChips(res.cumplen)}</div>`
+    + `<div class="card"><h2>Reparto ${rInfo('Cómo se reparte', ['Reparte la cifra entre los que cumplen, del de mejor nota al de peor: en tu rango, una parte entera; en tramos pequeños, media parte.', 'Siempre en múltiplos de 50: si no llega para todos, salen los últimos.', 'Es una cuenta, no un consejo: eliges tú.'])}</h2><div id="rRep">${rReparto()}</div></div></div>`;
+
+  // acciones, con filtro
+  const F = { todas: ['Todas', () => true], cumplen: ['Cumplen', v => v.cumple], cartera: ['En cartera', v => v.en_cartera > 0], encima: ['Por encima', v => v.estado === 'encima'] };
+  if (!F[RAD.filtro]) RAD.filtro = 'todas';
+  s += `<div class="r-sec"><h2>Acciones</h2><div class="seg" role="group" aria-label="Filtrar acciones">${Object.entries(F).map(([k, [l, fn]]) => `<button data-rfiltro="${k}" class="${RAD.filtro === k ? 'on' : ''}" aria-pressed="${RAD.filtro === k}">${l} (${R.acciones.filter(fn).length})</button>`).join('')}</div></div>`;
+  s += `<div class="r-ley"><span><i style="background:var(--s1)"></i>Precio de un año</span><span><i class="m"></i>Media de 200</span><span><i class="b"></i>Tu rango (${rango})</span></div>`;
+  const acc = R.acciones.filter(F[RAD.filtro][1]);
+  s += acc.length ? `<div class="r-cards">${acc.map(v => rCard(v, 'accion')).join('')}</div>` : '<p class="r-nada">Ninguna con este filtro.</p>';
+  if (R.fondos.length) s += `<div class="r-sec"><h2>Fondos e índices</h2>${rInfo('Fondos e índices', ['En los fondos solo se mira tu rango frente a la media de 200: no tienen nota de WIT.', 'Los índices son referencia: no cuentan.'])}</div><div class="r-cards">${R.fondos.map(v => rCard(v, 'fondo')).join('')}</div>`;
+  if (R.sin_conviccion.length) s += `<div class="r-sec"><h2>Sin convicción · pregunta 23</h2>${rInfo('Pregunta 23', [ck.p23 || '', 'No entran en «cumplen» ni en el reparto. Aquí ves su tendencia, su peso en tu cartera y, en Coeur, cómo va el negocio trimestre a trimestre.'])}</div><div class="r-cards">${R.sin_conviccion.map(v => rCard(v, 'p23')).join('')}</div>`;
+  if ((R.sin_datos || []).length) s += `<div class="card mt"><h2>Sin datos hoy</h2>${R.sin_datos.map(x => `<p class="r-nada"><b>${rH(x.nombre)}</b> (${rH(x.ticker)}): ${rH(x.motivo)}</p>`).join('')}</div>`;
+  if ((ck.recuerda || []).length) s += `<div class="card mt"><h2>Recuerda ${rInfo('De dónde sale', [ck.fuente])}</h2><div class="r-mini">${ck.recuerda.map(x => `<div>${rH(x)}</div>`).join('')}</div></div>`;
+  box.innerHTML = s;
+  box.querySelectorAll('.r-chart[data-rg]').forEach(el => { const v = RAD.por[el.dataset.rg]; if (v) { el.innerHTML = rChart(v, ancho(el, 340)); hoverTips(el); } });
+}
+
+function rChips(lista) {
+  if (!lista.length) return '<p class="r-nada">Hoy ningún valor cumple tus reglas.</p>';
+  const grupo = (est, titulo) => {
+    const xs = lista.filter(x => x.estado === est); if (!xs.length) return '';
+    return `<p class="r-sub">${titulo}</p><div class="r-chips">${xs.map(x => { const v = RAD.por[x.ticker] || {}; return `<button class="r-chip r-${(R_EST[x.estado] || ['info'])[0]}" data-rir="${rH(x.ticker)}">${logoImg(v.web, x.nombre)}<span>${rH(x.nombre)}</span><span class="r-cd">${rPct(x.dist200)}${x.nota ? ' · ' + rH(x.nota.split(',')[0]) : ''}</span></button>`; }).join('')}</div>`;
+  };
+  return grupo('en_rango', 'En tu rango') + grupo('tramos', 'Por debajo de la media, en tramos pequeños');
+}
+
+function rReparto() {
+  const res = RADAR.resumen, reps = res.repartos || {}, ks = Object.keys(reps).map(Number).sort((a, b) => a - b);
+  if (!ks.length) return `<p class="r-nada">${res.queda == null ? 'Sin presupuesto del mes no hay reparto.' : 'Hoy ningún valor cumple tus reglas: no hay reparto.'}</p>`;
+  if (RAD.cifra == null || !reps[RAD.cifra]) RAD.cifra = reps[res.queda] ? res.queda : ks[ks.length - 1];
+  const rep = reps[RAD.cifra], i = ks.indexOf(RAD.cifra);
+  let s = `<div class="r-step"><button data-rpaso="-1" aria-label="50 € menos" ${i <= 0 ? 'disabled' : ''}>−</button><b aria-live="polite">${fmt(RAD.cifra)}</b><button data-rpaso="1" aria-label="50 € más" ${i >= ks.length - 1 ? 'disabled' : ''}>+</button></div><div class="r-rep">`;
+  s += rep.i.map(([t, x]) => { const v = RAD.por[t] || {}, et = (R_EST[v.estado] || ['', ''])[1]; return `<div class="r-rrow">${logoImg(v.web, v.nombre)}<div class="r-rn"><b>${rH(v.nombre || t)}</b><span>${rH(et)}${v.dist200 != null ? ' · ' + rPct(v.dist200) : ''}</span></div><span class="r-ri">${fmt(x)}</span></div>`; }).join('') + '</div>';
+  if (rep.f && rep.f.length) s += `<p class="r-nada">Con ${fmt(RAD.cifra)} no llega a 50 € para: ${rH(rep.f.map(t => (RAD.por[t] || {}).nombre || t).join(', '))}.</p>`;
+  return s;
+}
+
+function rCard(v, modo) {
+  const [ec, et] = R_EST[v.estado] || ['info', ''], n = v.nota, t = rH(v.ticker), abierto = RAD.abiertos.has(v.ticker);
+  const mas = [`Precio del ${rFecha(v.fecha)}: ${rDin(v.precio, v.divisa)}.`, v.media200 != null ? `Media de 200: ${rDin(v.media200, v.divisa)}.` : '', v.media50 != null ? `Media de 50: ${rDin(v.media50, v.divisa)} (${rPct(v.dist50)}).` : '', v.max1a != null ? `Desde el máximo de un año: ${rPct(v.max1a)}.` : '', v.ult5 != null ? `Última semana: ${rPct(v.ult5)}.` : '', v.per ? `PER: ${rNum(v.per, 1)}.` : v.perdidas ? 'PER: no aplica (pérdidas).' : ''];
+  let s = `<article class="card r-card r-${ec}" id="r-${t}"><div class="r-head">${logoImg(v.web, v.nombre)}<div class="r-name"><b>${rH(v.nombre)}</b><span>${t}${et ? ' · ' + rH(et) : ''}</span></div>`
+    + (n ? `<div class="r-nota" aria-label="Nota ${n.total} de ${n.max}"><b>${n.total}</b>/${n.max}${n.completa ? '' : rInfo('Nota incompleta', [n.texto])}</div>` : '') + '</div>';
+  s += `<div class="r-precio"><b>${rDin(v.precio, v.divisa)}</b><span>${v.dist200 == null ? 'sin media de 200 todavía' : rPct(v.dist200) + ' frente a la media de 200'}</span>${rInfo(v.nombre, mas, 'Más datos del precio de ' + v.nombre)}</div>`;
+  s += `<p class="r-frase">${rH(v.frase)}</p>`;
+  if (v.aviso) s += `<p class="r-tend">⚠️ ${rH(v.aviso)}</p>`;
+  if (modo === 'p23') s += `<p class="r-tend">${v.tendencia ? rH(v.tendencia) + ' ' : ''}No entra en «cumplen» ni en el reparto: está en tu lista sin convicción (pregunta 23).</p>`;
+  s += `<div class="r-chart" data-rg="${t}"></div>`;
+  if (n) s += `<div class="r-stars">${R_AP.map(([k, l]) => { const e = (n.estrellas || {})[k]; return `<div><span>${l}</span>${e == null ? '<span class="r-dots"><em>sin datos</em></span>' : `<span class="r-dots" role="img" aria-label="${l}: ${e} de 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= e ? 'on' : ''}"></i>`).join('')}</span>`}</div>`; }).join('')}</div>`;
+  if (modo === 'p23' && v.p23 && (v.p23.negocio || []).length) s += rNegocio(v);
+  s += `<p class="r-peso">${v.en_cartera > 0 ? `En tu cartera: <b>${fmt(v.en_cartera)}</b> · ${rNum(v.peso_cartera, 1)} % del total${v.tipo === 'accion' ? ` · ${rNum(v.peso_acciones, 1)} % de tus acciones` : ''}` : 'No lo tienes en cartera.'}</p>`;
+  const tv = rUrl(v.tv_url);
+  s += `<div class="r-btns">${tv ? `<a class="r-btn" href="${tv}" target="_blank" rel="noopener">TradingView ↗</a>` : ''}${v.bloques ? `<button class="r-btn" data-rabrir="${t}" aria-expanded="${abierto}" aria-controls="rd-${t}"><span class="r-i">i</span>Checklist de WIT</button>` : ''}</div>`;
+  if (v.bloques) s += `<div class="r-det" id="rd-${t}"${abierto ? '' : ' hidden'}>${abierto ? rDetalle(v) : ''}</div>`;
+  return s + '</article>';
+}
+
+function rNegocio(v) {
+  const p = v.p23, dv = p.divisa_fin || v.divisa;
+  return `<div class="r-tabla-w"><table class="r-tabla"><thead><tr><th>Trimestre</th><th>Ingresos</th><th>Beneficio</th><th>Caja</th><th>Deuda</th></tr></thead><tbody>${p.negocio.map(q => `<tr><td>${rFecha(q.fecha)}</td><td>${rGrande(q.ingresos, dv)}</td><td>${rGrande(q.neto, dv)}</td><td>${rGrande(q.caja, dv)}</td><td>${rGrande(q.deuda, dv)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function rDetalle(v) {
+  let s = '';
+  (v.bloques || []).forEach(b => {
+    s += `<h3>${b.n} · ${rH(b.nombre)}</h3>`;
+    (b.items || []).forEach(it => {
+      const tag = it.tipo === 'opinion' ? `Opinión del agente${it.fecha ? ' del ' + rH(it.fecha) : ''}${it.verificada ? '' : ', sin comprobar'}: revísala.` : it.tipo === 'joan' ? 'Te toca a ti.' : `Dato${it.fecha ? ' del ' + rH(it.fecha) : ''}.`;
+      s += `<div class="r-q r-q-${rH(it.tipo)}"><p class="r-qp"><span class="r-qn">${(it.ns || []).join(' y ')}</span>${rH(it.pregunta)}</p><p>${rH(it.texto)}</p><p class="r-tag">${tag}</p></div>`;
+    });
+  });
+  if ((v.notas || []).length) s += `<h3>Tus notas</h3>${v.notas.map(x => `<p>${rH(x)}</p>`).join('')}`;
+  const fu = ((v.opinion || {}).fuentes || []).map(rUrl).filter(Boolean);
+  if (fu.length) s += `<h3>Fuentes de las opiniones</h3><ul class="r-fuentes">${fu.map(u => `<li><a href="${u}" target="_blank" rel="noopener">${u.replace(/^https:\/\/(www\.)?/, '').split('/')[0]}</a></li>`).join('')}</ul>`;
+  const dec = ((RADAR.checklist || {}).decision || []).map(x => x.toLowerCase());
+  return s + `<p class="r-decide">Decisión final de WIT${dec.length ? ' (' + rH(dec.slice(0, -1).join(', ') + ' o ' + dec[dec.length - 1]) + ')' : ''}: la tomas tú.</p>`;
+}
+
+function rChart(v, W) {
+  const g = v.grafica || {}, P = g.p || [], M = g.m || [], n = P.length;
+  if (n < 2) return '<p class="r-nada">Sin gráfica.</p>';
+  const H = Math.round(Math.min(150, Math.max(110, W * 0.36))), pt = 8, pb = 8, pl = 2, pr = 8;
+  const rg = (RADAR.reglas || {}).rango || { desde: 0, hasta: 5 };
+  const lo = M.map(m => m == null ? null : m * (1 + rg.desde / 100)), hi = M.map(m => m == null ? null : m * (1 + rg.hasta / 100));
+  const vals = P.concat(M, hi).filter(x => x != null);
+  let mn = Math.min(...vals), mx = Math.max(...vals); const pad = (mx - mn) * 0.06 || 1; mn -= pad; mx += pad;
+  const dx = (W - pl - pr) / (n - 1), x = i => +(pl + i * dx).toFixed(1), y = val => +(pt + (mx - val) * (H - pt - pb) / (mx - mn)).toFixed(1);
+  const idx = M.map((m, i) => m == null ? -1 : i).filter(i => i >= 0);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Precio de ${rH(v.nombre)} en el último año frente a su media de 200">`;
+  if (idx.length > 1) {
+    s += `<path d="M${idx.map(i => x(i) + ',' + y(hi[i])).join('L')}L${idx.slice().reverse().map(i => x(i) + ',' + y(lo[i])).join('L')}Z" fill="var(--s3)" opacity=".28"/>`;
+    s += `<path d="M${idx.map(i => x(i) + ',' + y(M[i])).join('L')}" fill="none" stroke="var(--text-3)" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+  }
+  s += `<path d="M${P.map((p, i) => x(i) + ',' + y(p)).join('L')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s += `<circle cx="${x(n - 1)}" cy="${y(P[n - 1])}" r="4" fill="var(--s1)"/>`;
+  s += P.map((p, i) => `<rect x="${Math.max(0, x(i) - dx / 2).toFixed(1)}" y="0" width="${dx.toFixed(1)}" height="${H}" fill="transparent" data-tip="${rTip(rFecha((g.f || [])[i]), [`Precio: ${rDin(p, v.divisa)}`, M[i] != null ? `Media de 200: ${rDin(M[i], v.divisa)}` : ''])}"/>`).join('');
+  return s + '</svg>';
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest || !e.target.closest('#v-radar')) return;
+  const f = e.target.closest('[data-rfiltro]'); if (f) { RAD.filtro = f.dataset.rfiltro; renderRadar(); return; }
+  const p = e.target.closest('[data-rpaso]');
+  if (p) {
+    const ks = Object.keys(RADAR.resumen.repartos || {}).map(Number).sort((a, b) => a - b), i = ks.indexOf(RAD.cifra) + +p.dataset.rpaso;
+    if (i >= 0 && i < ks.length) { RAD.cifra = ks[i]; $('rRep').innerHTML = rReparto(); const b = $('rRep').querySelector(`[data-rpaso="${p.dataset.rpaso}"]`); if (b && !b.disabled) b.focus(); }
+    return;
+  }
+  const a = e.target.closest('[data-rabrir]');
+  if (a) {
+    const t = a.dataset.rabrir, d = document.getElementById('rd-' + t), v = RAD.por[t]; if (!d || !v) return;
+    const abrir = d.hidden; if (abrir && !d.innerHTML) d.innerHTML = rDetalle(v);
+    d.hidden = !abrir; a.setAttribute('aria-expanded', abrir); abrir ? RAD.abiertos.add(t) : RAD.abiertos.delete(t); return;
+  }
+  const go = e.target.closest('[data-rir]');
+  if (go) { const t = go.dataset.rir; if (!document.getElementById('r-' + t)) { RAD.filtro = 'todas'; renderRadar(); } const el = document.getElementById('r-' + t); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
 </script>
 </body>
 </html>

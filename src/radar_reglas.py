@@ -284,12 +284,14 @@ def precio_en(fechas, c, fecha):
     return c[i - 1] if i else None
 
 
-def per_actual(precio, trim, fechas, c):
+def per_actual(precio, trim, fechas, c, misma_divisa=True):
     """PER = k × precio × acciones / beneficio de los 4 últimos trimestres. k sale del PER que publica Yahoo al cierre
-    del último trimestre (con el beneficio de los 4 trimestres anteriores): absorbe ADR y otras monedas. Sin él, k = 1."""
+    del último trimestre (con el beneficio de los 4 trimestres anteriores): absorbe ADR y otras monedas. Sin él, k = 1
+    solo si el precio y los resultados van en la misma moneda; si no (TSMC en dólares con resultados en TWD), k = None:
+    se usa el PER de Yahoo del último trimestre o no hay PER, nunca una mezcla de monedas."""
     neto = suma_12m(trim, "neto")
     acciones, _ = ultimo(trim, "acciones")
-    out = {"per": None, "k": 1.0, "perdidas": False, "beneficio_12m": neto, "de_yahoo": False}
+    out = {"per": None, "k": 1.0 if misma_divisa else None, "perdidas": False, "beneficio_12m": neto, "de_yahoo": False}
     if len(trim) >= 5 and trim[-1].get("per"):
         previo = [t.get("neto") for t in trim[-5:-1]]
         p_d, acc_d = precio_en(fechas, c, trim[-1]["fecha"]), trim[-1].get("acciones") or acciones
@@ -300,8 +302,9 @@ def per_actual(precio, trim, fechas, c):
     if neto is not None and neto <= 0:
         out["perdidas"] = True
         return out
-    if neto is None or not acciones or precio is None:
-        # a Yahoo le falta algún trimestre: su PER del último trimestre, llevado al precio de hoy
+    if out["k"] is None or neto is None or not acciones or precio is None:
+        # a Yahoo le falta algún trimestre (o no hay forma de pasar de una moneda a otra): su PER del último
+        # trimestre, llevado al precio de hoy
         p_d = precio_en(fechas, c, trim[-1]["fecha"]) if trim and trim[-1].get("per") else None
         if p_d and precio is not None and trim[-1]["per"] > 0:
             out.update(per=trim[-1]["per"] * precio / p_d, de_yahoo=True)
@@ -311,7 +314,9 @@ def per_actual(precio, trim, fechas, c):
 
 
 def per_historico(anual, fechas, c, k=1.0):
-    """Media del PER al cierre de cada ejercicio con beneficio (hasta 4)."""
+    """Media del PER al cierre de cada ejercicio con beneficio (hasta 4). Sin k (monedas distintas), no hay."""
+    if k is None:
+        return None
     vals = []
     for a in anual[-4:]:
         p = precio_en(fechas, c, a["fecha"])

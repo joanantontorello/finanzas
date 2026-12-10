@@ -233,6 +233,20 @@ class Per(unittest.TestCase):
         self.assertTrue(p["perdidas"])
         self.assertEqual(r.estrella_valoracion(p["per"], 20.0, p["perdidas"], REG), 1)
 
+    def test_monedas_distintas_sin_calibrar_no_mezcla(self):
+        trim = [dict(t) for t in self.TRIM[1:]]  # 4 trimestres: no se puede calibrar k
+        p = r.per_actual(40.0, trim, self.F, self.C, misma_divisa=False)
+        self.assertEqual((p["per"], p["k"]), (None, None))
+        self.assertIsNone(r.per_historico([{"fecha": "2025-12-31", "neto": 40.0, "acciones": 100.0}], self.F, self.C, p["k"]))
+        trim[-1]["per"] = 25.0  # con el PER de Yahoo del último trimestre, sí (ya va en una sola moneda)
+        p = r.per_actual(40.0, trim, self.F, self.C, misma_divisa=False)
+        self.assertTrue(p["de_yahoo"])
+        self.assertAlmostEqual(p["per"], 25.0 * 40.0 / r.precio_en(self.F, self.C, trim[-1]["fecha"]))
+        # calibrada con 5 trimestres, la moneda da igual
+        trim5 = [dict(t) for t in self.TRIM]
+        trim5[-1]["per"] = 20.0
+        self.assertIsNotNone(r.per_actual(40.0, trim5, self.F, self.C, misma_divisa=False)["k"])
+
     def test_per_de_yahoo_si_falta_un_trimestre(self):
         trim = [dict(t) for t in self.TRIM]
         trim[3]["neto"] = None

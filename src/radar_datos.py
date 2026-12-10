@@ -103,14 +103,19 @@ def _uno(ticker, con_fund, anios):
     raise err
 
 
-def bajar(pedidos, hilos=4, solo_cache=False):
-    """pedidos: {ticker: (con_fundamentales, años)}. Devuelve ({ticker: {"h", "f", "aviso"}}, {ticker: motivo})."""
+def _dia(iso):
+    return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}"
+
+
+def bajar(pedidos, hilos=4, solo_cache=False, max_dias=10):
+    """pedidos: {ticker: (con_fundamentales, años)}. Devuelve ({ticker: {"h", "f", "aviso", "guardado"}}, {ticker: motivo}).
+    Si Yahoo falla para un valor, usa su copia guardada si tiene como mucho `max_dias` días (con --cache, la que haya)."""
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     datos, errores = {}, {}
     if solo_cache:
         for t in pedidos:
             if t in cache:
-                datos[t] = dict(cache[t], aviso=f"datos guardados del {cache[t]['t'][8:10]}/{cache[t]['t'][5:7]}")
+                datos[t] = dict(cache[t], aviso=f"datos guardados del {_dia(cache[t]['t'])}", guardado=cache[t]["t"])
             else:
                 errores[t] = "sin copia guardada"
         return datos, errores
@@ -120,12 +125,15 @@ def bajar(pedidos, hilos=4, solo_cache=False):
             t = fut[f]
             try:
                 d = f.result()
-                datos[t] = dict(d, aviso=None)
+                datos[t] = dict(d, aviso=None, guardado=None)
                 cache[t] = dict(d, t=dt.date.today().isoformat())
             except Exception as e:
-                if t in cache and (cache[t].get("f") is not None or not pedidos[t][0]):
-                    c = cache[t]
-                    datos[t] = dict(c, aviso=f"Yahoo no respondió: datos guardados del {c['t'][8:10]}/{c['t'][5:7]}")
+                c = cache.get(t)
+                if c and (c.get("f") is not None or not pedidos[t][0]):
+                    if (dt.date.today() - dt.date.fromisoformat(c["t"])).days <= max_dias:
+                        datos[t] = dict(c, aviso=f"Yahoo no respondió: datos guardados del {_dia(c['t'])}", guardado=c["t"])
+                    else:
+                        errores[t] = f"Yahoo no da datos y la copia guardada es del {_dia(c['t'])}, demasiado vieja"
                 else:
                     errores[t] = f"Yahoo no da datos ({str(e)[:80]})"
     CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")

@@ -41,6 +41,11 @@ def lista_y(nombres):
     return nombres[0] if len(nombres) == 1 else ", ".join(nombres[:-1]) + " y " + nombres[-1]
 
 
+def resumir(nombres, n=6):
+    """Hasta `n` nombres y, si hay más, «y 3 más»."""
+    return lista_y(nombres if len(nombres) <= n else nombres[:n] + [f"{len(nombres) - n} más"])
+
+
 # ───────────────────────────────────────────── el reparto de siempre (CLI) ─────────────────────────────────────────────
 def repartir(presupuesto, partes, medias=0, paso=PASO):
     """Reparte en múltiplos de `paso`: `partes` a peso entero y `medias` a medio peso. Empieza por lo redondo de
@@ -128,12 +133,18 @@ def tecnica(h, reglas):
             "tendencia": rr.tendencia(c), "soporte": rr.soporte(f, c), "grafica": rr.grafica(f, c)}
 
 
+def misma_divisa(h, f):
+    """¿El precio y los resultados van en la misma moneda? (TSMC: precio en dólares, resultados en TWD)."""
+    return not f or not f.get("divisa") or not h.get("divisa") or f["divisa"] == h["divisa"]
+
+
 def per_de(dat):
     """PER actual de un valor con datos (para comparar con sus competidores)."""
     if not dat or not dat.get("f"):
         return None
     h = dat["h"]
-    return rr.per_actual(h["cierres"][-1], dat["f"]["trimestral"], h["fechas"], h["cierres"])["per"]
+    return rr.per_actual(h["cierres"][-1], dat["f"]["trimestral"], h["fechas"], h["cierres"],
+                         misma_divisa(h, dat["f"]))["per"]
 
 
 def analizar_accion(x, dat, t, comp, cfg, reglas, opiniones):
@@ -143,7 +154,7 @@ def analizar_accion(x, dat, t, comp, cfg, reglas, opiniones):
     crec = rr.crecimiento_ingresos(anual)
     marg = rr.margenes(anual)
     sol = rr.solidez(anual, trim)
-    per = rr.per_actual(h["cierres"][-1], trim, h["fechas"], h["cierres"])
+    per = rr.per_actual(h["cierres"][-1], trim, h["fechas"], h["cierres"], misma_divisa(h, f))
     hist = rr.per_historico(anual, h["fechas"], h["cierres"], per["k"])
     vals = [[c, round(p, 1)] for c, p in comp if p]
     med = rr.mediana([p for _, p in vals])
@@ -221,6 +232,7 @@ def construir(cfg, datos, errores, universo, de_cartera, pos, opiniones, hoy, me
         es_acc_cartera = tipo == "accion"
         card = {"ticker": t, "nombre": x["nombre"] or h.get("nombre") or t, "tipo": tipo, "grupos": x["grupos"],
                 "tv": x["tv"] or rd.tv_de_yahoo(t, h.get("bolsa")), "web": x.get("web"), "aviso": dat.get("aviso"),
+                "guardado": dat.get("guardado"),
                 "en_cartera": round(v, 2),
                 "peso_acciones": round(v / total_acc * 100, 1) if total_acc and v and es_acc_cartera else 0.0,
                 "peso_cartera": round(v / total * 100, 1) if total and v else 0.0}
@@ -251,13 +263,15 @@ def construir(cfg, datos, errores, universo, de_cartera, pos, opiniones, hoy, me
     # resumen: lo que queda del mes, los que cumplen y el reparto
     mes = hoy.strftime("%Y-%m")
     ver = rr.version_presupuesto(versiones, mes) or {}
-    objetivo = ver.get("inversion_mensual") or 0
-    q = rr.queda_mes(objetivo, mes_movs, reglas["paso"])
+    objetivo = ver.get("inversion_mensual")
+    q = rr.queda_mes(objetivo or 0, mes_movs, reglas["paso"])
+    if objetivo is None:  # sin presupuesto no hay «lo que queda»: no se inventa
+        q.update(objetivo=None, queda=None, redondo=None, ya_esta=False)
     banda = rr.banda_ingresos(ver["ingreso_mensual"], reglas["paso"]) if ver.get("ingreso_mensual") else None
     elegibles = [v for v in valores if v.get("cumple") and v["ticker"] not in sin_conv and v["tipo"] in ("accion", "fondo")]
     cumplen = rr.ordenar_candidatos(elegibles)
     cands = [(v["ticker"], 1.0 if v["estado"] == "en_rango" else 0.5) for v in cumplen]
-    maximo = max(q["redondo"], rr.a_paso(objetivo, reglas["paso"]))
+    maximo = max(q["redondo"], rr.a_paso(objetivo, reglas["paso"])) if objetivo is not None else 0
     ref = next((v for v in valores if v["ticker"] == cfg.get("referencia")), None)
     nombre_mes = MESES[hoy.month - 1]
     resumen = {
@@ -266,7 +280,7 @@ def construir(cfg, datos, errores, universo, de_cartera, pos, opiniones, hoy, me
                        extractos_hasta=extractos_hasta),
         "cumplen": [{"ticker": v["ticker"], "nombre": v["nombre"], "estado": v["estado"], "dist200": v["dist200"],
                      "nota": (v.get("nota") or {}).get("texto")} for v in cumplen],
-        "repartos": {str(k): r for k, r in rr.repartos(maximo, cands, reglas["paso"]).items()},
+        "repartos": {str(k): r for k, r in rr.repartos(maximo, cands, reglas["paso"]).items()} if maximo else {},
         "referencia": {"ticker": ref["ticker"], "nombre": ref["nombre"], "dist200": ref["dist200"],
                        "frase": f"{ref['nombre']}: {ref['frase'][0].lower()}{ref['frase'][1:]}"} if ref else None,
     }
@@ -291,15 +305,24 @@ def construir(cfg, datos, errores, universo, de_cartera, pos, opiniones, hoy, me
         lineas.append(f"En tu rango y cumplen tus reglas: {lista_y(en_rango)}.")
     if tramos:
         lineas.append(f"Por debajo de la media de 200, en tramos pequeños: {lista_y(tramos)}.")
-    if not en_rango and not tramos:
+    if not valores:
+        lineas.append("⚠️ Hoy Yahoo no ha dado datos: no se ha podido revisar ningún valor.")
+    elif not en_rango and not tramos:
         lineas.append("Hoy ningún valor cumple tus reglas.")
-    lineas.append(f"Te quedan {rr.fmt_num(q['redondo'], 0)} € por invertir en {nombre_mes}." if not q["ya_esta"]
-                  else f"La inversión de {nombre_mes} ya está hecha.")
-    viejos = [v["nombre"] for v in valores if v.get("aviso")]
+    if objetivo is None:
+        lineas.append(f"No hay presupuesto de inversión para {nombre_mes}: no puedo calcular lo que te queda.")
+    elif q["ya_esta"]:
+        lineas.append(f"La inversión de {nombre_mes} ya está hecha.")
+    else:
+        lineas.append(f"Te quedan {rr.fmt_num(q['redondo'], 0)} € por invertir en {nombre_mes}.")
+    viejos = [v for v in valores if v.get("aviso")]
+    if viejos and len(viejos) == len(valores):
+        dia = min(v.get("guardado") or "" for v in viejos)
+        lineas.append(f"⚠️ Yahoo no respondió: todo va con los datos guardados{' del ' + rr.fmt_fecha(dia) if dia else ''}.")
+    elif viejos:
+        lineas.append(f"⚠️ Yahoo no respondió para {resumir([v['nombre'] for v in viejos])}: van con los datos guardados.")
     if sin_datos:
-        lineas.append(f"⚠️ Sin datos hoy: {lista_y([s['nombre'] for s in sin_datos][:6])}.")
-    if viejos and not all(v.get("aviso") for v in valores):
-        lineas.append(f"⚠️ Yahoo no respondió para {lista_y(viejos[:6])}: van con los datos guardados.")
+        lineas.append(f"⚠️ Sin datos hoy: {resumir([x['nombre'] for x in sin_datos])}.")
     lineas.append(f"→ {URL}")
     tg = "\n".join(lineas)
     ck = cfg["checklist"]
@@ -359,8 +382,11 @@ def main(argv=None):
     for v in out["acciones"]:
         n = (v.get("nota") or {}).get("texto", "")
         print(f"{v['ticker']:7}{rr.fmt_pct(v['dist200']):>8}  {n:<22} {v['frase'][:90]}")
-    print(f"\nQueda por invertir en {r['mes']}: {rr.fmt_num(r['queda'], 0)} € (exacto: {rr.fmt_num(r['cuenta']['queda'], 2)} €;"
-          f" extractos hasta el {rr.fmt_fecha(r['cuenta']['extractos_hasta'])})")
+    if r["queda"] is None:
+        print(f"\nNo hay presupuesto de inversión para {r['mes']}: no se calcula lo que queda.")
+    else:
+        print(f"\nQueda por invertir en {r['mes']}: {rr.fmt_num(r['queda'], 0)} € (exacto: {rr.fmt_num(r['cuenta']['queda'], 2)} €;"
+              f" extractos hasta el {rr.fmt_fecha(r['cuenta']['extractos_hasta'])})")
     print("Cumplen tus reglas: " + (", ".join(c["nombre"] + (f" ({c['nota']})" if c["nota"] else "") for c in r["cumplen"])
                                     or "ninguno"))
     if r["referencia"]:

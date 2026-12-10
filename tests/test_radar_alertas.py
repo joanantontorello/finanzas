@@ -121,6 +121,35 @@ class Plan(unittest.TestCase):
         p = ra.plan(radar(quiero(precio=0)), [], HOY)
         self.assertEqual(p["crear"], [])
 
+    def test_una_puesta_sin_precio_o_a_cero_se_cambia_sin_romper(self):
+        for raro in (0, None):
+            p = ra.plan(radar(quiero()), [hay(5, precio=raro)], HOY)
+            self.assertEqual((ids(p["quitar"]), len(p["crear"])), ([5], 1), raro)
+
+    def test_el_prefijo_tiene_que_ir_al_principio(self):
+        suyas = [hay(1, nombre="Mi " + ra.PREFIJO + "Celsius"), hay(2, nombre=" " + ra.PREFIJO + "Celsius")]
+        for r in (radar(), radar(quiero(precio=10.0))):
+            self.assertEqual(ra.plan(r, suyas, HOY)["quitar"], [])
+
+    def test_la_misma_accion_dos_veces_en_el_informe_crea_una(self):
+        p = ra.plan(radar(quiero(), quiero(precio=40.0)), [], HOY)
+        self.assertEqual([c["price"] for c in p["crear"]], [33.62])
+
+    def test_un_informe_raro_no_quita_nada(self):
+        with self.assertRaises(ra.Fallo):
+            ra.plan({"alertas": ["CELH"]}, [hay(5)], HOY)
+        with self.assertRaises(ra.Fallo):
+            ra.plan({"alertas": [{"ticker": "ZZZ", "precio": None}]}, [hay(5)], HOY)
+        # sin símbolo pero con un ticker conocido: su alerta se queda
+        p = ra.plan({"alertas": [{"ticker": "CELH", "nombre": "Celsius", "precio": None}]}, [hay(5)], HOY,
+                    simbolos={"CELH": "NASDAQ:CELH"})
+        self.assertEqual((p["quitar"], p["crear"], ids(p["quedan"])), ([], [], [5]))
+        p = ra.plan(radar(quiero(precio=float("inf"))), [hay(5)], HOY)
+        self.assertEqual((p["quitar"], p["crear"]), ([], []))
+        # sin_datos con tickers sueltos
+        p = ra.plan({"alertas": [], "sin_datos": ["CELH"]}, [hay(5)], HOY, simbolos={"CELH": "NASDAQ:CELH"})
+        self.assertEqual(ids(p["quedan"]), [5])
+
     def test_la_misma_accion_aunque_tradingview_cambie_la_bolsa(self):
         p = ra.plan(radar(quiero()), [hay(5, "BATS:CELH")], HOY)
         self.assertEqual((p["quitar"], p["crear"], ids(p["quedan"])), ([], [], [5]))
@@ -143,13 +172,43 @@ class TradingView(unittest.TestCase):
         a = ra.de_tradingview(d)
         self.assertEqual([x["id"] for x in a], [11, 12])
         self.assertEqual(a[0]["caduca"], dt.date(2027, 1, 9))               # creada + 30 días
-        self.assertEqual((a[1]["nombre"], a[1]["activa"], a[1]["precio"]), ("", False, None))
+        self.assertEqual((a[1]["nombre"], a[1]["activa"], a[1]["precio"]), ("", True, None))
         self.assertEqual(a[1]["caduca"], dt.date(2026, 12, 11))             # epoch en milisegundos
         self.assertEqual(ra.de_tradingview([]), [])
         self.assertEqual(ra.de_tradingview({"alerts": []}), [])
         for malo in ({"success": False}, "nada", None):
             with self.assertRaises(ra.Fallo):
                 ra.de_tradingview(malo)
+
+    def test_formas_distintas_no_cambian_la_alerta_en_cada_pasada(self):
+        base = {"alert_id": 5, "name": ra.PREFIJO + "Celsius entra en tu rango", "symbol": "NASDAQ:CELH",
+                "threshold": 33.62, "active": True}
+        for cambio in ({"threshold": "33.62"}, {"threshold": {"value": 33.62}}, {"active": "true"}, {"active": 1},
+                       {"alert_id": "5"}, {"alert_id": 5.0}, {"name": None, "alert_name": base["name"]}):
+            a = dict(base, **cambio)
+            if "active" not in cambio:
+                a.pop("active")                      # sin «active»: se da por activa
+            p = ra.plan(radar(quiero()), ra.de_tradingview({"alerts": [a]}), HOY)
+            self.assertEqual((p["quitar"], p["crear"], ids(p["quedan"])), ([], [], [5]), cambio)
+        for apagada in (False, "false", 0, "inactive"):
+            self.assertFalse(ra.de_tradingview([dict(base, active=apagada)])[0]["activa"], apagada)
+
+    def test_cada_alerta_una_vez(self):
+        a = {"alert_id": 5, "name": ra.PREFIJO + "Celsius entra en tu rango", "symbol": "NASDAQ:CELH",
+             "threshold": 33.62, "active": True}
+        tv = ra.de_tradingview({"alerts": [a, dict(a), dict(a, alert_id=True), dict(a, alert_id=5.7)]})
+        self.assertEqual(ids(tv), [5])
+        p = ra.plan(radar(quiero()), tv, HOY)
+        self.assertEqual((p["quitar"], ids(p["quedan"])), ([], [5]))
+
+    def test_sin_nombres_no_se_sabe_cuales_son_del_radar(self):
+        with self.assertRaises(ra.Fallo):
+            ra.de_tradingview({"alerts": [{"alert_id": 5, "symbol": "NASDAQ:CELH", "threshold": 1}]})
+
+    def test_fechas_en_segundos_y_numeros_raros(self):
+        self.assertEqual(ra.caduca_de({"expiration": 1797000000}), dt.date(2026, 12, 11))
+        for raro in (1797000000000000, float("nan"), float("inf"), "2026-13-45", True):
+            self.assertIsNone(ra.caduca_de({"expiration": raro, "created": raro}), raro)
 
     def test_caducidad_antes_que_creacion(self):
         a = {"expiration": "2027-01-02T00:00:00Z", "created": "2026-12-10"}
@@ -208,6 +267,25 @@ class Linea(unittest.TestCase):
             r, code, out, err = self.run_main("plan", str(self.tv))
             self.assertEqual((code, out), (2, ""), contenido)
         self.assertEqual(self.run_main("plan", str(self.dir / "no_existe.json"))[1], 2)
+
+    def test_sin_datos_con_la_config_de_verdad(self):
+        self.radar.write_text(json.dumps({"alertas": [], "sin_datos": [{"ticker": "CELH", "nombre": "Celsius",
+                                                                         "motivo": "Yahoo no da datos"}]}))
+        r, code, *_ = self.run_main("plan", str(self.tv))
+        self.assertEqual((code, r["quitar"], ids(r["quedan"])), (0, [], [5]))
+
+    def test_cualquier_error_sale_sin_plan(self):
+        with mock.patch.object(ra, "plan", side_effect=RuntimeError("roto")):
+            r, code, out, err = self.run_main("plan", str(self.tv))
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("inesperado", err)
+        with mock.patch.object(ra, "CONFIG", self.dir / "no_existe.yaml"):
+            self.assertEqual(self.run_main("plan", str(self.tv))[1], 2)
+        cfg = self.dir / "radar.yaml"
+        cfg.write_text("reglas: {alertas: {mover_si_cambia: null}}\n")
+        with mock.patch.object(ra, "CONFIG", cfg):
+            r, code, *_ = self.run_main("plan", str(self.tv))
+        self.assertEqual((code, ids(r["quedan"])), (0, [5]))
 
     def test_uso(self):
         for args in ((), ("plan",), ("crear", "x"), ("plan", "a", "b")):

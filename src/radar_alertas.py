@@ -17,6 +17,7 @@ al dashboard.
 """
 import datetime as dt
 import json
+import math
 import pathlib
 import sys
 
@@ -58,13 +59,13 @@ def deseada(a):
 def _fecha(v):
     if isinstance(v, bool) or v is None:
         return None
-    if isinstance(v, (int, float)):
-        if v < 1e9:
-            return None
-        return dt.datetime.fromtimestamp(v / 1000 if v > 1e12 else v, dt.timezone.utc).date()
     try:
+        if isinstance(v, (int, float)):
+            if not v >= 1e9:          # también NaN
+                return None
+            return dt.datetime.fromtimestamp(v / 1000 if v > 1e12 else v, dt.timezone.utc).date()
         return dt.date.fromisoformat(str(v)[:10])
-    except ValueError:
+    except (ValueError, OverflowError, OSError):
         return None
 
 
@@ -81,24 +82,61 @@ def caduca_de(a):
     return None
 
 
+NOMBRES = ("name", "alert_name", "title")
+
+
+def _id(v):
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, int):
+        return v
+    if isinstance(v, float):
+        return int(v) if v.is_integer() else None
+    if isinstance(v, str) and v.strip().isdigit():
+        return int(v.strip())
+    return None
+
+
+def _num(v):
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, dict):
+        v = v.get("value")
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) and x > 0 else None
+
+
+def _activa(v):
+    """True o False si TradingView lo dice; si no lo dice, se da por activa (así no se cambia por nada)."""
+    if isinstance(v, str):
+        v = v.strip().lower()
+        return v not in ("false", "0", "no", "inactive", "stopped")
+    return True if v is None else bool(v)
+
+
 def de_tradingview(d):
-    """Normaliza la respuesta de mcp-tv-list-alerts: [{id, nombre, simbolo, activa, precio, caduca}]."""
+    """Normaliza la respuesta de mcp-tv-list-alerts: [{id, nombre, simbolo, activa, precio, caduca}], una vez cada id."""
     if isinstance(d, dict):
         d = d.get("alerts", d.get("alertas"))
     if not isinstance(d, list):
         raise Fallo("La lista de TradingView no trae las alertas («alerts»)")
-    out = []
+    out, vistos = [], set()
     for a in d:
         if not isinstance(a, dict):
             continue
-        try:
-            i = int(a.get("alert_id", a.get("id")))
-        except (TypeError, ValueError):
+        i = _id(a.get("alert_id", a.get("id")))
+        if i is None or i in vistos:
             continue
-        p = a.get("threshold")
-        out.append({"id": i, "nombre": str(a.get("name") or ""), "simbolo": str(a.get("symbol") or ""),
-                    "activa": a.get("active") is True, "caduca": caduca_de(a),
-                    "precio": float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) else None})
+        vistos.add(i)
+        nombre = next((a[k] for k in NOMBRES if a.get(k)), "")
+        out.append({"id": i, "nombre": str(nombre), "simbolo": str(a.get("symbol") or ""),
+                    "activa": _activa(a.get("active")), "caduca": caduca_de(a), "precio": _num(a.get("threshold")),
+                    "con_nombre": any(k in a for k in NOMBRES)})
+    if out and not any(x["con_nombre"] for x in out):
+        raise Fallo("La lista de TradingView no trae los nombres de las alertas: no sé cuáles son del radar")
     return out
 
 
@@ -117,16 +155,21 @@ def plan(radar, tv, hoy, mover_si=1.5, simbolos=None):
     TradingView (config), para dejar como están las alertas de los valores que hoy se han quedado sin datos."""
     if not isinstance(radar, dict) or not isinstance(radar.get("alertas"), list):
         raise Fallo("data/radar.json no trae la lista de alertas: ejecuta antes python3 src/radar.py")
+    simbolos = simbolos or {}
     quiero, dejar = [], []
     for a in radar["alertas"]:
-        ok = isinstance(a, dict) and a.get("tv") and a.get("nombre") and isinstance(a.get("precio"), (int, float)) \
-            and not isinstance(a.get("precio"), bool) and a["precio"] > 0
-        if ok:
-            quiero.append(a)
-        elif isinstance(a, dict) and a.get("tv"):
-            dejar.append(a["tv"])                     # un dato raro: no se toca lo que haya
+        if not isinstance(a, dict):
+            raise Fallo("data/radar.json trae una alerta rara: no toco nada")
+        if a.get("tv") and a.get("nombre") and _num(a.get("precio")):
+            if not any(mismo(q["tv"], a["tv"]) for q in quiero):      # la misma acción dos veces: vale la primera
+                quiero.append(dict(a, precio=_num(a["precio"])))
+            continue
+        s = a.get("tv") or simbolos.get(a.get("ticker"))
+        if not s:
+            raise Fallo("data/radar.json trae una alerta sin símbolo: no toco nada")
+        dejar.append(s)                                               # un dato raro: no se toca lo que haya
     for x in radar.get("sin_datos") or []:
-        s = (simbolos or {}).get((x or {}).get("ticker"))
+        s = simbolos.get(x.get("ticker") if isinstance(x, dict) else x)
         if s:
             dejar.append(s)
     mias = [m for m in tv if m["nombre"].startswith(PREFIJO)]
@@ -170,14 +213,20 @@ def main(argv=None, hoy=None):
     if len(a) != 2 or a[0] != "plan":
         sys.exit(__doc__)
     try:
-        cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8")) or {}
-        mover_si = ((cfg.get("reglas") or {}).get("alertas") or {}).get("mover_si_cambia", 1.5)
+        try:
+            cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError) as x:
+            raise Fallo(f"No puedo leer config/radar.yaml: {x}")
+        mover_si = ((cfg.get("reglas") or {}).get("alertas") or {}).get("mover_si_cambia") or 1.5
         simbolos = {t: v.get("tv") for g in ("empresas", "otros") for t, v in (cfg.get(g) or {}).items()
                     if isinstance(v, dict) and v.get("tv")}
         res = plan(leer_json(RADAR, "el informe del radar"), de_tradingview(leer_json(a[1], "la lista de TradingView")),
                    hoy or dt.date.today(), mover_si, simbolos)
     except Fallo as x:
         print(f"No toco las alertas en esta pasada: {x}", file=sys.stderr)
+        sys.exit(2)
+    except Exception as x:  # noqa: BLE001 — un plan a medias es peor que ninguno
+        print(f"No toco las alertas en esta pasada: error inesperado ({type(x).__name__}: {x})", file=sys.stderr)
         sys.exit(2)
     print(json.dumps(res, ensure_ascii=False, indent=1))
     return res

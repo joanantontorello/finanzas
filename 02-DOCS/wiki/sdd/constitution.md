@@ -1,65 +1,60 @@
 ---
 type: constitution
 title: finanzas — Constitution
-description: Draft written by rsc onboard from the accepted plan; not ratified.
+description: Reglas de la casa del proyecto de finanzas de Joan. Las respetan todas las fases (spec, plan, código, revisión).
 tags: [sdd, constitution]
-timestamp: 2026-12-09T17:07:22Z
+timestamp: 2026-12-09T18:00:00Z
 topic: sdd
-status: draft
-version: draft
+status: ratified
+version: v1.0.0
 ---
 
-# finanzas — Constitution
+# finanzas — Constitución (reglas de la casa)
 
-> **borrador — complétalo con la fase `constitution` antes del primer SDD.**
-> Draft: complete it with the `constitution` phase before the first SDD feature. It holds only what
-> onboarding knew; it ratifies no principle. Ratifying it removes `status: draft` and starts at v1.0.0.
+> v1.0.0 · ratificada el 10/12/2026 (sale de `CLAUDE.md` y de lo que Joan ya pidió; la confirmó al aprobar la spec del radar) · última enmienda: 10/12/2026
 
-## Known facts (from onboarding)
+Son las reglas que, si se rompen, el trabajo está mal aunque funcione. El detalle de cómo funciona cada pieza está en [sistema.md](../sistema.md).
 
-- Goal: Finanzas personales de Joan: importar extractos cada semana, cierre mensual, presupuesto, balance y flujo de caja, dashboard en Vercel y radar de inversiones (agente que revisa su cartera y su radar c
-- Project kind: mixed · software scope: growing
-- How code changes land: straight on the default branch (`--workflow main`).
-- Stack evidence: No stack evidence was detected at install. To be decided in the `constitution` phase.
+## 1. Stack
+1. Todo local y gratis: Python 3.9 de sistema con la librería estándar y PyYAML, SQLite (`data/finanzas.db`) y un dashboard estático (`dashboard/index.html`, un solo fichero) en Vercel. No se añaden servicios de pago ni dependencias nuevas (pandas, yfinance…) sin el OK de Joan.
 
-## 1. Stack canon
+## 2. Calidad
+2. El código nuevo con lógica (reglas, cuentas, repartos) trae tests de `unittest` y pasan: `python3 -m unittest discover -s tests -v`.
+3. El JavaScript del dashboard pasa `node --check` y la vista se prueba en la vista previa local «finanzas-dashboard» (puerto 8765) antes de publicar.
+4. Una fuente de datos caída no rompe la ejecución: el valor sale como «sin datos» y el resto sigue.
 
-No stack evidence was detected at install. To be decided in the `constitution` phase.
+## 3. Convenciones
+5. Todo en español, de tú y sin tecnicismos: textos de la interfaz, avisos de Telegram, wiki y mensajes de commit.
+6. Commits con gitmoji al principio del mensaje.
 
-## 2. Quality bar
+## 4. Publicar
+7. Al acabar: `python3 src/report.py`, commit, `git -C /Users/juanan/finanzas push` (comando suelto) y `vercel --prod --yes`. Joan quiere que se haga sin preguntar.
+8. La autoría de git es de Joan: sin `Co-Authored-By` de una IA ni pies de «generado con».
 
-_Pending — to be completed in the `constitution` phase._
+## 5. Privacidad y dinero
+9. A servicios externos (Yahoo, TradingView…) solo se mandan tickers. Nunca importes, posiciones ni nada sobre su dinero. Su dinero, su pareja y su salud no salen de aquí sin su OK.
+10. No somos asesores: nunca «compra X» ni «vende X». Se dan los datos, se aplican sus reglas y se hacen las cuentas. Los importes, siempre redondos: múltiplos de 50.
+11. Nunca se borran movimientos: se corrigen con `python3 src/ingest.py set …`, con reglas o con `config/ajustes.yaml`. `data/categorias.json` no se cambia sin decírselo.
 
-## 3. Conventions
+## 6. Interfaz
+12. Nada de letra pequeña: lo secundario va detrás de una «i» que se abre al tocar.
+13. Diseño plano: se destaca con rellenos planos, no con bordes ni sombras.
+14. Avisos del tipo «cuando pasa X, entonces Y» mejor que revisiones fijas cuando se pueda.
 
-_Pending — to be completed in the `constitution` phase._
+## 7. Conocimiento
+15. Cada decisión importante va a `02-DOCS/wiki/sdd/decisions.md` con fecha, opciones y porqué. Cada pieza nueva se enlaza desde `02-DOCS/wiki/index.md`.
 
-## 4. Branching & shipping
-
-Chosen at install: straight on the default branch. _Pending — to be completed in the `constitution` phase._
-
-## 5. Security & privacy floor
-
-_Pending — to be completed in the `constitution` phase._
-
-## 6. UX / accessibility floor (if there is a UI)
-
-_Pending — to be completed in the `constitution` phase._
-
-## 7. Performance budgets (where they matter)
-
-_Pending — to be completed in the `constitution` phase._
-
-## 8. Knowledge & decisions
-
-_Pending — to be completed in the `constitution` phase._
-
-## Definition of Done (the merge bar `verify` runs against)
-
-_Pending — to be completed in the `constitution` phase._
+## Definition of Done (lo que comprueba `verify`)
+- [ ] Tests de `unittest` en verde (regla 2) y `node --check` del JavaScript (regla 3).
+- [ ] Vista probada en la vista previa local y, después de publicar, en la URL de Vercel.
+- [ ] Ningún dato de dinero sale hacia fuera (regla 9): revisado en el código que llama a servicios externos.
+- [ ] Ningún texto dice «compra» o «vende» como orden (regla 10); importes en múltiplos de 50.
+- [ ] Wiki y `decisions.md` al día (regla 15).
 
 ## Amendment log (append-only)
 
 | Date | Version | Change | Why |
 |------|---------|--------|-----|
 | 2026-12-09 | draft | Draft generated by `rsc onboard`. | The SDD floor needs a constitution; ratification is the `constitution` phase's. |
+| 2026-12-09 | v1.0.0 | Reglas 1-15 y Definition of Done, sacadas de `CLAUDE.md`, `sistema.md` y las preferencias de Joan. Ratificación provisional. | Primera feature con ASDD (radar de inversiones). Joan la confirma al aprobar la spec. |
+| 2026-12-10 | v1.0.0 | Ratificada. | Joan aprobó la spec del radar (que la hereda) con «Sí, hazlo hasta el final». |

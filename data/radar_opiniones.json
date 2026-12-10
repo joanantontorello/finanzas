@@ -1,0 +1,566 @@
+{
+ "_nota": "Opiniones del agente para las preguntas cualitativas de WIT (1-6, 9, 11-13, 21 y 22). Son opinión, no datos ni consejos: contrástalas. verificada = el agente comprobó en la web los hechos que cambian (CEO, cambios en la dirección, previsiones) en la fecha indicada.",
+ "AAPL": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/",
+   "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+   "https://www.ithinkdiff.com/apple-q4-2026-results-revenue-114-5-billion/"
+  ],
+  "negocio": "Diseña el iPhone (la mitad de sus ventas), Mac, iPad y relojes, y cobra por servicios como App Store o iCloud; desde el 1/9/2026 la dirige John Ternus, antes jefe de ingeniería de hardware.",
+  "futuro": "Muy probable: su marca y su ecosistema de aparatos y servicios retienen a cientos de millones de usuarios, aunque tendrá que acertar con la IA.",
+  "ventaja": "Marca premium y un ecosistema cerrado (aparatos, chips propios y servicios) del que cuesta salir; la perdería si un rival ofreciera algo claramente mejor, por ejemplo con IA.",
+  "clientes": "Llega a millones de consumidores sin depender de ninguno, pero sí del iPhone y de fabricar en Asia; compite con Samsung y marcas chinas, y Google le paga por ser su buscador por defecto.",
+  "directivos": "Tim Cook pasó de CEO a presidente ejecutivo el 1/9/2026 en un relevo planificado; entre 2025 y 2026 se jubilan también veteranos como el director de operaciones y la jefa jurídica.",
+  "previsiones": "El 2/11/2026 previó que el trimestre de Navidad crecerá un 7-10 % pese a la falta de producto (sería su mejor trimestre), con algo menos de margen por el coste de la memoria.",
+  "razones": [
+   "Ventas +12 % en el trimestre a septiembre de 2026",
+   "Servicios en máximos y con más margen que los aparatos",
+   "Clientes muy fieles a su ecosistema"
+  ],
+  "riesgos": [
+   "CEO nuevo desde septiembre de 2026, aún por demostrar",
+   "Coste de la memoria al alza y aranceles",
+   "Juicios antimonopolio (App Store, acuerdo con Google)"
+  ]
+ },
+ "MSFT": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://news.microsoft.com/source/2026/10/28/microsoft-announces-first-quarter-results-2/",
+   "https://siliconangle.com/2026/10/28/microsofts-stock-rises-on-solid-earnings-and-revenue-beat-with-azure-growing-48/",
+   "https://blogs.microsoft.com/blog/2026/03/12/microsoft-announces-experiences-devices-leadership-changes/"
+  ],
+  "negocio": "Gana con la nube Azure, Office/365, Windows, LinkedIn y Xbox, cada vez más con IA (Copilot); la dirige Satya Nadella desde 2014, que la llevó a la nube y a aliarse con OpenAI.",
+  "futuro": "Muy probable: empresas y gobiernos de todo el mundo trabajan cada día con su software y su nube.",
+  "ventaja": "Está en el día a día de casi todas las empresas y cambiarse cuesta mucho; la perdería si la IA hiciera prescindibles sus programas o la nube dejara de tener diferencias.",
+  "clientes": "Millones de empresas clientes; su mayor dependencia es OpenAI, socio y gran cliente de Azure, y compite con Amazon y Google en la nube y con nuevas herramientas de IA.",
+  "directivos": "CEO y CFO (Amy Hood) sin cambios; en 2026 se retiraron Phil Spencer (Xbox), relevado por Asha Sharma, y Rajesh Jha (Office y Windows), cuya área se repartió.",
+  "previsiones": "El 28/10/2026 previó ventas de 96.000-97.100 millones $ en octubre-diciembre (+18-19 %) y que Azure acelere al 49-50 %, con más de 50.000 millones de inversión.",
+  "razones": [
+   "Azure creció un 48 % en el trimestre a septiembre de 2026",
+   "Ingresos muy recurrentes por suscripciones",
+   "Ya cobra por la IA dentro de programas muy usados"
+  ],
+  "riesgos": [
+   "Inversión enorme en centros de datos que tiene que rentabilizar",
+   "Retrasos en la capacidad que le entregan terceros",
+   "Dependencia de su relación con OpenAI"
+  ]
+ },
+ "GOOGL": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://9to5google.com/2026/10/28/alphabet-q3-2026-earnings/",
+   "https://quartr.com/events/alphabet-inc-goog-q3-2026_3ebmqmdr",
+   "https://axios.com/2026/08/06/googles-ai-leadership-shuffle"
+  ],
+  "negocio": "Gana sobre todo con anuncios en el buscador Google y en YouTube, más Google Cloud y suscripciones; la dirige Sundar Pichai (Google desde 2015, Alphabet desde 2019), volcado en la IA Gemini.",
+  "futuro": "Muy probable: Google es la puerta de entrada a internet para miles de millones de personas, aunque la IA está cambiando la forma de buscar.",
+  "ventaja": "Escala única en buscador, YouTube, Android, datos y chips propios para IA (TPU); la perdería si los asistentes de IA de otros sustituyeran al buscador como hábito.",
+  "clientes": "Millones de anunciantes sin depender de ninguno; domina la búsqueda, pero compite con OpenAI y otros en IA, y con Amazon y Microsoft en la nube.",
+  "directivos": "CEO y CFO (Anat Ashkenazi) sin cambios; en agosto de 2026 Demis Hassabis dejó de dirigir DeepMind (pasa a presidirla) y Jeff Dean se fue de Google.",
+  "previsiones": "El 28/10/2026 mantuvo su inversión prevista para 2026 (195.000-205.000 millones $) y avisó de que en 2027 subirá con fuerza.",
+  "razones": [
+   "Google Cloud duplicó ventas (+103 %) en el tercer trimestre",
+   "Buscador y YouTube, negocios muy rentables",
+   "Modelos Gemini y chips TPU propios"
+  ],
+  "riesgos": [
+   "La IA puede cambiar cómo se busca y restar anuncios",
+   "Gasto récord en IA, aún mayor en 2027",
+   "Juicios antimonopolio en EE. UU. y Europa"
+  ]
+ },
+ "AMZN": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+   "https://www.morningstar.com/news/dow-jones/202607158666/aws-insider-dave-brown-leaving-amazon-after-19-years"
+  ],
+  "negocio": "Tienda online, publicidad y la nube AWS, muy rentable; la dirige desde julio de 2021 Andy Jassy, creador de AWS, que ha recortado costes y apuesta fuerte por la IA.",
+  "futuro": "Muy probable: es la infraestructura del comercio por internet y de la nube para millones de negocios y hogares.",
+  "ventaja": "Red logística y nube a una escala difícil de copiar, y Prime, que fideliza; la perdería si Microsoft o Google le ganaran la nube o su tienda dejara de ser la más cómoda.",
+  "clientes": "Millones de clientes y de negocios que usan su tienda, sin grandes dependencias; AWS lidera la nube pero Microsoft y Google crecen, y la tienda compite con Walmart, Temu o Shein.",
+  "directivos": "CEO y CFO (Brian Olsavsky) sin cambios; en julio de 2026 se fue Dave Brown, jefe de computación de AWS, tras 19 años, y lo sustituye Dave Treadwell.",
+  "previsiones": "El 29/10/2026 previó ventas de 240.000-247.000 millones $ en el cuarto trimestre (+12-16 %), algo menos de lo esperado, y mantuvo unos 220.000 millones de inversión en 2026.",
+  "razones": [
+   "AWS creció un 39 % en el tercer trimestre, su mejor ritmo en casi 5 años",
+   "Margen operativo récord (13,9 %)",
+   "Publicidad creciendo con fuerza"
+  ],
+  "riesgos": [
+   "Inversión enorme en IA que consume caja",
+   "Competencia en la nube (Microsoft, Google)",
+   "Consumo y aranceles pueden frenar la tienda"
+  ]
+ },
+ "NVDA": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+   "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+  ],
+  "negocio": "Diseña los chips y el software (CUDA) con los que se entrena y usa la IA en centros de datos; tras dimitir Jensen Huang el 12/11/2026, la dirige como interina Colette Kress, su CFO.",
+  "futuro": "Probable: hoy es la referencia en chips para IA, aunque su tamaño depende de que el gasto mundial en IA continúe.",
+  "ventaja": "Chips, software CUDA y redes forman un estándar que los programadores ya dominan; la perdería si los chips propios de sus clientes o AMD igualaran rendimiento y coste.",
+  "clientes": "Gran parte de sus ventas viene de pocos gigantes de la nube y la IA; domina el mercado, pero esos clientes diseñan chips propios y AMD compite fuerte.",
+  "directivos": "Jensen Huang, cofundador y CEO desde 1993, dimitió el 12/11/2026 sin que la empresa diera el motivo; Kress es CEO interina y el consejo busca sustituto.",
+  "previsiones": "El 17/11/2026 previó unos 130.000 millones $ de ventas (+/-3 %) en el trimestre que acaba en enero, otro récord, sin contar ventas de chips de IA en China.",
+  "razones": [
+   "Ventas de 115.800 millones $ en el último trimestre (+103 %)",
+   "Márgenes muy altos (cerca del 75 %)",
+   "Fuerte arranque de su nueva generación Vera Rubin"
+  ],
+  "riesgos": [
+   "Sin CEO fijo tras la salida de su fundador",
+   "Depende de que el gasto en IA no se frene",
+   "Restricciones para exportar a China"
+  ]
+ },
+ "META": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+   "https://news.bgov.com/bloomberg-government-news/metas-chief-global-affairs-officer-joel-kaplan-departing-1"
+  ],
+  "negocio": "Gana casi todo con anuncios en Facebook, Instagram y WhatsApp, y gasta mucho en IA y en gafas y realidad virtual; la dirige su fundador, Mark Zuckerberg, desde 2004.",
+  "futuro": "Probable: sus apps las usan a diario miles de millones de personas, aunque las modas en redes sociales cambian rápido.",
+  "ventaja": "Miles de millones de usuarios y datos para afinar anuncios; la perdería si la gente joven se pasara a otras apps (como TikTok) o la ley limitara el uso de datos.",
+  "clientes": "Millones de anunciantes sin depender de ninguno; compite por la atención y la publicidad con Google, YouTube, TikTok y Amazon.",
+  "directivos": "Zuckerberg y la CFO Susan Li siguen; en enero de 2026 fichó a Dina Powell McCormick como presidenta, y sus jefes de asuntos públicos e infraestructura se irán en 2027.",
+  "previsiones": "El 21/10/2026 previó ingresos de 73.000-76.000 millones $ en el cuarto trimestre y subió su gasto total de 2026 por un cargo legal de unos 9.900 millones.",
+  "razones": [
+   "Publicidad muy rentable y en crecimiento",
+   "Uso diario masivo de sus apps",
+   "La IA ayuda a que sus anuncios funcionen mejor"
+  ],
+  "riesgos": [
+   "Gasto en IA de 135.000-145.000 millones $ en 2026",
+   "Multas y juicios: cargo de 9.900 millones $ en 2026",
+   "Pérdidas continuas en realidad virtual (Reality Labs)"
+  ]
+ },
+ "TSLA": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/",
+   "https://ir.tesla.com/corporate/vaibhav-taneja",
+   "https://electrek.co/2026/03/09/tesla-loses-robotaxi-ota-director-11-years/"
+  ],
+  "negocio": "Fabrica coches eléctricos y baterías para casas y redes, y apuesta por robotaxis y robots Optimus; la dirige Elon Musk desde 2008, que también dirige SpaceX.",
+  "futuro": "Probable: es una gran marca de coche eléctrico y energía, aunque buena parte de su valor depende de apuestas aún por demostrar.",
+  "ventaja": "Fábricas eficientes, software propio, red de carga y datos de millones de coches para conducir solos; la perdería si BYD y otras le ganan en precio o la autonomía no cuaja.",
+  "clientes": "Particulares de todo el mundo, sin grandes clientes; BYD y otras marcas chinas aprietan en precio y sus entregas cayeron un 2 % en el tercer trimestre.",
+  "directivos": "CEO y CFO (Vaibhav Taneja) sin cambios; en 2026 siguieron saliendo directivos de segunda línea (ventas en Norteamérica, finanzas, software del robotaxi).",
+  "previsiones": "El 21/10/2026 no dio cifras de entregas ni de ventas para los próximos trimestres y no cambió su plan de invertir más de 25.000 millones $ en 2026.",
+  "razones": [
+   "Servicios +33 % con beneficio récord en el tercer trimestre",
+   "Robotaxi ya funciona en Austin, con el Cybercab",
+   "Mucha caja: unos 45.400 millones $"
+  ],
+  "riesgos": [
+   "Margen operativo muy bajo (2,6 % en el tercer trimestre)",
+   "La conducción sin supervisión se retrasa a 2027",
+   "Depende mucho de Musk y del tiempo que le dedique"
+  ]
+ },
+ "AMD": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://finviz.com/news/414840/amd-reports-third-quarter-2026-financial-results",
+   "https://ir.amd.com/news-events/press-releases/detail/1277/amd-hires-ariel-kelman-as-chief-marketing-officer"
+  ],
+  "negocio": "Diseña procesadores para PC y servidores y chips de IA para centros de datos (rival de Intel y NVIDIA); la dirige Lisa Su desde 2014, que la sacó de una etapa delicada.",
+  "futuro": "Probable: es uno de los dos grandes de los procesadores de PC y servidor y la principal alternativa a NVIDIA en IA.",
+  "ventaja": "Buenos diseños y acceso a las fábricas de TSMC; la perdería si Intel recuperara el liderazgo técnico o si no logra hacerse un hueco claro frente a NVIDIA en IA.",
+  "clientes": "Parte del crecimiento depende de pocos clientes grandes de IA (como OpenAI u Oracle); compite con Intel en procesadores y con NVIDIA en IA, que es mucho mayor.",
+  "directivos": "Sin cambios de CEO ni de director financiero en 2026; en febrero fichó a Ariel Kelman, que venía de Salesforce, como jefe de marketing.",
+  "previsiones": "El 3/11/2026 previó unos 17.000 millones $ de ventas en el cuarto trimestre (+/-3 %), por encima de lo esperado, gracias a sus nuevos chips de IA.",
+  "razones": [
+   "Ventas récord de 13.400 millones $ en el tercer trimestre (+45 %)",
+   "Centros de datos casi duplican ventas (+97 %)",
+   "Grandes acuerdos de IA con clientes como OpenAI"
+  ],
+  "riesgos": [
+   "Competencia de NVIDIA y de los chips propios de los gigantes",
+   "La caja libre cayó con fuerza en el tercer trimestre",
+   "Depende de TSMC para fabricar"
+  ]
+ },
+ "CELH": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://finviz.com/news/416578/celsius-holdings-reports-third-quarter-2026-financial-results",
+   "https://zacks.com/stock/news/3025587/celh-q3-earnings-call-highlights-alani-nu-growth-and-margin-pressure",
+   "https://www.foodbusinessnews.net/articles/30872-celsius-holdings-updates-leadership-team"
+  ],
+  "negocio": "Hace bebidas energéticas (Celsius, Alani Nu y Rockstar) que distribuye sobre todo PepsiCo; la dirige John Fieldly, CEO desde 2017 tras ser su director financiero.",
+  "futuro": "Incierto: las bebidas energéticas crecen, pero las marcas pueden pasar de moda y el mercado lo dominan rivales mucho mayores.",
+  "ventaja": "Marcas con imagen más saludable y la red de distribución de PepsiCo; la perdería si la marca Celsius sigue perdiendo tirón o PepsiCo cambia el acuerdo.",
+  "clientes": "Depende mucho de PepsiCo, su distribuidor y accionista; compite con Monster y Red Bull, mucho mayores, y su marca principal pierde ventas en tienda.",
+  "directivos": "CEO y CFO (Jarrod Langhans) siguen; en agosto de 2026 se fue el presidente y COO, Eric Hanson, y en noviembre reorganizó la empresa por marcas, con presidentes nuevos.",
+  "previsiones": "El 5/11/2026 avisó de que 20-25 millones $ de ventas del cuarto trimestre se adelantaron al tercero y de presión en el margen por fletes y aranceles.",
+  "razones": [
+   "Ventas récord: 847 millones $ en el tercer trimestre (+17 %)",
+   "Alani Nu crece con fuerza",
+   "Distribución de PepsiCo por todo EE. UU."
+  ],
+  "riesgos": [
+   "La marca Celsius pierde ventas en tienda (-7 %)",
+   "Margen a la baja: 46,8 % frente a 51,3 %",
+   "Depende de un solo gran distribuidor"
+  ]
+ },
+ "ELF": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://retailboss.co/elf-beauty-q2-fy2027-sales-51-percent-raised-outlook/",
+   "https://www.marketingdive.com/news/elf-promotes-longtime-cmo-kory-marchisotto-to-president/817931/"
+  ],
+  "negocio": "Maquillaje y cuidado de la piel a precio asequible (e.l.f., Naturium y Rhode); la dirige Tarang Amin desde 2014, con 31 trimestres seguidos de crecimiento en ventas.",
+  "futuro": "Probable si sigue acertando con los gustos de los jóvenes; la cosmética es un mercado estable, pero las marcas de moda pueden caer rápido.",
+  "ventaja": "Lanza productos muy rápido, a buen precio y con mucho tirón en redes sociales; la perdería si cambiaran los gustos o los rivales copiaran su rapidez.",
+  "clientes": "Depende de grandes cadenas como Walmart, Target y Ulta; compite con gigantes como L'Oréal y con marcas nuevas nacidas en redes sociales.",
+  "directivos": "CEO y CFO (Mandy Fields) sin cambios; en 2026 ascendió a Kory Marchisotto a presidenta de las marcas e.l.f. y fichó jefes de marketing y de tecnología e IA.",
+  "previsiones": "El 4/11/2026 subió su previsión del año fiscal (hasta marzo de 2027) a un crecimiento de ventas del 22-24 %, aunque espera frenar al 7-10 % en el segundo semestre.",
+  "razones": [
+   "Ventas +51 % en el trimestre a septiembre de 2026",
+   "Subió las previsiones del año fiscal",
+   "Rhode añade una marca con mucho tirón"
+  ],
+  "riesgos": [
+   "Frenazo esperado en el segundo semestre",
+   "Aranceles: fabrica sobre todo en China",
+   "Poca visibilidad sobre la marca e.l.f. por sí sola"
+  ]
+ },
+ "MCD": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://finviz.com/news/415209/mcdonalds-reports-third-quarter-2026-results",
+   "https://quartr.com/events/mcdonald-s-corporation-mcd-q3-2026_3g5IhQhP",
+   "https://corporate.mcdonalds.com/corpmcd/our-stories/article/skye-anderson-announcement.html"
+  ],
+  "negocio": "Gana sobre todo cobrando alquileres y royalties a los franquiciados que llevan sus restaurantes; la dirige Chris Kempczinski desde 2019, con foco en lo digital y los menús de valor.",
+  "futuro": "Muy probable: es una de las marcas más conocidas del mundo y su modelo de franquicias es muy estable.",
+  "ventaja": "Marca, locales en buenas ubicaciones y escala en publicidad y suministros; la perdería si cambiaran los hábitos de comida o perdiera la guerra de precios.",
+  "clientes": "Millones de clientes sin grandes dependencias; las familias con menos ingresos van menos, y compite con Burger King, Wendy's, Taco Bell o Chick-fil-A.",
+  "directivos": "CEO y CFO (Ian Borden) sin cambios; en agosto de 2026 Skye Anderson sustituyó a Joe Erlinger al frente de McDonald's en EE. UU.",
+  "previsiones": "El 4/11/2026 dijo que el cuarto trimestre será parecido al tercero, que invertirá en la parte baja de lo previsto y que lanzará menús de valor en EE. UU. a principios de 2027.",
+  "razones": [
+   "Ventas mundiales +4 % y beneficio por acción +10 % en el tercer trimestre",
+   "Ingresos estables por alquileres y royalties",
+   "Dividendo que sube cada año desde hace décadas"
+  ],
+  "riesgos": [
+   "Menos visitas en EE. UU. (ventas comparables -0,2 %)",
+   "Guerra de precios con otras cadenas",
+   "Cambios de hábitos y fármacos para adelgazar"
+  ]
+ },
+ "TSM": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+   "https://thenextweb.com/news/tsmc-q3-2026-record-profit-prudent-2027"
+  ],
+  "negocio": "Fabrica por encargo los chips que diseñan otros (Apple, NVIDIA, AMD…), sobre todo los más avanzados; la dirige C.C. Wei, CEO desde 2018 y también presidente desde 2024.",
+  "futuro": "Muy probable: casi toda la electrónica avanzada del mundo sale de sus fábricas, y replicarlas cuesta años y muchísimo dinero.",
+  "ventaja": "Va por delante en fabricar a gran escala los chips más avanzados y fiables; la perdería si Samsung o Intel la alcanzaran o si un conflicto afectara a Taiwán.",
+  "clientes": "Unos pocos clientes como Apple y NVIDIA pesan mucho en sus ventas, pero domina con claridad la fabricación de chips avanzados; Samsung e Intel intentan alcanzarla.",
+  "directivos": "Sin cambios de CEO ni de director financiero (Wendell Huang); en 2026 ascendió a varios directivos pensando en el relevo futuro.",
+  "previsiones": "El 15/10/2026 previó 52.300-54.300 millones $ de ventas en el cuarto trimestre (hasta +61 %) y subió al 44 % su crecimiento de 2026, aunque será prudente con 2027.",
+  "razones": [
+   "Ventas y beneficios récord por la demanda de IA",
+   "Margen muy alto (66,4 % en el tercer trimestre)",
+   "Fabrica para casi todos los líderes de chips"
+  ],
+  "riesgos": [
+   "Tensión entre China y Taiwán",
+   "Aranceles y presión para fabricar en EE. UU.",
+   "La propia empresa se muestra prudente con 2027"
+  ]
+ },
+ "CDE": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/0000215466/000021546626000054/a3q26earningsreleaseex-991.htm",
+   "https://www.zacks.com/stock/news/3025917/coeur-q3-earnings-call-highlights-the-need-for-a-strong-finish",
+   "https://www.boardroomalpha.com/sec/cde-8-k-2026-05-13-0000215466-26-000025"
+  ],
+  "negocio": "Minera de oro y plata (y algo de cobre) con minas en EE. UU., México y Canadá; gana según el precio del metal y la dirige Mitchell Krebs desde 2011.",
+  "futuro": "Probable, aunque las minas se agotan y tendrá que seguir encontrando o adquiriendo yacimientos nuevos.",
+  "ventaja": "Minas en países estables y más tamaño tras absorber New Gold; poca ventaja duradera, porque el oro es igual para todos y todo depende de producir a bajo coste.",
+  "clientes": "Coloca su metal a precio de mercado sin depender de clientes; compite en costes con mineras mucho mayores como Newmont o Agnico Eagle.",
+  "directivos": "Sin cambios de CEO ni CFO (Thomas Whelan); en agosto de 2026 relevó a su jefe de contabilidad por jubilación.",
+  "previsiones": "El 4/11/2026 mantuvo sus previsiones de producción de 2026, pero apunta a la parte baja por averías y retrasos, y espera otro año récord en 2027.",
+  "razones": [
+   "Más tamaño tras absorber New Gold (marzo de 2026)",
+   "Ingresos de unos 1.000 millones $ en el tercer trimestre",
+   "Prevé más de 1.300 millones $ de caja libre en 2026"
+  ],
+  "riesgos": [
+   "Depende del precio del oro y la plata",
+   "Problemas en minas (avería en New Afton)",
+   "Producción en la parte baja de lo previsto"
+  ]
+ },
+ "NFLX": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://247wallst.com/cards/netflix-q3-2026-earnings-nflx-01m5deq0f119rjb4fjrht5sjde",
+   "https://fortune.com/2026/04/16/netflix-reed-hastings-depart-board-warner-stock-results/",
+   "https://www.pbs.org/newshour/economy/netflix-walks-away-from-warner-bros-deal-clearing-path-for-paramount-takeover"
+  ],
+  "negocio": "Plataforma de series y películas por suscripción en casi todo el mundo, con anuncios y directos en auge; la dirigen dos co-CEO, Ted Sarandos y Greg Peters, juntos desde 2023.",
+  "futuro": "Probable: es el mayor servicio de streaming de pago y el entretenimiento en casa seguirá, aunque la forma de verlo cambia rápido.",
+  "ventaja": "Reparte el coste del contenido entre cientos de millones de suscriptores; la perdería si YouTube u otros se llevaran el tiempo de ocio o las subidas de precio echaran clientes.",
+  "clientes": "Cientos de millones de suscriptores sin dependencias; compite con YouTube, Disney y Paramount, que acordó quedarse con Warner Bros. en 2026.",
+  "directivos": "Los co-CEO siguen; el fundador Reed Hastings dejó el consejo en junio de 2026 y la jefa de contenidos, Bela Bajaria, se va y la sustituye Peter Rice.",
+  "previsiones": "El 20/10/2026 previó un cuarto trimestre algo por debajo de lo esperado y bajó su previsión de ingresos por publicidad de 2026 de unos 3.000 a 2.700 millones $.",
+  "razones": [
+   "Beneficio +37 % en el tercer trimestre de 2026",
+   "Margen operativo alto (31,5 % previsto en 2026)",
+   "Publicidad y directos, nuevas vías de ingreso"
+  ],
+  "riesgos": [
+   "La publicidad crece menos de lo previsto",
+   "Competencia de Paramount-Warner y YouTube",
+   "Coste creciente de series, películas y deportes"
+  ]
+ },
+ "NET": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://finviz.com/news/417855/cloudflare-announces-third-quarter-2026-financial-results",
+   "https://finviz.com/news/417879/cloudflare-appoints-christian-smith-as-president-of-revenue",
+   "https://www.nasdaq.com/articles/cloudflare-net-q3-2026-earnings-call-transcript"
+  ],
+  "negocio": "Su red mundial acelera y protege webs y apps, y ofrece herramientas para programar e IA; cobra por suscripción y la dirige su cofundador Matthew Prince desde 2009.",
+  "futuro": "Probable: una parte grande del tráfico de internet pasa por su red y la seguridad será cada vez más necesaria.",
+  "ventaja": "Red global con muchísimos usuarios, también gratuitos, que le dan datos y escala; la perdería si Amazon, Microsoft o Akamai ofrecieran lo mismo integrado y a menor precio.",
+  "clientes": "Muchos clientes de pago sin grandes dependencias; compite con Akamai, Zscaler, Palo Alto y las nubes de Amazon, Microsoft y Google.",
+  "directivos": "CEO y CFO (Thomas Seifert) sin cambios; en 2026 cambió el jefe jurídico, Christian Smith releva a Mark Anderson en ventas y recortó un 20 % la plantilla.",
+  "previsiones": "El 5/11/2026 subió su previsión de ventas de 2026 a unos 2.963 millones $ (antes 2.860-2.870) tras crecer un 39 %, su mayor ritmo en casi cuatro años.",
+  "razones": [
+   "Ventas +39 % en el tercer trimestre de 2026",
+   "Subió las previsiones del año",
+   "Demanda ligada a la IA y la seguridad"
+  ],
+  "riesgos": [
+   "Aún pierde dinero en la contabilidad oficial",
+   "Mucha competencia en seguridad y nube",
+   "Una caída de su red afecta a muchas webs a la vez"
+  ]
+ },
+ "NBIS": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://nebius.com/newsroom/nebius-reports-third-quarter-2026-financial-results",
+   "https://nebius.com/newsroom/nebius-appoints-lindsey-irvine-as-chief-marketing-officer"
+  ],
+  "negocio": "Alquila capacidad de cálculo para IA (nube con chips de NVIDIA) desde centros de datos en Europa y EE. UU.; la dirige Arkady Volozh, fundador de Yandex, desde que se separó de ella en 2024.",
+  "futuro": "Incierto: es una empresa joven y depende de que la demanda de IA siga fuerte y de poder financiar su enorme inversión.",
+  "ventaja": "Software propio para su nube y un equipo técnico con experiencia; poca ventaja duradera frente a las grandes nubes, y la perdería si escasearan el dinero o los chips.",
+  "clientes": "Gran parte de su negocio depende de pocos contratos enormes (como los de Microsoft y Meta); compite con CoreWeave, Oracle y las grandes nubes.",
+  "directivos": "Sin cambios de CEO ni de directora financiera en 2026; fichó a Lindsey Irvine como jefa de marketing y a responsables para EE. UU. y Oriente Medio.",
+  "previsiones": "El 12/11/2026 dejó sus ventas de 2026 en la parte baja de lo previsto por retrasos de capacidad de terceros y previó 12.000-13.000 millones $ para 2027.",
+  "razones": [
+   "Ventas casi multiplicadas por 7 en un año (+571 %)",
+   "Previsión de 12.000-13.000 millones $ en 2027",
+   "Contratos largos con clientes de primer nivel"
+  ],
+  "riesgos": [
+   "Inversión enorme (unos 27.000 millones $ en 2026)",
+   "Aún no gana dinero: espera el equilibrio a finales de 2027",
+   "Retrasos en la capacidad que construyen terceros"
+  ]
+ },
+ "MU": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://finviz.com/news/397277/micron-technology-inc-reports-record-fiscal-fourth-quarter-and-full-year-2026-results",
+   "https://investors.micron.com/news/press-release/2026/Micron-Announces-Leadership-Appointments-to-Accelerate-Innovation-and-Growth/default.aspx"
+  ],
+  "negocio": "Fabrica chips de memoria para servidores de IA, móviles, PC y almacenamiento; la dirige Sanjay Mehrotra desde 2017, cofundador de SanDisk, en pleno auge de la memoria.",
+  "futuro": "Muy probable: es uno de los tres grandes fabricantes de memoria del mundo y toda la electrónica la necesita.",
+  "ventaja": "Pocas empresas saben fabricar memoria avanzada a gran escala y una fábrica cuesta miles de millones; la perdería si Samsung o SK Hynix la superaran en tecnología o costes.",
+  "clientes": "Sus clientes son fabricantes de chips de IA, nubes, móviles y PC; reparte el mercado con Samsung y SK Hynix, y los precios suben y bajan mucho por ciclos.",
+  "directivos": "CEO y CFO (Mark Murphy) sin cambios; el 26/8/2026 nombró a Manish Bhatia presidente y director de operaciones, y Sumit Sadana pasó a ser asesor.",
+  "previsiones": "El 30/9/2026 previó un récord de unos 61.500 millones $ de ventas en el trimestre que acaba en noviembre y espera que el año fiscal 2027 sea otro récord.",
+  "razones": [
+   "Ventas récord: 54.230 millones $ en el último trimestre",
+   "Margen altísimo (87 %) por la escasez de memoria",
+   "La IA necesita cada vez más memoria"
+  ],
+  "riesgos": [
+   "Negocio cíclico: si los precios caen, el beneficio se hunde",
+   "Competencia de Samsung y SK Hynix",
+   "Inversión muy alta en fábricas nuevas"
+  ]
+ },
+ "INTC": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results"
+  ],
+  "negocio": "Diseña y fabrica procesadores para PC y servidores y quiere fabricar chips para otros; la dirige Lip-Bu Tan desde marzo de 2025, que ha recortado costes y plantilla.",
+  "futuro": "Probable: es estratégica para EE. UU., cuyo Gobierno es accionista, aunque su peso futuro en el sector es incierto.",
+  "ventaja": "Fábricas propias en EE. UU. y Europa y una base enorme en PC y servidores; ha perdido terreno frente a AMD y TSMC y lo perdería del todo si su fabricación no las alcanza.",
+  "clientes": "Fabricantes de PC y servidores como Dell, HP o Lenovo; ha perdido cuota frente a AMD y chips Arm, y su negocio de fabricar para otros necesita grandes clientes.",
+  "directivos": "Sin cambios de CEO ni CFO (David Zinsner) en 2026; la gran reorganización del equipo directivo fue en 2025.",
+  "previsiones": "El 29/10/2026 previó 15.000-16.000 millones $ de ventas en el cuarto trimestre, menos que en el tercero y con menos margen, y un PC débil al menos hasta mediados de 2027.",
+  "razones": [
+   "Ventas +21 % en el tercer trimestre de 2026",
+   "Fuerte demanda de procesadores para servidores",
+   "Apoyo del Gobierno de EE. UU. y de socios como NVIDIA"
+  ],
+  "riesgos": [
+   "Margen bajo y en descenso",
+   "Necesita clientes externos para sus fábricas",
+   "Competencia de AMD, Arm y TSMC"
+  ]
+ },
+ "CRWV": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://letsdatascience.com/news/coreweave-beats-q3-revenue-estimates-raises-2026-guidance-ba-f4170a31",
+   "https://sec-api.io/insights/coreweave-crwv-q3-2026-earnings-132-5bn-backlog-4-6-gw-contracted-power-and-46-9bn-of-debt-sec-filing-analysis"
+  ],
+  "negocio": "Alquila capacidad de cálculo para IA (una nube especializada con chips de NVIDIA) con contratos de varios años; la dirige su cofundador Michael Intrator desde 2017.",
+  "futuro": "Incierto: depende de que la demanda de IA dure y de poder pagar o refinanciar su gran deuda.",
+  "ventaja": "Rapidez para montar centros de datos de IA y buena relación con NVIDIA; la perdería si las grandes nubes ofrecieran lo mismo a menor precio o le faltara financiación.",
+  "clientes": "Muy concentrada en pocos clientes enormes (como Microsoft, OpenAI y Meta); compite con Nebius, Oracle y las grandes nubes.",
+  "directivos": "Sin cambios de CEO ni CFO (Nitin Agrawal) en 2026.",
+  "previsiones": "El 10/11/2026 subió su previsión de ventas de 2026 a 13.000-13.300 millones $ y su cartera de contratos firmados llegó a unos 132.500 millones.",
+  "razones": [
+   "Ventas +168 % en el tercer trimestre de 2026",
+   "Contratos firmados por unos 132.500 millones $",
+   "Subió las previsiones del año"
+  ],
+  "riesgos": [
+   "Deuda muy alta (cerca de 47.000 millones $)",
+   "Pérdidas: 709 millones $ en el tercer trimestre",
+   "Depende de pocos clientes"
+  ]
+ },
+ "AVGO": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm",
+   "https://investors.broadcom.com/news-releases/news-release-details/broadcom-announces-planned-chief-financial-officer-transition"
+  ],
+  "negocio": "Diseña chips a medida para la IA de grandes tecnológicas y chips de redes, y tiene un gran negocio de software (VMware); la dirige Hock Tan desde 2006, conocido por sus adquisiciones.",
+  "futuro": "Muy probable: sus chips y su software están en la base de las redes, la nube y los centros de datos.",
+  "ventaja": "Domina el diseño de chips a medida y de redes, y su software es difícil de sustituir; la perdería si sus clientes diseñaran sus chips solos o se fueran a rivales como Marvell.",
+  "clientes": "Depende de un puñado de grandes clientes de IA (como Google o Meta) y de los de VMware, algunos molestos por las subidas de precio; compite con NVIDIA y Marvell.",
+  "directivos": "Hock Tan sigue como CEO; Kirsten Spears se jubiló y desde el 12/6/2026 la directora financiera es Amie Thuener, que venía de Alphabet.",
+  "previsiones": "El 9/12/2026 previó unos 38.700 millones $ de ventas en el trimestre que acaba en enero (el doble que un año antes), con 26.000 millones en chips de IA.",
+  "razones": [
+   "Ventas de chips de IA +245 % en el último trimestre",
+   "Software VMware con ingresos recurrentes",
+   "Subió el dividendo un 11 %"
+  ],
+  "riesgos": [
+   "Depende de pocos clientes de IA",
+   "Deuda por la adquisición de VMware",
+   "Clientes que acaben diseñando sus chips sin ayuda"
+  ]
+ },
+ "ASML": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://seekingalpha.com/pr/20684919",
+   "https://investinglive.com/stocks/asml-says-2027-and-2028-supply-will-fall-short-of-demand-as-q3-sales-hit-a-record/",
+   "https://www.asml.com/en/news/stories/2026/marco-pieters-asml-cto"
+  ],
+  "negocio": "Fabrica las máquinas que «imprimen» los chips, incluidas las únicas del mundo para los más avanzados; cobra por máquinas y servicio técnico y la dirige Christophe Fouquet desde 2024.",
+  "futuro": "Muy probable: sin sus máquinas no se pueden fabricar los chips más avanzados y no hay alternativa a la vista.",
+  "ventaja": "Monopolio en las máquinas más avanzadas tras décadas de inversión y una red de proveedores única; la perdería si China u otros lograran máquinas equivalentes.",
+  "clientes": "Pocos clientes muy grandes (TSMC, Samsung, Intel) y ventas a China limitadas por EE. UU. y Países Bajos; no tiene rival en lo más avanzado.",
+  "directivos": "CEO y CFO (Roger Dassen, renovado hasta 2030) sin cambios; en abril de 2026 entró en la dirección el nuevo jefe de tecnología, Marco Pieters.",
+  "previsiones": "El 14/10/2026 fijó sus ventas de 2026 en 44.000-45.000 millones € y avisó de que en 2027 y 2028 no podrá fabricar todas las máquinas que le piden.",
+  "razones": [
+   "Monopolio en las máquinas más avanzadas",
+   "Demanda superior a su capacidad en 2027 y 2028",
+   "Clientes que ya piden máquinas para 2029-2030"
+  ],
+  "riesgos": [
+   "Restricciones para exportar a China",
+   "Muy pocos clientes",
+   "Depende de los ciclos de inversión de los fabricantes"
+  ]
+ },
+ "SPCX": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://investinglive.com/stocks/spacex-beats-q3-forecasts-across-all-three-segments-as-ai-revenue-tops-7-5-billion/",
+   "https://www.npr.org/2026/06/12/nx-s1-5855004/nx-s1-9808791",
+   "https://techcrunch.com/2026/02/02/elon-musk-spacex-acquires-xai-data-centers-space-merger/"
+  ],
+  "negocio": "Lanza cohetes y satélites, da internet por satélite (Starlink) y, tras absorber xAI en febrero de 2026, también IA (Grok); la dirige su fundador, Elon Musk, desde 2002.",
+  "futuro": "Probable: domina los lanzamientos espaciales y el internet por satélite, aunque su parte de IA es más incierta y cotiza solo desde junio de 2026.",
+  "ventaja": "Cohetes reutilizables que reducen mucho el coste de lanzar y miles de satélites ya en órbita; la perdería si Blue Origin, Amazon (Kuiper) u otros la alcanzaran.",
+  "clientes": "Millones de usuarios de Starlink y grandes contratos con la NASA y el Gobierno de EE. UU.; en IA compite con OpenAI, Google o Anthropic.",
+  "directivos": "CEO y CFO (Bret Johnsen) sin cambios; en septiembre de 2026 la presidenta, Gwynne Shotwell, asumió también el programa Starship y en noviembre salió un directivo de Starlink.",
+  "previsiones": "El 20/10/2026 presentó ventas de 14.600 millones $ (+161 %) y reiteró su meta de llegar a final de 2026 a un ritmo de ingresos de 100.000 millones $ al año.",
+  "razones": [
+   "Ventas +161 % en el tercer trimestre de 2026",
+   "Starlink: ingresos recurrentes y en expansión",
+   "Tuvo beneficios en el tercer trimestre"
+  ],
+  "riesgos": [
+   "Poco historial en bolsa: cotiza desde junio de 2026",
+   "Gasto enorme en IA y en Starship",
+   "Mucho depende de Elon Musk"
+  ]
+ },
+ "ANT": {
+  "fecha": "2026-12-10",
+  "verificada": true,
+  "fuentes": [
+   "https://venturebeat.com/technology/anthropic-files-to-go-public-on-nasdaq-as-ant-with-16-3b-in-revenue-for-first-six-months-of-2026",
+   "https://www.techrepublic.com/article/news-anthropic-ipo-nasdaq-trading-debut/",
+   "https://news.bloomberglaw.com/ip-law/anthropic-names-new-general-counsel-ahead-of-long-awaited-ipo"
+  ],
+  "negocio": "Ojo: Claude es de Anthropic; contrasta esta opinión con otras fuentes. Desarrolla la IA Claude y cobra a empresas y usuarios por usarla; la dirige su cofundador Dario Amodei desde 2021.",
+  "futuro": "Incierto: el sector de la IA cambia muy deprisa; la empresa nació en 2021 y cotiza solo desde noviembre de 2026.",
+  "ventaja": "Según la propia empresa, se centra en seguridad, empresas y programación; la perdería si OpenAI, Google u otros ofrecieran modelos mejores o más económicos.",
+  "clientes": "Más de 1.900 clientes le pagan más de 1 millón $ al año (sept. 2026); depende de nubes y chips de terceros y compite con OpenAI, Google y otros.",
+  "directivos": "Sin cambios de CEO ni de director financiero (Krishna Rao) en 2026; antes de salir a bolsa nombró un nuevo jefe jurídico y sumó consejeros como Chris Liddell.",
+  "previsiones": "Salió a bolsa el 19/11/2026 y aún no ha presentado resultados como cotizada; en su folleto avisó de que no espera seguir creciendo al ritmo actual.",
+  "razones": [
+   "Ingresos de 16.300 millones $ en el primer semestre de 2026",
+   "Más de 1.900 clientes de más de 1 millón $ al año",
+   "Su negocio generó caja en el primer semestre (3.930 millones $)"
+  ],
+  "riesgos": [
+   "Poco historial en bolsa: cotiza desde el 19/11/2026",
+   "Pagos por capacidad de cálculo comprometidos durante años",
+   "Pérdida contable de 80.700 millones $ en el semestre, casi toda por sus bonos"
+  ]
+ }
+}

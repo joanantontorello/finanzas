@@ -1,0 +1,57 @@
+# Calibración del método ASDD para ~/finanzas (sdd-init, 09/12/2026).
+version: 1
+project:
+  root: .
+  stacks: [python-scripts, static-html]   # Python 3.9 de sistema + PyYAML; dashboard estático (un index.html) en Vercel
+  package_managers: []                    # sin gestor: librería estándar + PyYAML ya instalado
+  monorepo: false
+  signals: [sqlite, vercel, github-api-function]
+sdd:
+  artifact_store: 02-DOCS/wiki/sdd
+  execution_mode: automatic   # Joan, 10/12/2026: «Sí, hazlo hasta el final»
+  registry_path: .rsc/skill-registry.json
+  review_budget:
+    line_budget: 400
+    file_budget: 12
+  delivery_strategy:
+    default: ask-on-risk
+testing:
+  strict_tdd: false          # no había runner; el radar trae tests con unittest (stdlib) para su motor de reglas
+  runners: [unittest]
+  commands:
+    apply: []
+    verify:
+      - python3 -m unittest discover -s tests -v
+      - node --check (JavaScript del dashboard, extraído de dashboard/index.html)
+      - vista previa local «finanzas-dashboard» (puerto 8765)
+phase_rules:
+  proposal: optional-on-ambiguity
+  specify: requires intent or proposal
+  plan: requires spec
+  tasks: requires plan and spec
+  analyze: requires spec plan tasks
+  implement: requires analyze pass, strict_tdd when testing.strict_tdd is true
+  verify: requires spec tasks evidence
+  archive: requires verify record and review/ship outcome
+models:
+  enabled: false              # opt-in master switch; false = honor session model, announce nothing
+  provider: anthropic         # which provider the tiers below resolve to
+  tiers:
+    heavy: claude-opus-5-5
+    balanced: claude-sonnet-5-5
+    light: claude-haiku-5-5
+  phases:
+    constitution: heavy
+    specify: balanced
+    clarify: balanced
+    plan: heavy
+    tasks: balanced
+    analyze: heavy
+    implement: balanced
+    verify: balanced
+    review: heavy
+    ship: light
+    debug: heavy
+    worktrees: light
+    sdd-init: light
+  overrides: {}               # per-phase tier overrides set by the user

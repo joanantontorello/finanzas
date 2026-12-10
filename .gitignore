@@ -51,3 +51,6 @@ __pycache__/
 .claude/commands/resume-session.md
 .claude/commands/rsc-ship.md
 .claude/commands/save-session.md
+
+# Copia local de Yahoo para el radar (se rehace sola)
+data/radar_cache.json

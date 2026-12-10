@@ -10,7 +10,7 @@ Todo local y gratis: SQLite + Python + un dashboard estático en Vercel. Joan no
 | Informe | `src/report.py` → `dashboard/data.json`, `data/movimientos.csv`, `data/resumen.csv` |
 | Estados financieros | `src/estados.py`: cuenta de resultados, flujo de caja y balance (anual, trimestral y mensual) |
 | Cartera | `src/cartera.py`: posiciones de las operaciones, precios de Yahoo (`config/activos.yaml`, ISIN → ticker) ajustados al «Extracto del patrimonio neto» de Trade Republic |
-| Radar de inversiones | `src/radar.py` (+ `radar_reglas.py` y `radar_datos.py`) + `config/radar.yaml` → `data/radar.json` y `dashboard/radar.json` (pestaña «Radar»). Alertas de TradingView: `src/radar_alertas.py` → `data/radar_alertas.json` |
+| Radar de inversiones | `src/radar.py` (+ `radar_reglas.py` y `radar_datos.py`) + `config/radar.yaml` → `data/radar.json` y `dashboard/radar.json` (pestaña «Radar»). Alertas de TradingView: `src/radar_alertas.py` (las del radar se llaman «Radar · …») |
 | Dashboard | `dashboard/index.html` (una sola página). Vistas: Dashboard, Patrimonio, Estados financieros, Presupuesto, Inversiones, Radar, Estado de cuentas, Movimientos, Pendientes y Categorías |
 | Guardado desde el dashboard | `api/github.js` (función de Vercel con `GITHUB_TOKEN`) escribe `data/overrides.json`, `data/presupuesto.json` y `data/categorias.json` en GitHub |
 
@@ -34,7 +34,7 @@ Todo local y gratis: SQLite + Python + un dashboard estático en Vercel. Joan no
 - **Datos:** Yahoo (precios y cuentas), solo con tickers; si no responde, copia de como mucho 10 días (`data/radar_cache.json`, no se versiona). Opiniones del agente con sus fuentes en `data/radar_opiniones.json`.
 - **Sin convicción (pregunta 23):** Bitcoin, Ethereum y Coeur van aparte (tendencia, negocio de Coeur y peso). No entran en «cumplen», en el reparto ni en las alertas.
 - **Lo que queda del mes:** inversión del presupuesto + ventas − compras del mes según los extractos de Trade Republic, en múltiplos de 50. El reparto es una cuenta, no un consejo.
-- **Alertas de TradingView:** solo acciones con fundamentales que cumplen y por encima de su rango, a la media de 200 + 5 %. Saltan una vez; se mueven si el nivel cambia más de un 1,5 %, se renuevan antes de caducar y se quitan cuando ya no tocan. Solo se tocan las del radar (`data/radar_alertas.json`). A TradingView va el símbolo, el precio y un texto sin importes ni enlaces.
+- **Alertas de TradingView:** solo acciones con fundamentales que cumplen y por encima de su rango, a la media de 200 + 5 %. Saltan una vez; se cambian si el nivel se mueve más de un 1,5 %, se ponen de nuevo antes de caducar y se quitan cuando ya no tocan (si a un valor le faltan datos ese día, la suya se queda). Manda la lista de TradingView: las del radar se llaman «Radar · …» y son las únicas que se tocan, así que no pongas ese nombre a las tuyas. A TradingView va el símbolo, el precio y un texto sin importes ni enlaces.
 - **Nunca** dice qué comprar ni qué vender: ordena y aplica sus reglas; decide Joan.
 - **Pruebas:** `python3 -m unittest discover -s tests`.
 

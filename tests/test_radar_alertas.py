@@ -6,7 +6,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -16,150 +16,203 @@ import radar_alertas as ra  # noqa: E402
 HOY = dt.date(2026, 12, 10)
 
 
-def alerta(ticker="CELH", precio=33.62, tv="NASDAQ:CELH", nombre="Celsius", divisa="USD"):
-    return {"ticker": ticker, "nombre": nombre, "tv": tv, "precio": precio, "media200": round(precio / 1.05, 2),
+def quiero(ticker="CELH", precio=33.62, tv="NASDAQ:CELH", nombre="Celsius", divisa="USD"):
+    """Una alerta de data/radar.json."""
+    return {"ticker": ticker, "nombre": nombre, "tv": tv, "precio": precio, "media200": round(precio / 1.05, 2) if precio else None,
             "divisa": divisa, "condicion": "cruza hacia abajo"}
 
 
-def estado(**alertas):
-    return {"alertas": {t: dict({"tv": "NASDAQ:" + t, "nombre": t, "caduca": "2027-01-08"}, **e)
-                        for t, e in alertas.items()}}
+def hay(i, simbolo="NASDAQ:CELH", precio=33.62, activa=True, nombre=None, caduca="2027-01-08"):
+    """Una alerta ya puesta en TradingView, normalizada."""
+    return {"id": i, "nombre": nombre if nombre is not None else ra.PREFIJO + "Celsius entra en tu rango",
+            "simbolo": simbolo, "activa": activa, "precio": precio,
+            "caduca": dt.date.fromisoformat(caduca) if caduca else None}
+
+
+def radar(*alertas, sin_datos=()):
+    return {"alertas": list(alertas), "sin_datos": [{"ticker": t, "nombre": t, "motivo": "Yahoo no da datos"}
+                                                     for t in sin_datos]}
+
+
+def ids(lista):
+    return [x["id"] for x in lista]
 
 
 class Plan(unittest.TestCase):
-    def test_nueva_se_crea_con_lo_que_pide_tradingview(self):
-        p = ra.plan([alerta()], {"alertas": {}}, HOY)
-        self.assertEqual([x["ticker"] for x in p["crear"]], ["CELH"])
+    def test_sin_nada_en_tradingview_se_crean(self):
+        p = ra.plan(radar(quiero(), quiero("NET", 278.64, "NYSE:NET", "Cloudflare")), [], HOY)
+        self.assertEqual([c["ticker"] for c in p["crear"]], ["CELH", "NET"])
         c = p["crear"][0]
         self.assertEqual((c["symbol"], c["price"], c["condition"], c["auto_deactivate"]),
                          ("NASDAQ:CELH", 33.62, "cross_down", True))
-        self.assertEqual((p["mover"], p["renovar"], p["quitar"]), ([], [], []))
+        self.assertTrue(c["name"].startswith(ra.PREFIJO))
+        self.assertEqual((p["quitar"], p["quedan"]), ([], []))
 
     def test_a_tradingview_no_va_nada_de_su_dinero_ni_el_enlace_al_dashboard(self):
-        c = ra.plan([alerta(precio=1234.5)], {"alertas": {}}, HOY)["crear"][0]
+        c = ra.plan(radar(quiero(precio=1234.5)), [], HOY)["crear"][0]
         texto = c["name"] + " " + c["message"]
         self.assertIn("1.234,50 $", c["message"])
-        self.assertNotIn("http", texto)
-        self.assertNotIn("vercel", texto)
-        self.assertNotIn("€", texto)          # ni importes ni posiciones: solo el precio de mercado, en su divisa
+        for prohibido in ("http", "vercel", "€", "cartera"):
+            self.assertNotIn(prohibido, texto)
         self.assertEqual(set(c), {"ticker", "symbol", "price", "condition", "auto_deactivate", "name", "message"})
 
-    def test_no_se_mueve_si_el_nivel_cambia_poco_ni_en_el_borde(self):
-        # 1,5 % exacto no mueve: solo «más de un 1,5 %»
-        for nuevo in (100.0, 101.0, 98.6, 101.5, 98.5):
-            p = ra.plan([alerta("AAPL", nuevo, "NASDAQ:AAPL")], estado(AAPL={"id": 7, "precio": 100.0}), HOY)
-            self.assertEqual(p, {"crear": [], "mover": [], "renovar": [], "quitar": []}, nuevo)
+    def test_la_que_esta_bien_se_queda_y_el_borde_del_1_5_no_la_cambia(self):
+        for puesta in (33.62, 33.13, 34.11):          # 33,62 frente a 33,13 y 34,11: menos de un 1,5 %
+            p = ra.plan(radar(quiero()), [hay(5, precio=puesta)], HOY)
+            self.assertEqual((ids(p["quitar"]), p["crear"], ids(p["quedan"])), ([], [], [5]), puesta)
+        p = ra.plan(radar(quiero(precio=101.5)), [hay(5, precio=100.0)], HOY)   # 1,5 % justo
+        self.assertEqual((p["quitar"], p["crear"]), ([], []))
 
-    def test_se_mueve_si_el_nivel_cambia_mas_de_un_1_5(self):
-        for nuevo in (101.52, 98.48, 120.0):
-            p = ra.plan([alerta("AAPL", nuevo, "NASDAQ:AAPL")], estado(AAPL={"id": 7, "precio": 100.0}), HOY)
-            self.assertEqual(len(p["mover"]), 1, nuevo)
-            m = p["mover"][0]
-            self.assertEqual((m["id_viejo"], m["precio_viejo"], m["price"]), (7, 100.0, round(nuevo, 2)))
-            self.assertEqual(p["crear"], [])
+    def test_si_el_nivel_cambia_mas_de_un_1_5_se_quita_y_se_crea(self):
+        for nuevo in (101.52, 98.48, 130.0):
+            p = ra.plan(radar(quiero(precio=nuevo)), [hay(5, precio=100.0)], HOY)
+            self.assertEqual(ids(p["quitar"]), [5], nuevo)
+            self.assertIn("nivel", p["quitar"][0]["motivo"])
+            self.assertEqual([c["price"] for c in p["crear"]], [round(nuevo, 2)])
 
     def test_el_umbral_sale_de_la_config(self):
-        p = ra.plan([alerta("AAPL", 101.0, "NASDAQ:AAPL")], estado(AAPL={"id": 7, "precio": 100.0}), HOY, mover_si=0.5)
-        self.assertEqual(len(p["mover"]), 1)
+        p = ra.plan(radar(quiero(precio=101.0)), [hay(5, precio=100.0)], HOY, mover_si=0.5)
+        self.assertEqual((ids(p["quitar"]), len(p["crear"])), ([5], 1))
 
-    def test_si_ya_no_esta_activa_se_vuelve_a_poner(self):
-        e = estado(AAPL={"id": 7, "precio": 100.0})
-        p = ra.plan([alerta("AAPL", 100.0, "NASDAQ:AAPL")], e, HOY, activas={8, 9})
-        self.assertEqual([(m["ticker"], m["id_viejo"]) for m in p["mover"]], [("AAPL", 7)])
-        self.assertIn("activa", p["mover"][0]["motivo"])
-        # si sigue activa, no se toca
-        p = ra.plan([alerta("AAPL", 100.0, "NASDAQ:AAPL")], e, HOY, activas={7})
-        self.assertEqual(p["mover"], [])
-        # sin saber cuáles están activas (None), tampoco
-        self.assertEqual(ra.plan([alerta("AAPL", 100.0, "NASDAQ:AAPL")], e, HOY)["mover"], [])
+    def test_si_ya_salto_o_caduco_se_pone_otra(self):
+        p = ra.plan(radar(quiero()), [hay(5, activa=False)], HOY)
+        self.assertEqual((ids(p["quitar"]), len(p["crear"])), ([5], 1))
+        self.assertIn("saltó", p["quitar"][0]["motivo"])
 
-    def test_si_cambia_el_simbolo_se_mueve(self):
-        p = ra.plan([alerta("AAPL", 100.0, "NYSE:AAPL")], estado(AAPL={"id": 7, "precio": 100.0}), HOY)
-        self.assertEqual(p["mover"][0]["symbol"], "NYSE:AAPL")
+    def test_se_pone_de_nuevo_si_le_quedan_menos_de_7_dias(self):
+        for caduca, cambia in (("2026-12-16", True), ("2026-12-17", False), ("2026-12-01", True)):
+            p = ra.plan(radar(quiero()), [hay(5, caduca=caduca)], HOY)
+            self.assertEqual((ids(p["quitar"]), len(p["crear"])), ([5], 1) if cambia else ([], 0), caduca)
+        # sin fecha de caducidad no se toca: si caduca, la siguiente pasada la ve inactiva y pone otra
+        p = ra.plan(radar(quiero()), [hay(5, caduca=None)], HOY)
+        self.assertEqual((p["quitar"], p["crear"]), ([], []))
 
-    def test_se_renueva_si_le_quedan_menos_de_7_dias(self):
-        for caduca, renueva in (("2026-12-16", True), ("2026-12-17", False), ("2026-12-01", True)):
-            p = ra.plan([alerta("AAPL", 100.0, "NASDAQ:AAPL")],
-                        estado(AAPL={"id": 7, "precio": 100.0, "caduca": caduca}), HOY)
-            self.assertEqual(bool(p["renovar"]), renueva, caduca)
-        r = ra.plan([alerta("AAPL", 100.0, "NASDAQ:AAPL")],
-                    estado(AAPL={"id": 7, "precio": 100.0, "caduca": "2026-12-12"}), HOY)["renovar"][0]
-        self.assertEqual((r["id"], r["expiration"]), (7, "2027-01-09T17:00:00Z"))
+    def test_las_repetidas_se_quitan_y_queda_una(self):
+        # una pasada que se cortó después de crear y antes de acabar deja dos: se queda una
+        p = ra.plan(radar(quiero()), [hay(5), hay(6), hay(7, activa=False)], HOY)
+        self.assertEqual(ids(p["quedan"]), [5])
+        self.assertEqual(sorted(ids(p["quitar"])), [6, 7])
+        self.assertEqual(p["crear"], [])
 
-    def test_se_quita_la_que_ya_no_toca(self):
+    def test_la_que_ya_no_toca_se_quita(self):
         # el valor ha entrado en su rango, ha perdido los fundamentales o es de la lista sin convicción
-        p = ra.plan([alerta()], estado(CELH={"id": 1, "precio": 33.62, "tv": "NASDAQ:CELH"},
-                                       NET={"id": 2, "precio": 278.64}), HOY)
-        self.assertEqual([(q["ticker"], q["id"]) for q in p["quitar"]], [("NET", 2)])
-        self.assertEqual((p["crear"], p["mover"]), ([], []))
+        p = ra.plan(radar(quiero()), [hay(5), hay(9, "NYSE:NET", 278.64, nombre=ra.PREFIJO + "Cloudflare")], HOY)
+        self.assertEqual(ids(p["quitar"]), [9])
+        self.assertEqual(ids(p["quedan"]), [5])
+        p = ra.plan(radar(), [hay(5), hay(9, "NYSE:NET")], HOY)
+        self.assertEqual(sorted(ids(p["quitar"])), [5, 9])
 
-    def test_sin_alertas_del_radar_quita_todas_las_suyas(self):
-        p = ra.plan([], estado(A={"id": 1, "precio": 1}, B={"id": 2, "precio": 2}), HOY)
-        self.assertEqual([q["id"] for q in p["quitar"]], [1, 2])
+    def test_las_de_joan_no_se_tocan_nunca(self):
+        suyas = [hay(1, nombre="CELH soporte"), hay(2, "NYSE:NET", nombre=""), hay(3, nombre="radar celsius"),
+                 hay(4, "NASDAQ:AAPL", 1.0, activa=False, nombre="Apple")]
+        for r in (radar(), radar(quiero()), radar(quiero(precio=10.0))):
+            p = ra.plan(r, suyas, HOY)
+            self.assertEqual(p["quitar"], [])
+            self.assertNotIn(1, ids(p["quedan"]))
+        # aunque tenga una suya del mismo valor, la del radar se crea
+        self.assertEqual(len(ra.plan(radar(quiero()), suyas, HOY)["crear"]), 1)
+
+    def test_sin_datos_hoy_su_alerta_se_queda(self):
+        p = ra.plan(radar(sin_datos=["CELH"]), [hay(5)], HOY, simbolos={"CELH": "NASDAQ:CELH"})
+        self.assertEqual((p["quitar"], ids(p["quedan"])), ([], [5]))
+        # un dato raro en el informe (sin precio) tampoco quita ni crea nada
+        p = ra.plan(radar(quiero(precio=None)), [hay(5)], HOY)
+        self.assertEqual((p["quitar"], p["crear"], ids(p["quedan"])), ([], [], [5]))
+        p = ra.plan(radar(quiero(precio=0)), [], HOY)
+        self.assertEqual(p["crear"], [])
+
+    def test_la_misma_accion_aunque_tradingview_cambie_la_bolsa(self):
+        p = ra.plan(radar(quiero()), [hay(5, "BATS:CELH")], HOY)
+        self.assertEqual((p["quitar"], p["crear"], ids(p["quedan"])), ([], [], [5]))
+
+    def test_sin_lista_de_alertas_en_el_informe_no_hace_nada(self):
+        for malo in ({}, {"alertas": None}, [], {"sin_datos": []}):
+            with self.assertRaises(ra.Fallo):
+                ra.plan(malo, [hay(5)], HOY)
+
+
+class TradingView(unittest.TestCase):
+    def test_normaliza_la_respuesta(self):
+        d = {"alerts": [
+            {"alert_id": 11, "name": "Radar · Apple entra en tu rango", "symbol": "NASDAQ:AAPL", "active": True,
+             "threshold": 323.71, "timestamps": {"created": "2026-12-10T16:30:00Z"}},
+            {"alert_id": "12", "name": None, "symbol": "NYSE:NET", "active": "yes", "threshold": "x",
+             "expiration": 1797000000000},
+            {"alert_id": None, "name": "sin id"}, "basura", {"id": "abc"}],
+            "connected": True, "success": True}
+        a = ra.de_tradingview(d)
+        self.assertEqual([x["id"] for x in a], [11, 12])
+        self.assertEqual(a[0]["caduca"], dt.date(2027, 1, 9))               # creada + 30 días
+        self.assertEqual((a[1]["nombre"], a[1]["activa"], a[1]["precio"]), ("", False, None))
+        self.assertEqual(a[1]["caduca"], dt.date(2026, 12, 11))             # epoch en milisegundos
+        self.assertEqual(ra.de_tradingview([]), [])
+        self.assertEqual(ra.de_tradingview({"alerts": []}), [])
+        for malo in ({"success": False}, "nada", None):
+            with self.assertRaises(ra.Fallo):
+                ra.de_tradingview(malo)
+
+    def test_caducidad_antes_que_creacion(self):
+        a = {"expiration": "2027-01-02T00:00:00Z", "created": "2026-12-10"}
+        self.assertEqual(ra.caduca_de(a), dt.date(2027, 1, 2))
+        self.assertIsNone(ra.caduca_de({"created": "ayer"}))
+        self.assertIsNone(ra.caduca_de({"created": 12}))
 
 
 class Linea(unittest.TestCase):
-    """La tarea programada usa la línea de comandos: plan, creada, quitada y renovada sobre ficheros de prueba."""
+    """La tarea programada usa la línea de comandos sobre ficheros: aquí, de prueba."""
 
     def setUp(self):
         self.dir = pathlib.Path(tempfile.mkdtemp())
-        (self.dir / "radar.json").write_text(json.dumps({"alertas": [alerta(), alerta("NET", 278.64, "NYSE:NET",
-                                                                                         "Cloudflare")]}))
-        self.p = [mock.patch.object(ra, "ESTADO", self.dir / "estado.json"),
-                  mock.patch.object(ra, "RADAR", self.dir / "radar.json")]
-        for x in self.p:
-            x.start()
+        self.radar = self.dir / "radar.json"
+        self.tv = self.dir / "tv.json"
+        self.radar.write_text(json.dumps(radar(quiero(), quiero("NET", 278.64, "NYSE:NET", "Cloudflare"))))
+        self.tv.write_text(json.dumps({"alerts": [
+            {"alert_id": 5, "name": ra.PREFIJO + "Celsius entra en tu rango", "symbol": "NASDAQ:CELH",
+             "active": True, "threshold": 33.62, "timestamps": {"created": "2026-12-10"}},
+            {"alert_id": 8, "name": "La mía", "symbol": "NASDAQ:AAPL", "active": True, "threshold": 1}]}))
+        self.p = mock.patch.object(ra, "RADAR", self.radar)
+        self.p.start()
 
     def tearDown(self):
-        for x in self.p:
-            x.stop()
+        self.p.stop()
 
     def run_main(self, *args, hoy=HOY):
-        with redirect_stdout(io.StringIO()) as out:
-            r = ra.main(list(args), hoy=hoy)
-        return r, out.getvalue()
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            try:
+                r, code = ra.main(list(args), hoy=hoy), 0
+            except SystemExit as x:
+                r, code = None, x.code
+        return r, code, out.getvalue(), err.getvalue()
 
-    def test_ciclo_completo(self):
-        r, out = self.run_main("plan")
-        self.assertEqual([x["ticker"] for x in r["crear"]], ["CELH", "NET"])
+    def test_plan(self):
+        r, code, out, _ = self.run_main("plan", str(self.tv))
+        self.assertEqual(code, 0)
         self.assertEqual(json.loads(out), r)
-        self.run_main("creada", "CELH", "111", "33.62")
-        self.run_main("creada", "NET", "222", "278.64")
-        e = json.loads((self.dir / "estado.json").read_text())
-        self.assertEqual(e["alertas"]["CELH"], {"id": 111, "tv": "NASDAQ:CELH", "nombre": "Celsius", "precio": 33.62,
-                                                "creada": "2026-12-10", "caduca": "2027-01-08"})
-        self.assertIn("a mano", e["_nota"])
-        r, _ = self.run_main("plan", "--activas", "111,222")
-        self.assertEqual(r, {"crear": [], "mover": [], "renovar": [], "quitar": []})
-        # NET saltó (ya no está activa): se vuelve a poner
-        r, _ = self.run_main("plan", "--activas", "111")
-        self.assertEqual([(m["ticker"], m["id_viejo"]) for m in r["mover"]], [("NET", 222)])
-        # ninguna activa: «--activas» vacío
-        r, _ = self.run_main("plan", "--activas", "")
-        self.assertEqual(len(r["mover"]), 2)
-        # a los 25 días toca renovarlas
-        r, _ = self.run_main("plan", "--activas", "111, 222", hoy=HOY + dt.timedelta(days=25))
-        self.assertEqual([x["ticker"] for x in r["renovar"]], ["CELH", "NET"])
-        self.run_main("renovada", "CELH", hoy=HOY + dt.timedelta(days=25))
-        e = json.loads((self.dir / "estado.json").read_text())
-        self.assertEqual(e["alertas"]["CELH"]["caduca"], "2027-02-02")
-        self.run_main("quitada", "NET")
-        e = json.loads((self.dir / "estado.json").read_text())
-        self.assertEqual(list(e["alertas"]), ["CELH"])
+        self.assertEqual(([c["ticker"] for c in r["crear"]], ids(r["quitar"]), ids(r["quedan"])), (["NET"], [], [5]))
+        # 25 días después, la de Celsius caduca pronto
+        r, *_ = self.run_main("plan", str(self.tv), hoy=HOY + dt.timedelta(days=25))
+        self.assertEqual(ids(r["quitar"]), [5])
 
-    def test_no_apunta_una_alerta_que_el_radar_no_pide(self):
-        with self.assertRaises(SystemExit):
-            self.run_main("creada", "AAPL", "5", "300")
-        self.assertFalse((self.dir / "estado.json").exists())
+    def test_sin_informe_del_radar_no_toca_nada(self):
+        self.radar.unlink()
+        r, code, out, err = self.run_main("plan", str(self.tv))
+        self.assertEqual((r, code, out), (None, 2, ""))
+        self.assertIn("No toco las alertas", err)
+        self.radar.write_text("{roto")
+        self.assertEqual(self.run_main("plan", str(self.tv))[1], 2)
 
-    def test_orden_desconocida_explica_el_uso(self):
-        with self.assertRaises(SystemExit) as cm:
-            self.run_main("borrar", "CELH")
-        self.assertIn("plan", str(cm.exception.code))
+    def test_lista_de_tradingview_ilegible_no_toca_nada(self):
+        for contenido in ("{roto", '{"success": false}'):
+            self.tv.write_text(contenido)
+            r, code, out, err = self.run_main("plan", str(self.tv))
+            self.assertEqual((code, out), (2, ""), contenido)
+        self.assertEqual(self.run_main("plan", str(self.dir / "no_existe.json"))[1], 2)
 
-    def test_activas_de(self):
-        self.assertEqual(ra.activas_de("1, 2,3"), {1, 2, 3})
-        self.assertEqual(ra.activas_de(""), set())
+    def test_uso(self):
+        for args in ((), ("plan",), ("crear", "x"), ("plan", "a", "b")):
+            r, code, *_ = self.run_main(*args)
+            self.assertIn("plan FICHERO", str(code))
 
 
 if __name__ == "__main__":

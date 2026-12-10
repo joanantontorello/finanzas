@@ -1,8 +1,10 @@
-# Radar de acciones de Joan. Lo lee src/radar.py.
+# Radar de inversiones de Joan. Lo lee src/radar.py (lunes y jueves a las 17:30, y cuando Joan dice «pasa el radar»).
 # - siempre: los 7 magníficos. No se quitan nunca.
 # - radar: lo que Joan añade para vigilar.
 # - Lo que ya tiene en cartera entra solo (posiciones de dashboard/data.json), no hace falta ponerlo aquí.
+# - Su lista de TradingView entra sola (data/watchlist_tv.json, la pone al día el agente).
 # Los tickers son los de Yahoo Finance (a Yahoo solo se envía el ticker).
+# El radar ordena la información y aplica estas reglas; Joan decide (02-DOCS/wiki/inversiones/checklist.md).
 
 siempre:
   - {ticker: AAPL, nombre: Apple}
@@ -30,3 +32,134 @@ notas:
   - {fecha: 2026-12-09, ticker: AMZN, texto: "A un 4-5 % de la media de 200: compra posible, pero de menos cantidad."}
   - {fecha: 2026-12-09, ticker: AMD, texto: "Muy cerca de la media de 200: compra posible."}
   - {fecha: 2026-12-09, ticker: AAPL, texto: "No: demasiado separada de la media de 200; esperar a que se acerque."}
+
+# ── Reglas de Joan (10/12/2026). Cambiarlas aquí cambia el radar. ─────────────────────────────────────────────────────
+reglas:
+  rango: {desde: 0.0, hasta: 5.0}   # % sobre la media de 200 sesiones = «en tu rango» (bordes incluidos)
+  # Por debajo de la media: solo cuenta si los fundamentales cumplen, y en tramos pequeños (media parte en el reparto).
+  fundamentales:                    # «fundamentales que cumplen» (preguntas 7 y 10 de WIT)
+    crecimiento_min: 0.0            # crecimiento anual de los ingresos a 3 años (%), tiene que ser mayor
+    anios_deuda_max: 3              # deuda neta / caja libre de 12 meses (años), tiene que ser menor; caja libre > 0
+  alertas: {sobre_media: 5.0, mover_si_cambia: 1.5}   # alerta de TradingView a +5 % de la media; se mueve si cambia > 1,5 %
+  paso: 50                          # importes siempre en múltiplos de 50
+  estrellas:                        # nota de WIT: 5 apartados de 1 a 5 estrellas (sobre 25)
+    calidad: [20, 10, 5, 0]         # crecimiento anual de ingresos a 3 años (%) para 5, 4, 3 y 2 estrellas; −1 si el
+    calidad_margen_cae: 3           #   margen operativo cae más de 3 puntos o hay pérdidas
+    ventaja: [60, 45, 30, 15]       # margen bruto (%) para 5, 4, 3 y 2 estrellas
+    solidez: [1, 3]                 # caja ≥ deuda: 5; deuda neta ≤ 1 año de caja libre: 4; ≤ 3 años: 3; más: 2
+    valoracion: [0.8, 0.95, 1.1, 1.3]   # PER actual / PER histórico para 5, 4, 3 y 2 estrellas
+    # entrada (distancia a la media de 200): 0 a +5 %: 5 · −5 a 0: 4 · −15 a −5 o +5 a +10: 3 · más abajo o +10 a +20: 2 · más: 1
+
+# Valores sin convicción (pregunta 23 de WIT): el radar enseña su tendencia, el negocio (Coeur) y su peso.
+sin_conviccion: [BTC-USD, ETH-USD, CDE]
+
+# Referencia del mercado, arriba del todo.
+referencia: ^GSPC
+
+# ── Empresas: nombre, símbolo de TradingView (enlace y alertas), web (logo) y competidores (pregunta 4 y PER, 15) ──────
+# Los competidores los propuso el agente el 10/12/2026: Joan puede cambiarlos.
+empresas:
+  AAPL: {nombre: Apple, tv: NASDAQ:AAPL, web: apple.com, competidores: [MSFT, GOOGL]}
+  MSFT: {nombre: Microsoft, tv: NASDAQ:MSFT, web: microsoft.com, competidores: [GOOGL, AMZN, AAPL]}
+  GOOGL: {nombre: Alphabet (Google), tv: NASDAQ:GOOGL, web: google.com, competidores: [MSFT, META, AMZN]}
+  AMZN: {nombre: Amazon, tv: NASDAQ:AMZN, web: amazon.com, competidores: [MSFT, GOOGL]}
+  NVDA: {nombre: NVIDIA, tv: NASDAQ:NVDA, web: nvidia.com, competidores: [AMD, AVGO, INTC]}
+  META: {nombre: Meta, tv: NASDAQ:META, web: meta.com, competidores: [GOOGL]}
+  TSLA: {nombre: Tesla, tv: NASDAQ:TSLA, web: tesla.com, competidores: [GM, F]}
+  AMD: {nombre: AMD, tv: NASDAQ:AMD, web: amd.com, competidores: [NVDA, INTC, AVGO]}
+  CELH: {nombre: Celsius, tv: NASDAQ:CELH, web: celsius.com, competidores: [MNST, KO]}
+  ELF: {nombre: e.l.f. Beauty, tv: NYSE:ELF, web: elfcosmetics.com, competidores: [COTY, EL]}
+  MCD: {nombre: McDonald's, tv: NYSE:MCD, web: mcdonalds.com, competidores: [YUM, QSR, CMG]}
+  TSM: {nombre: TSMC, tv: NYSE:TSM, web: logos/tsmc.png, competidores: [GFS, UMC]}
+  CDE: {nombre: Coeur Mining, tv: NYSE:CDE, web: coeur.com, competidores: [HL, PAAS]}
+  NFLX: {nombre: Netflix, tv: NASDAQ:NFLX, web: netflix.com, competidores: [DIS]}
+  NET: {nombre: Cloudflare, tv: NYSE:NET, web: cloudflare.com, competidores: [AKAM]}
+  NBIS: {nombre: Nebius, tv: NASDAQ:NBIS, web: nebius.com, competidores: [CRWV]}
+  MU: {nombre: Micron, tv: NASDAQ:MU, web: micron.com, competidores: [WDC]}
+  INTC: {nombre: Intel, tv: NASDAQ:INTC, web: intel.com, competidores: [AMD, NVDA, TSM]}
+  CRWV: {nombre: CoreWeave, tv: NASDAQ:CRWV, web: coreweave.com, competidores: [NBIS]}
+  AVGO: {nombre: Broadcom, tv: NASDAQ:AVGO, web: broadcom.com, competidores: [NVDA, AMD, MRVL]}
+  ASML: {nombre: ASML, tv: NASDAQ:ASML, web: asml.com, competidores: [AMAT, LRCX]}
+  SPCX: {nombre: SpaceX, tv: NASDAQ:SPCX, web: spacex.com, competidores: [RKLB]}
+  ANT: {nombre: Anthropic, tv: NASDAQ:ANT, web: anthropic.com, competidores: []}
+
+# Fondos, cripto e índices: solo precio frente a la media de 200 y peso. «cartera» = ticker con el que está en su
+# cartera, si es otro (Bitcoin se sigue en dólares como en su TradingView, pero lo tiene en euros).
+otros:
+  BTC-USD: {nombre: Bitcoin, tipo: cripto, tv: BITSTAMP:BTCUSD, web: bitcoin.org, cartera: BTC-EUR}
+  ETH-USD: {nombre: Ethereum, tipo: cripto, tv: BITSTAMP:ETHUSD, web: ethereum.org, cartera: ETH-EUR}
+  VWCE.DE: {nombre: FTSE All-World (Vanguard), tipo: fondo, tv: XETR:VWCE, web: vanguard.com}
+  AEEM.PA: {nombre: MSCI Emerging Markets (Amundi), tipo: fondo, tv: EURONEXT:AEEM, web: amundi.com}
+  SXR8.DE: {nombre: S&P 500 (iShares), tipo: fondo, tv: XETR:SXR8, web: ishares.com}
+  ^GSPC: {nombre: S&P 500, tipo: indice, tv: SP:SPX}
+  ^NDX: {nombre: Nasdaq 100, tipo: indice, tv: NASDAQ:NDX}
+  ^DJI: {nombre: Dow Jones, tipo: indice, tv: TVC:DJI}
+  ^VIX: {nombre: VIX (miedo del mercado), tipo: indice, tv: TVC:VIX}
+  DX-Y.NYB: {nombre: Índice del dólar (DXY), tipo: indice, tv: TVC:DXY}
+
+# Lista de TradingView: cómo se traduce cada símbolo a Yahoo. Lo que no está aquí: «BOLSA:X» → «X».
+tradingview:
+  lista: Watchlist
+  equivalencias:
+    BITSTAMP:BTCUSD: BTC-USD
+    BITSTAMP:ETHUSD: ETH-USD
+    LSE:VWRA: VWCE.DE        # el mismo fondo, en la bolsa donde lo tiene Joan
+    FTSE:AW01: VWCE.DE       # su índice
+    EURONEXT:AEEM: AEEM.PA
+    SP:SPX: ^GSPC
+    AMEX:SPY: ^GSPC
+    NASDAQ:QQQ: ^NDX
+    TVC:NDQ: ^NDX
+    TVC:VIX: ^VIX
+    TVC:DXY: DX-Y.NYB
+    TVC:DJI: ^DJI
+    NASDAQ:GOOG: GOOGL       # Joan tiene la clase A
+
+# ── Checklist de WIT (25 preguntas). tipo: dato (lo mide el radar), opinion (línea del agente, data/radar_opiniones.json)
+# o joan (lo decide él; el radar da el dato que ayuda). campo = qué parte de la opinión responde. ────────────────────────
+checklist:
+  fuente: "WIT Academy — Cuestionario de análisis de empresas: 25 preguntas que debes responder antes de invertir"
+  bloques:
+    - {n: 1, nombre: Entender el negocio, preguntas: [1, 2, 3]}
+    - {n: 2, nombre: Ventajas competitivas, preguntas: [4, 5, 6]}
+    - {n: 3, nombre: Análisis fundamental, preguntas: [7, 8, 9, 10, 11, 12, 13]}
+    - {n: 4, nombre: Valoración, preguntas: [14, 15, 16]}
+    - {n: 5, nombre: Análisis técnico (cuándo entrar), preguntas: [17, 18, 19, 20]}
+    - {n: 6, nombre: Decisión final, preguntas: [21, 22, 23, 24, 25]}
+  preguntas:
+    1: {texto: "¿Qué hace exactamente esta empresa?", tipo: opinion, campo: negocio}
+    2: {texto: "¿Seguirá existiendo dentro de 20 años?", tipo: opinion, campo: futuro}
+    3: {texto: "¿Quién la dirige?", tipo: opinion, campo: negocio}
+    4: {texto: "¿Quiénes son sus competidores y qué la diferencia?", tipo: opinion, campo: ventaja}
+    5: {texto: "¿Tiene una ventaja competitiva duradera?", tipo: opinion, campo: ventaja}
+    6: {texto: "¿Qué tendría que ocurrir para que perdiera esa ventaja?", tipo: opinion, campo: ventaja}
+    7: {texto: "¿Crecen sus ingresos?", tipo: dato}
+    8: {texto: "¿Crecen sus beneficios y mejoran sus márgenes?", tipo: dato}
+    9: {texto: "¿Gana o pierde clientes y contratos importantes?", tipo: opinion, campo: clientes}
+    10: {texto: "¿Cuál es su situación financiera (deuda y caja)?", tipo: dato}
+    11: {texto: "¿Ha habido cambios importantes en la dirección?", tipo: opinion, campo: directivos}
+    12: {texto: "¿Qué perspectivas da para los próximos trimestres?", tipo: opinion, campo: previsiones}
+    13: {texto: "¿Aumenta la presión competitiva?", tipo: opinion, campo: clientes}
+    14: {texto: "¿Cuál es su PER actual?", tipo: dato}
+    15: {texto: "¿PER histórico y frente a sus competidores?", tipo: dato}
+    16: {texto: "¿Qué crecimiento de beneficios necesita para justificar su valoración?", tipo: dato}
+    17: {texto: "¿Cuál es la tendencia de largo plazo?", tipo: dato}
+    18: {texto: "¿Dónde cotiza respecto a su media de 200?", tipo: dato}
+    19: {texto: "¿Está cerca de un soporte importante?", tipo: dato}
+    20: {texto: "¿Cuál sería tu precio de entrada?", tipo: dato}
+    21: {texto: "Tres razones principales para invertir", tipo: opinion, campo: razones}
+    22: {texto: "Los tres mayores riesgos", tipo: opinion, campo: riesgos}
+    23: {texto: "¿Qué tendría que ocurrir para que decidieras vender?", tipo: joan}
+    24: {texto: "¿Qué porcentaje de tu cartera invertirías en ella?", tipo: joan}
+    25: {texto: "Después de este análisis, ¿invertirías hoy?", tipo: joan}
+  apartados: [Calidad del negocio, Ventaja competitiva, Solidez financiera, Valoración actual, Oportunidad de entrada]
+  recuerda:
+    - Si no entiendes el negocio, no inviertas.
+    - Una gran empresa no siempre es una gran inversión a cualquier precio.
+    - Una acción que cae un 30 % no está necesariamente barata.
+    - Analiza primero el negocio, después su valoración y finalmente la gráfica.
+    - La convicción se construye con conocimiento, no con emociones.
+  aviso: La puntuación es una herramienta de reflexión, no una fórmula automática para decidir una compra.
+
+# Reglas de venta de Joan por valor (pregunta 23). Las escribe él; el radar las enseña tal cual.
+reglas_venta: {}

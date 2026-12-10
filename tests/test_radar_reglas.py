@@ -233,6 +233,20 @@ class Per(unittest.TestCase):
         self.assertTrue(p["perdidas"])
         self.assertEqual(r.estrella_valoracion(p["per"], 20.0, p["perdidas"], REG), 1)
 
+    def test_per_de_yahoo_si_falta_un_trimestre(self):
+        trim = [dict(t) for t in self.TRIM]
+        trim[3]["neto"] = None
+        trim[-1]["per"] = 25.0
+        c = list(self.C)
+        c[-1] = 50.0  # hoy vale 50; al cierre del trimestre, 40
+        p = r.per_actual(50.0, trim, self.F, c)
+        self.assertAlmostEqual(p["per"], 25.0 * 50 / 40)
+        self.assertTrue(p["de_yahoo"])
+
+    def test_mayus_no_toca_el_resto(self):
+        self.assertEqual(r.mayus("per histórico de MSFT"), "Per histórico de MSFT")
+        self.assertEqual(r.mayus("un 3,2 % por debajo"), "Un 3,2 % por debajo")
+
     def test_per_historico_media_de_los_ejercicios_con_beneficio(self):
         anual = [{"fecha": "2024-12-31", "neto": 40.0, "acciones": 100.0},
                  {"fecha": "2025-12-31", "neto": 80.0, "acciones": 100.0},
@@ -484,6 +498,8 @@ class Respuestas(unittest.TestCase):
             self.assertFalse(items[n]["verificada"])
         self.assertIn("14,2 %", items[7]["texto"])
         self.assertIn("por encima de su valoración habitual", items[15]["texto"])
+        self.assertIn("GOOGL 24,0", items[15]["texto"])  # los tickers, tal cual
+        self.assertTrue(items[15]["texto"].startswith("PER histórico"))
         self.assertIn("de 403,80 $ a 423,99 $", items[20]["texto"])
         self.assertIs(items[1], items[3])  # 1 y 3 comparten respuesta
 

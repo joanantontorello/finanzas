@@ -74,6 +74,11 @@ def fmt_grande(x, divisa="USD"):
     return f"{fmt_num(x, 0)} {s}"
 
 
+def mayus(s):
+    """Primera letra en mayúscula sin tocar el resto (que «PER» y «MSFT» sigan igual)."""
+    return s[:1].upper() + s[1:] if s else s
+
+
 def fmt_fecha(iso):
     return f"{iso[8:10]}/{iso[5:7]}/{iso[0:4]}" if iso else "—"
 
@@ -284,7 +289,7 @@ def per_actual(precio, trim, fechas, c):
     del último trimestre (con el beneficio de los 4 trimestres anteriores): absorbe ADR y otras monedas. Sin él, k = 1."""
     neto = suma_12m(trim, "neto")
     acciones, _ = ultimo(trim, "acciones")
-    out = {"per": None, "k": 1.0, "perdidas": False, "beneficio_12m": neto}
+    out = {"per": None, "k": 1.0, "perdidas": False, "beneficio_12m": neto, "de_yahoo": False}
     if len(trim) >= 5 and trim[-1].get("per"):
         previo = [t.get("neto") for t in trim[-5:-1]]
         p_d, acc_d = precio_en(fechas, c, trim[-1]["fecha"]), trim[-1].get("acciones") or acciones
@@ -296,6 +301,10 @@ def per_actual(precio, trim, fechas, c):
         out["perdidas"] = True
         return out
     if neto is None or not acciones or precio is None:
+        # a Yahoo le falta algún trimestre: su PER del último trimestre, llevado al precio de hoy
+        p_d = precio_en(fechas, c, trim[-1]["fecha"]) if trim and trim[-1].get("per") else None
+        if p_d and precio is not None and trim[-1]["per"] > 0:
+            out.update(per=trim[-1]["per"] * precio / p_d, de_yahoo=True)
         return out
     out["per"] = out["k"] * precio * acciones / neto
     return out
@@ -411,7 +420,7 @@ def veredicto(tipo, dist, fund_ok, sesiones, reglas=REGLAS, motivos=(), alerta=N
     arriba, abajo = f"un {fmt_num(abs(dist), 1)} % por encima", f"un {fmt_num(abs(dist), 1)} % por debajo"
     if tipo in ("cripto", "indice"):
         return {"estado": "info", "cumple": False,
-                "frase": f"{(arriba if dist >= 0 else abajo).capitalize()} de su media de 200."}
+                "frase": f"{mayus(arriba if dist >= 0 else abajo)} de su media de 200."}
     por_que = " y ".join(motivos) if motivos else "faltan datos"
     if a <= dist <= b:
         if tipo == "fondo":
@@ -428,15 +437,15 @@ def veredicto(tipo, dist, fund_ok, sesiones, reglas=REGLAS, motivos=(), alerta=N
     if dist < a:
         if tipo == "fondo":
             return {"estado": "debajo_no", "cumple": False,
-                    "frase": f"{abajo.capitalize()} de la media de 200: en fondos solo se mira el rango ({rango})."}
+                    "frase": f"{mayus(abajo)} de la media de 200: en fondos solo se mira el rango ({rango})."}
         if fund_ok:
             return {"estado": "tramos", "cumple": True,
                     "frase": f"Cumple tus reglas en tramos pequeños: {abajo} de la media de 200 y fundamentales que cumplen."}
         if fund_ok is None:
             return {"estado": "debajo_sin_datos", "cumple": False,
-                    "frase": f"{abajo.capitalize()} de la media de 200; faltan datos de fundamentales, y por debajo solo cuenta si cumplen."}
+                    "frase": f"{mayus(abajo)} de la media de 200; faltan datos de fundamentales, y por debajo solo cuenta si cumplen."}
         return {"estado": "debajo_no", "cumple": False,
-                "frase": f"{abajo.capitalize()} de la media de 200, pero los fundamentales no cumplen ({por_que}): por debajo solo cuenta si cumplen."}
+                "frase": f"{mayus(abajo)} de la media de 200, pero los fundamentales no cumplen ({por_que}): por debajo solo cuenta si cumplen."}
     frase = f"Fuera de tu rango: {arriba} de la media de 200 (tu rango llega a +{fmt_num(b, 0)} %)."
     if tipo == "accion" and fund_ok and alerta:
         frase += f" Fundamentales que cumplen: te avisa una alerta de TradingView si baja a {alerta}."
@@ -569,6 +578,8 @@ def respuestas_empresa(ck, d, op, reglas=REGLAS):
                 return "No aplica: tiene pérdidas en los 4 últimos trimestres.", f
             if not p.get("per"):
                 return "Sin datos para calcularlo.", None
+            if p.get("de_yahoo"):
+                return f"PER actual: {fmt_num(p['per'], 1)} (el de Yahoo del último trimestre, al precio de hoy).", f
             return f"PER actual: {fmt_num(p['per'], 1)} (pagas {fmt_num(p['per'], 0)} veces su beneficio de los 4 últimos trimestres).", f
         if n == 15:
             h, comp = d.get("per_hist"), d.get("per_comp") or {}
@@ -581,10 +592,12 @@ def respuestas_empresa(ck, d, op, reglas=REGLAS):
             if not partes:
                 return "Sin PER histórico ni de competidores.", None
             p, ref = (d.get("per") or {}).get("per"), d.get("per_ref")
-            txt = "; ".join(partes).capitalize() + "."
+            txt = mayus("; ".join(partes)) + "."
             if p and ref:
-                txt += (f" Cotiza {'por encima' if p > ref else 'por debajo'} de su valoración habitual "
-                        f"({fmt_num(p / ref, 2)} veces la {'suya' if d.get('per_ref_tipo') == 'historico' else 'de sus competidores'}).")
+                x = redondea(p / ref, 2)
+                donde = "en línea con" if 0.95 <= x <= 1.05 else "por encima de" if x > 1 else "por debajo de"
+                txt += (f" Cotiza {donde} su valoración habitual ({fmt_num(x, 2)} veces la "
+                        f"{'suya' if d.get('per_ref_tipo') == 'historico' else 'de sus competidores'}).")
             return txt, f
         if n == 16:
             g = d.get("crec_necesario")

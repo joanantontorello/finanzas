@@ -164,12 +164,13 @@ def plan(radar, tv, hoy, mover_si=1.5, simbolos=None):
             if not any(mismo(q["tv"], a["tv"]) for q in quiero):      # la misma acción dos veces: vale la primera
                 quiero.append(dict(a, precio=_num(a["precio"])))
             continue
-        s = a.get("tv") or simbolos.get(a.get("ticker"))
+        s = a.get("tv") or simbolos.get(a.get("ticker")) or a.get("ticker")
         if not s:
             raise Fallo("data/radar.json trae una alerta sin símbolo: no toco nada")
         dejar.append(s)                                               # un dato raro: no se toca lo que haya
     for x in radar.get("sin_datos") or []:
-        s = simbolos.get(x.get("ticker") if isinstance(x, dict) else x)
+        t = x.get("ticker") if isinstance(x, dict) else x
+        s = (x.get("tv") if isinstance(x, dict) else None) or simbolos.get(t) or t   # el ticker solo también sirve
         if s:
             dejar.append(s)
     mias = [m for m in tv if m["nombre"].startswith(PREFIJO)]

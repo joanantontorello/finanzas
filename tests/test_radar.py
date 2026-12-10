@@ -182,6 +182,11 @@ class Casos(unittest.TestCase):
         self.assertNotIn("ningún valor cumple", tg)
         self.assertRegex(tg, r"Sin datos hoy: .+ y \d+ más\.")
 
+    def test_sin_datos_lleva_su_simbolo_para_no_tocar_su_alerta(self):
+        falta = {x["ticker"]: x for x in informe({}, {t: "Yahoo no da datos" for t in datos_base()})["sin_datos"]}
+        self.assertEqual(falta["AAA"]["tv"], "NASDAQ:AAA")
+        self.assertEqual(falta["VWCE.DE"]["tv"], "XETR:VWCE")
+
 
 class Repartir(unittest.TestCase):
     def test_el_reparto_de_siempre(self):

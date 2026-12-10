@@ -224,7 +224,7 @@ def construir(cfg, datos, errores, universo, de_cartera, pos, opiniones, hoy, me
     for t, x in universo.items():
         dat = datos.get(t)
         if not dat:
-            sin_datos.append({"ticker": t, "nombre": x["nombre"] or t, "motivo": errores.get(t, "sin datos")})
+            sin_datos.append({"ticker": t, "nombre": x["nombre"] or t, "tv": x["tv"], "motivo": errores.get(t, "sin datos")})
             continue
         h = dat["h"]
         tipo = x["tipo"] or h.get("tipo") or "accion"
@@ -238,7 +238,7 @@ def construir(cfg, datos, errores, universo, de_cartera, pos, opiniones, hoy, me
                 "peso_cartera": round(v / total * 100, 1) if total and v else 0.0}
         card["tv_url"] = rd.enlace_tv(card["tv"])
         if len(h["cierres"]) < 6:
-            sin_datos.append({"ticker": t, "nombre": card["nombre"], "motivo": "muy poca historia en bolsa"})
+            sin_datos.append({"ticker": t, "nombre": card["nombre"], "tv": card["tv"], "motivo": "muy poca historia en bolsa"})
             continue
         tec = tecnica(h, reglas)
         card.update({k: tec[k] for k in ("fecha", "precio", "divisa", "sesiones", "media200", "media50", "dist200",

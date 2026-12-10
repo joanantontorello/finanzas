@@ -131,6 +131,13 @@ class Plan(unittest.TestCase):
         for r in (radar(), radar(quiero(precio=10.0))):
             self.assertEqual(ra.plan(r, suyas, HOY)["quitar"], [])
 
+    def test_sin_datos_de_un_valor_que_solo_esta_en_tu_lista(self):
+        zs = hay(6, simbolo="NASDAQ:ZS", nombre=ra.PREFIJO + "Zscaler entra en tu rango")
+        for falta in ({"ticker": "ZS", "nombre": "Zscaler", "tv": "NASDAQ:ZS", "motivo": "sin datos"},
+                      {"ticker": "ZS", "nombre": "Zscaler", "motivo": "sin datos"}, "ZS"):
+            p = ra.plan({"alertas": [], "sin_datos": [falta]}, [zs], HOY, simbolos={})
+            self.assertEqual((p["quitar"], ids(p["quedan"])), ([], [6]), falta)
+
     def test_la_misma_accion_dos_veces_en_el_informe_crea_una(self):
         p = ra.plan(radar(quiero(), quiero(precio=40.0)), [], HOY)
         self.assertEqual([c["price"] for c in p["crear"]], [33.62])
@@ -139,7 +146,11 @@ class Plan(unittest.TestCase):
         with self.assertRaises(ra.Fallo):
             ra.plan({"alertas": ["CELH"]}, [hay(5)], HOY)
         with self.assertRaises(ra.Fallo):
-            ra.plan({"alertas": [{"ticker": "ZZZ", "precio": None}]}, [hay(5)], HOY)
+            ra.plan({"alertas": [{"nombre": "Sin símbolo", "precio": None}]}, [hay(5)], HOY)
+        # con el ticker solo basta: la suya se queda y la que ya no toca se quita
+        p = ra.plan({"alertas": [{"ticker": "ZS", "precio": None}]},
+                    [hay(5), hay(6, simbolo="NASDAQ:ZS", nombre=ra.PREFIJO + "Zscaler entra en tu rango")], HOY)
+        self.assertEqual((ids(p["quitar"]), ids(p["quedan"])), ([5], [6]))
         # sin símbolo pero con un ticker conocido: su alerta se queda
         p = ra.plan({"alertas": [{"ticker": "CELH", "nombre": "Celsius", "precio": None}]}, [hay(5)], HOY,
                     simbolos={"CELH": "NASDAQ:CELH"})
@@ -209,6 +220,26 @@ class TradingView(unittest.TestCase):
         self.assertEqual(ra.caduca_de({"expiration": 1797000000}), dt.date(2026, 12, 11))
         for raro in (1797000000000000, float("nan"), float("inf"), "2026-13-45", True):
             self.assertIsNone(ra.caduca_de({"expiration": raro, "created": raro}), raro)
+
+    def test_la_lista_real_de_tradingview_no_cambia_nada(self):
+        # Respuesta real de mcp-tv-list-alerts del 10/12/2026, justo después de crear las cuatro alertas.
+        real = {"alerts": [
+            {"active": True, "alert_id": 6259828027, "condition_type": "cross_down", "create_time": "2026-12-10T10:29:08Z",
+             "expiration": "2027-01-09T10:29:08Z", "last_fire_time": None, "name": "Radar · e.l.f. Beauty entra en tu rango",
+             "resolution": "1", "symbol": "NYSE:ELF", "threshold": 89.53, "type": "price"},
+            {"active": True, "alert_id": 6259827970, "condition_type": "cross_down", "create_time": "2026-12-10T10:29:06Z",
+             "expiration": "2027-01-09T10:29:06Z", "last_fire_time": None, "name": "Radar · Celsius entra en tu rango",
+             "resolution": "1", "symbol": "NASDAQ:CELH", "threshold": 33.62, "type": "price"}],
+            "connected": True, "success": True}
+        quiere = {"alertas": [{"ticker": "ELF", "nombre": "e.l.f. Beauty", "tv": "NYSE:ELF", "precio": 89.53},
+                              {"ticker": "CELH", "nombre": "Celsius", "tv": "NASDAQ:CELH", "precio": 33.62}]}
+        tv = ra.de_tradingview(real)
+        self.assertEqual({x["caduca"] for x in tv}, {dt.date(2027, 1, 9)})
+        p = ra.plan(quiere, tv, dt.date(2026, 12, 10))
+        self.assertEqual((p["quitar"], p["crear"], sorted(ids(p["quedan"]))), ([], [], [6259827970, 6259828027]))
+        # a los 24 días toca renovarlas; antes no
+        self.assertEqual(len(ra.plan(quiere, tv, dt.date(2027, 1, 2))["crear"]), 0)
+        self.assertEqual(len(ra.plan(quiere, tv, dt.date(2027, 1, 3))["crear"]), 2)
 
     def test_caducidad_antes_que_creacion(self):
         a = {"expiration": "2027-01-02T00:00:00Z", "created": "2026-12-10"}

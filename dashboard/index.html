@@ -401,7 +401,7 @@
   .r-tend { margin: 0; font-size: 14px; color: var(--text-2); }
   .r-chart svg { display: block; width: 100%; height: auto; }
   .r-stars { display: grid; grid-template-columns: repeat(auto-fit, minmax(62px, 1fr)); gap: 8px; }
-  .r-stars > div { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-2); }
+  .r-stars > div { display: flex; flex-direction: column; gap: 5px; font-size: 14px; color: var(--text-2); }
   .r-dots { display: flex; gap: 3px; } .r-dots i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--text) 13%, transparent); } .r-dots i.on { background: var(--s4); }
   .r-dots em { font-style: normal; color: var(--text-3); }
   .r-peso { margin: 0; font-size: 14px; color: var(--text-2); } .r-peso b { color: var(--text); }
@@ -412,12 +412,12 @@
   .r-det { border-radius: 12px; background: color-mix(in srgb, var(--text) 4%, transparent); padding: 2px 14px 12px; font-size: 14px; }
   .r-det h3 { font-size: 15px; margin: 16px 0 4px; }
   .r-q { padding: 8px 0; } .r-q p { margin: 0 0 4px; } .r-q .r-qp { font-weight: 600; }
-  .r-qn { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 6px; margin-right: 6px; border-radius: 6px; background: var(--surface-3); font-size: 13px; font-weight: 650; }
-  .r-tag { color: var(--text-3); font-size: 13px; } .r-q-opinion .r-tag { color: color-mix(in srgb, var(--s2) 70%, var(--text)); }
+  .r-qn { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 6px; margin-right: 6px; border-radius: 6px; background: var(--surface-3); font-size: 14px; font-weight: 650; }
+  .r-tag { color: var(--text-3); font-size: 14px; } .r-q-opinion .r-tag { color: color-mix(in srgb, var(--s2) 70%, var(--text)); }
   .r-fuentes { margin: 4px 0; padding-left: 18px; } .r-fuentes a { color: var(--s1); }
   .r-decide { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--s7) 14%, transparent); }
   .r-tabla-w { overflow-x: auto; }
-  table.r-tabla { font-size: 14px; } table.r-tabla th { font-size: 13px; position: static; background: none; } table.r-tabla th, table.r-tabla td { border-top: 0; text-align: right; } table.r-tabla th:first-child, table.r-tabla td:first-child { text-align: left; }
+  table.r-tabla { font-size: 14px; } table.r-tabla th { font-size: 14px; position: static; background: none; } table.r-tabla th, table.r-tabla td { border-top: 0; text-align: right; } table.r-tabla th:first-child, table.r-tabla td:first-child { text-align: left; }
   table.r-tabla tr:nth-child(even) td { background: color-mix(in srgb, var(--text) 3.5%, transparent); }
   .r-mini { display: flex; flex-direction: column; gap: 6px; font-size: 14px; } .r-mini div { display: flex; justify-content: space-between; gap: 10px; } .r-mini span { color: var(--text-2); }
 </style>
@@ -2267,6 +2267,8 @@ const rNum = (x, d) => new Intl.NumberFormat('de-DE', { minimumFractionDigits: d
 const rPct = x => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + rNum(Math.abs(x), 1) + ' %';
 const rDin = (x, dv) => x == null ? '—' : rNum(x, Math.abs(x) >= 1000 ? 0 : 2) + ' ' + (R_SIM[dv] || dv || '');
 const rFecha = iso => iso ? String(iso).slice(0, 10).split('-').reverse().join('/') : '';
+const rLogo = (web, nombre) => logoImg(web ? rH(web) : web, nombre);
+const rLista = (xs, y) => xs.length > 1 ? xs.slice(0, -1).join(', ') + ' ' + (y || 'y') + ' ' + xs[xs.length - 1] : xs.join('');
 function rGrande(x, dv) {
   if (x == null) return '—';
   const s = R_SIM[dv] || dv || '', m = s.length > 1 ? 'M ' : 'M', a = Math.abs(x), sg = x < 0 ? '−' : '';
@@ -2278,10 +2280,14 @@ function rInfo(titulo, lineas, label) { return `<button class="info" data-tip="$
 
 function cargarRadar() {
   if (!RADAR_CARGA) RADAR_CARGA = fetch('radar.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+    if (d) {
+      ['acciones', 'fondos', 'sin_conviccion', 'sin_datos', 'alertas'].forEach(k => { if (!Array.isArray(d[k])) d[k] = []; });
+      d.resumen = Object.assign({ cumplen: [], repartos: {}, mes: '' }, d.resumen);
+    }
     RADAR = d || false; RAD.por = {};
     if (d) [...d.acciones, ...d.fondos, ...d.sin_conviccion].forEach(v => { RAD.por[v.ticker] = v; });
     if (state.view === 'radar') renderRadar();
-  });
+  }).catch(() => { RADAR = false; if (state.view === 'radar') renderRadar(); });
   return RADAR_CARGA;
 }
 
@@ -2301,7 +2307,8 @@ function renderRadar() {
   const tq = res.queda == null ? tile('Presupuesto de ' + res.mes, 'Sin presupuesto', 'orange', [`No hay presupuesto de inversión para ${res.mes}: revísalo en la pestaña Presupuesto.`])
     : res.ya_esta ? tile('Inversión de ' + res.mes, 'Hecha', 'aqua', cuentas) : tile('Te quedan en ' + res.mes, fmt(res.queda), 'aqua', cuentas);
   const nC = res.cumplen.length, nR = res.cumplen.filter(x => x.estado === 'en_rango').length, ref = res.referencia;
-  s += `<div class="grid tiles">${tq}${tile('Cumplen tus reglas', String(nC), 'violet', [`En tu rango: ${nR}. En tramos pequeños: ${nC - nR}.`, 'Bitcoin, Ethereum y Coeur van aparte (pregunta 23): no entran.'])}`
+  const nA = res.cumplen.filter(x => (RAD.por[x.ticker] || {}).tipo === 'accion').length;
+  s += `<div class="grid tiles">${tq}${tile('Cumplen tus reglas', String(nC), 'violet', [`En tu rango: ${nR}. En tramos pequeños: ${nC - nR}.`, nC ? `Son ${nA} ${nA === 1 ? 'acción' : 'acciones'}${nC - nA ? ` y ${nC - nA} ${nC - nA === 1 ? 'fondo' : 'fondos'}` : ''}.` : '', 'Bitcoin, Ethereum y Coeur van aparte (pregunta 23): no entran.'])}`
     + (ref ? tile(ref.nombre, rPct(ref.dist200), 'blue', [ref.frase, 'Es la referencia del mercado: no entra en las cuentas.']) : '')
     + tile('Avisos en TradingView', String((R.alertas || []).length), 'yellow', (R.alertas || []).length ? ['Te avisan si un valor con fundamentales que cumplen baja a su rango:'].concat(R.alertas.map(a => `${a.nombre}: a ${rDin(a.precio, a.divisa)}`)) : ['Ninguno: no hay valores con fundamentales que cumplen por encima de tu rango.']) + '</div>';
 
@@ -2327,7 +2334,7 @@ function rChips(lista) {
   if (!lista.length) return '<p class="r-nada">Hoy ningún valor cumple tus reglas.</p>';
   const grupo = (est, titulo) => {
     const xs = lista.filter(x => x.estado === est); if (!xs.length) return '';
-    return `<p class="r-sub">${titulo}</p><div class="r-chips">${xs.map(x => { const v = RAD.por[x.ticker] || {}; return `<button class="r-chip r-${(R_EST[x.estado] || ['info'])[0]}" data-rir="${rH(x.ticker)}">${logoImg(v.web, x.nombre)}<span>${rH(x.nombre)}</span><span class="r-cd">${rPct(x.dist200)}${x.nota ? ' · ' + rH(x.nota.split(',')[0]) : ''}</span></button>`; }).join('')}</div>`;
+    return `<p class="r-sub">${titulo}</p><div class="r-chips">${xs.map(x => { const v = RAD.por[x.ticker] || {}; return `<button class="r-chip r-${(R_EST[x.estado] || ['info'])[0]}" data-rir="${rH(x.ticker)}">${rLogo(v.web, x.nombre)}<span>${rH(x.nombre)}</span><span class="r-cd">${rPct(x.dist200)}${x.nota ? ' · ' + rH(x.nota.split(',')[0]) : ''}</span></button>`; }).join('')}</div>`;
   };
   return grupo('en_rango', 'En tu rango') + grupo('tramos', 'Por debajo de la media, en tramos pequeños');
 }
@@ -2338,18 +2345,18 @@ function rReparto() {
   if (RAD.cifra == null || !reps[RAD.cifra]) RAD.cifra = reps[res.queda] ? res.queda : ks[ks.length - 1];
   const rep = reps[RAD.cifra], i = ks.indexOf(RAD.cifra);
   let s = `<div class="r-step"><button data-rpaso="-1" aria-label="50 € menos" ${i <= 0 ? 'disabled' : ''}>−</button><b aria-live="polite">${fmt(RAD.cifra)}</b><button data-rpaso="1" aria-label="50 € más" ${i >= ks.length - 1 ? 'disabled' : ''}>+</button></div><div class="r-rep">`;
-  s += rep.i.map(([t, x]) => { const v = RAD.por[t] || {}, et = (R_EST[v.estado] || ['', ''])[1]; return `<div class="r-rrow">${logoImg(v.web, v.nombre)}<div class="r-rn"><b>${rH(v.nombre || t)}</b><span>${rH(et)}${v.dist200 != null ? ' · ' + rPct(v.dist200) : ''}</span></div><span class="r-ri">${fmt(x)}</span></div>`; }).join('') + '</div>';
-  if (rep.f && rep.f.length) s += `<p class="r-nada">Con ${fmt(RAD.cifra)} no llega a 50 € para: ${rH(rep.f.map(t => (RAD.por[t] || {}).nombre || t).join(', '))}.</p>`;
+  s += rep.i.map(([t, x]) => { const v = RAD.por[t] || {}, et = (R_EST[v.estado] || ['', ''])[1]; return `<div class="r-rrow">${rLogo(v.web, v.nombre)}<div class="r-rn"><b>${rH(v.nombre || t)}</b><span>${rH(et)}${v.dist200 != null ? ' · ' + rPct(v.dist200) : ''}</span></div><span class="r-ri">${fmt(x)}</span></div>`; }).join('') + '</div>';
+  if (rep.f && rep.f.length) s += `<p class="r-nada">Con ${fmt(RAD.cifra)} no llega para ${rH(rLista(rep.f.map(t => (RAD.por[t] || {}).nombre || t)))}.</p>`;
   return s;
 }
 
 function rCard(v, modo) {
   const [ec, et] = R_EST[v.estado] || ['info', ''], n = v.nota, t = rH(v.ticker), abierto = RAD.abiertos.has(v.ticker);
-  const mas = [`Precio del ${rFecha(v.fecha)}: ${rDin(v.precio, v.divisa)}.`, v.media200 != null ? `Media de 200: ${rDin(v.media200, v.divisa)}.` : '', v.media50 != null ? `Media de 50: ${rDin(v.media50, v.divisa)} (${rPct(v.dist50)}).` : '', v.max1a != null ? `Desde el máximo de un año: ${rPct(v.max1a)}.` : '', v.ult5 != null ? `Última semana: ${rPct(v.ult5)}.` : '', v.per ? `PER: ${rNum(v.per, 1)}.` : v.perdidas ? 'PER: no aplica (pérdidas).' : ''];
-  let s = `<article class="card r-card r-${ec}" id="r-${t}"><div class="r-head">${logoImg(v.web, v.nombre)}<div class="r-name"><b>${rH(v.nombre)}</b><span>${t}${et ? ' · ' + rH(et) : ''}</span></div>`
+  const mas = [`${v.fecha ? 'Precio del ' + rFecha(v.fecha) : 'Precio'}: ${rDin(v.precio, v.divisa)}.`, v.media200 != null ? `Media de 200: ${rDin(v.media200, v.divisa)}.` : '', v.media50 != null ? `Media de 50: ${rDin(v.media50, v.divisa)} (${rPct(v.dist50)}).` : '', v.max1a != null ? `Desde el máximo de un año: ${rPct(v.max1a)}.` : '', v.ult5 != null ? `Última semana: ${rPct(v.ult5)}.` : '', v.per ? `PER: ${rNum(v.per, 1)}.` : v.perdidas ? 'PER: no aplica (pérdidas).' : ''];
+  let s = `<article class="card r-card r-${ec}" id="r-${t}"><div class="r-head">${rLogo(v.web, v.nombre)}<div class="r-name"><b>${rH(v.nombre)}</b><span>${t}${et ? ' · ' + rH(et) : ''}</span></div>`
     + (n ? `<div class="r-nota" aria-label="Nota ${n.total} de ${n.max}"><b>${n.total}</b>/${n.max}${n.completa ? '' : rInfo('Nota incompleta', [n.texto])}</div>` : '') + '</div>';
   s += `<div class="r-precio"><b>${rDin(v.precio, v.divisa)}</b><span>${v.dist200 == null ? 'sin media de 200 todavía' : rPct(v.dist200) + ' frente a la media de 200'}</span>${rInfo(v.nombre, mas, 'Más datos del precio de ' + v.nombre)}</div>`;
-  s += `<p class="r-frase">${rH(v.frase)}</p>`;
+  if (v.frase) s += `<p class="r-frase">${rH(v.frase)}</p>`;
   if (v.aviso) s += `<p class="r-tend">⚠️ ${rH(v.aviso)}</p>`;
   if (modo === 'p23') s += `<p class="r-tend">${v.tendencia ? rH(v.tendencia) + ' ' : ''}No entra en «cumplen» ni en el reparto: está en tu lista sin convicción (pregunta 23).</p>`;
   s += `<div class="r-chart" data-rg="${t}"></div>`;
@@ -2373,14 +2380,14 @@ function rDetalle(v) {
     s += `<h3>${b.n} · ${rH(b.nombre)}</h3>`;
     (b.items || []).forEach(it => {
       const tag = it.tipo === 'opinion' ? `Opinión del agente${it.fecha ? ' del ' + rH(it.fecha) : ''}${it.verificada ? '' : ', sin comprobar'}: revísala.` : it.tipo === 'joan' ? 'Te toca a ti.' : `Dato${it.fecha ? ' del ' + rH(it.fecha) : ''}.`;
-      s += `<div class="r-q r-q-${rH(it.tipo)}"><p class="r-qp"><span class="r-qn">${(it.ns || []).join(' y ')}</span>${rH(it.pregunta)}</p><p>${rH(it.texto)}</p><p class="r-tag">${tag}</p></div>`;
+      s += `<div class="r-q r-q-${rH(it.tipo)}"><p class="r-qp"><span class="r-qn">${rLista(it.ns || [])}</span>${rH(it.pregunta)}</p><p>${rH(it.texto)}</p><p class="r-tag">${tag}</p></div>`;
     });
   });
   if ((v.notas || []).length) s += `<h3>Tus notas</h3>${v.notas.map(x => `<p>${rH(x)}</p>`).join('')}`;
   const fu = ((v.opinion || {}).fuentes || []).map(rUrl).filter(Boolean);
   if (fu.length) s += `<h3>Fuentes de las opiniones</h3><ul class="r-fuentes">${fu.map(u => `<li><a href="${u}" target="_blank" rel="noopener">${u.replace(/^https:\/\/(www\.)?/, '').split('/')[0]}</a></li>`).join('')}</ul>`;
   const dec = ((RADAR.checklist || {}).decision || []).map(x => x.toLowerCase());
-  return s + `<p class="r-decide">Decisión final de WIT${dec.length ? ' (' + rH(dec.slice(0, -1).join(', ') + ' o ' + dec[dec.length - 1]) + ')' : ''}: la tomas tú.</p>`;
+  return s + `<p class="r-decide">Decisión final de WIT${dec.length ? ' (' + rH(rLista(dec, 'o')) + ')' : ''}: la tomas tú.</p>`;
 }
 
 function rChart(v, W) {
@@ -2410,7 +2417,7 @@ document.addEventListener('click', e => {
   const p = e.target.closest('[data-rpaso]');
   if (p) {
     const ks = Object.keys(RADAR.resumen.repartos || {}).map(Number).sort((a, b) => a - b), i = ks.indexOf(RAD.cifra) + +p.dataset.rpaso;
-    if (i >= 0 && i < ks.length) { RAD.cifra = ks[i]; $('rRep').innerHTML = rReparto(); const b = $('rRep').querySelector(`[data-rpaso="${p.dataset.rpaso}"]`); if (b && !b.disabled) b.focus(); }
+    if (i >= 0 && i < ks.length) { RAD.cifra = ks[i]; $('rRep').innerHTML = rReparto(); const b = $('rRep').querySelector(`[data-rpaso="${p.dataset.rpaso}"]`) || {}; const o = b.disabled ? $('rRep').querySelector('[data-rpaso]:not([disabled])') : b; if (o && o.focus) o.focus(); }
     return;
   }
   const a = e.target.closest('[data-rabrir]');

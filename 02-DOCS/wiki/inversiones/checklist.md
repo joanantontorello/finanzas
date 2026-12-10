@@ -34,7 +34,7 @@
 | --- | --- | --- |
 | 4 | ¿Quiénes son sus competidores y qué la diferencia? | Opinión + la lista de competidores de `config/radar.yaml` (sirve también para comparar el PER). |
 | 5 | ¿Tiene una ventaja competitiva duradera? Tecnología, marca, escala, costes de cambio o posición dominante. | Opinión + el margen bruto como pista (un margen alto suele indicar poder de precio). |
-| 6 | ¿Qué tendría que ocurrir para que perdiera esa ventaja? | Opinión. |
+| 6 | ¿Qué tendría que ocurrir para que perdiera esa ventaja? ¿Un competidor mejor? ¿Una tecnología nueva? ¿Un cambio de las leyes? | Opinión. |
 
 ### Bloque 3. Análisis fundamental
 | # | Pregunta | Cómo la responde el radar |
@@ -51,8 +51,8 @@
 | # | Pregunta | Cómo la responde el radar |
 | --- | --- | --- |
 | 14 | ¿Cuál es su PER actual? | Dato: precio / beneficio de los 4 últimos trimestres. Con pérdidas, «no aplica». |
-| 15 | ¿PER histórico? ¿Y frente a sus competidores? | Dato: media de su PER al cierre de los últimos ejercicios (hasta 4) y PER de sus competidores. |
-| 16 | ¿Qué crecimiento de beneficios necesita para justificar su valoración? | Dato: cuánto tendría que crecer el beneficio cada año para que en 5 años su PER volviera a su media. |
+| 15 | ¿PER histórico? ¿Y frente a sus competidores? ¿Cotiza por encima o por debajo de su valoración habitual? | Dato: media de su PER al cierre de los últimos ejercicios (hasta 4) y PER de sus competidores. |
+| 16 | ¿Qué crecimiento de beneficios necesita para justificar su valoración? ¿Son razonables las expectativas que descuenta el mercado? | Dato: cuánto tendría que crecer el beneficio cada año para que en 5 años su PER volviera a su media. |
 
 ### Bloque 5. Análisis técnico: ¿cuándo entrar?
 | # | Pregunta | Cómo la responde el radar |
@@ -78,15 +78,17 @@ Igual que la conclusión de WIT («calidad del negocio, ventaja competitiva, sol
 | --- | --- | --- | --- | --- | --- |
 | Calidad del negocio (ingresos, 3 años) | crecen ≥ 20 % al año | ≥ 10 % | ≥ 5 % | ≥ 0 % | bajan |
 | Ventaja competitiva (margen bruto) | ≥ 60 % | ≥ 45 % | ≥ 30 % | ≥ 15 % | < 15 % |
-| Solidez financiera | más caja que deuda | deuda neta ≤ 1 año de caja libre | ≤ 3 años | más de 3 años | sin caja libre y más deuda que caja |
+| Solidez financiera | más caja que deuda (o igual) | deuda neta ≤ 1 año de caja libre | ≤ 3 años | más de 3 años | sin caja libre y más deuda que caja |
 | Valoración (PER actual / su PER histórico) | ≤ 0,8 | ≤ 0,95 | ≤ 1,1 | ≤ 1,3 | más, o con pérdidas |
-| Oportunidad de entrada (distancia a la media de 200) | 0 a +5 % | −5 a 0 % | −15 a −5 % o +5 a +10 % | más abajo, o +10 a +20 % | más de +20 % |
+| Oportunidad de entrada (distancia a la media de 200) | de 0 a +5 %, los dos incluidos | de −5 % a 0 (sin llegar) | de −15 % a −5 % (sin llegar), o de más de +5 % a +10 % | por debajo de −15 %, o de más de +10 % a +20 % | más de +20 % |
 
 - **Calidad** pierde una estrella si el margen operativo cae más de 3 puntos en esos 3 años o si tiene pérdidas.
 - **Solidez** sin caja libre positiva: 2 estrellas si tiene más caja que deuda; si no, 1.
 - **Valoración** sin PER histórico: se compara con la mediana de sus competidores.
 - Si un apartado no tiene datos, la nota sale incompleta y lo dice («16/20, falta valoración»).
 - WIT lo recuerda: **la puntuación es una herramienta de reflexión, no una fórmula automática para decidir una compra.**
+- **Decisión final de WIT (invertir, esperar o descartar):** la toma Joan. El radar no la marca; le deja la nota, si cumple sus reglas y los datos.
+- Bordes: «fundamentales que cumplen» pide deuda neta de **menos** de 3 años de caja libre y crecimiento **mayor** que 0 %; las estrellas usan «≤ 3 años» y «≥ 0 %». Con 3,0 años justos o un 0,0 % justo, la estrella cuenta pero la regla no se cumple.
 
 ## Técnica que también mira (de su borrador)
 - **Distancia a la media de 200 sesiones:** su zona de compra está cerca de la media. Antes del 10/12 hablaba de un 3-5 % por encima como «cerca» (Microsoft +3 %, Amazon +4-5 %) y de esperar cuando está muy por encima (Apple +14 %, e.l.f. +43 %). Ahora su rango es de 0 a +5 % (arriba).

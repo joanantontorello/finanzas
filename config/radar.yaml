@@ -127,32 +127,33 @@ checklist:
     - {n: 5, nombre: Análisis técnico (cuándo entrar), preguntas: [17, 18, 19, 20]}
     - {n: 6, nombre: Decisión final, preguntas: [21, 22, 23, 24, 25]}
   preguntas:
-    1: {texto: "¿Qué hace exactamente esta empresa?", tipo: opinion, campo: negocio}
-    2: {texto: "¿Seguirá existiendo dentro de 20 años?", tipo: opinion, campo: futuro}
-    3: {texto: "¿Quién la dirige?", tipo: opinion, campo: negocio}
-    4: {texto: "¿Quiénes son sus competidores y qué la diferencia?", tipo: opinion, campo: ventaja}
-    5: {texto: "¿Tiene una ventaja competitiva duradera?", tipo: opinion, campo: ventaja}
-    6: {texto: "¿Qué tendría que ocurrir para que perdiera esa ventaja?", tipo: opinion, campo: ventaja}
-    7: {texto: "¿Crecen sus ingresos?", tipo: dato}
-    8: {texto: "¿Crecen sus beneficios y mejoran sus márgenes?", tipo: dato}
-    9: {texto: "¿Gana o pierde clientes y contratos importantes?", tipo: opinion, campo: clientes}
-    10: {texto: "¿Cuál es su situación financiera (deuda y caja)?", tipo: dato}
-    11: {texto: "¿Ha habido cambios importantes en la dirección?", tipo: opinion, campo: directivos}
-    12: {texto: "¿Qué perspectivas da para los próximos trimestres?", tipo: opinion, campo: previsiones}
-    13: {texto: "¿Aumenta la presión competitiva?", tipo: opinion, campo: clientes}
-    14: {texto: "¿Cuál es su PER actual?", tipo: dato}
-    15: {texto: "¿PER histórico y frente a sus competidores?", tipo: dato}
-    16: {texto: "¿Qué crecimiento de beneficios necesita para justificar su valoración?", tipo: dato}
-    17: {texto: "¿Cuál es la tendencia de largo plazo?", tipo: dato}
-    18: {texto: "¿Dónde cotiza respecto a su media de 200?", tipo: dato}
-    19: {texto: "¿Está cerca de un soporte importante?", tipo: dato}
-    20: {texto: "¿Cuál sería tu precio de entrada?", tipo: dato}
+    1: {texto: "¿Qué hace exactamente esta empresa?", detalle: "A qué se dedica, qué productos o servicios vende y cómo gana dinero.", tipo: opinion, campo: negocio}
+    2: {texto: "¿Seguirá existiendo dentro de 20 años?", detalle: "¿Por qué?", tipo: opinion, campo: futuro}
+    3: {texto: "¿Quién la dirige?", detalle: "¿Quién es su CEO? ¿Qué experiencia tiene? ¿Cuánto lleva? ¿Ha demostrado ser un buen gestor?", tipo: opinion, campo: negocio}
+    4: {texto: "¿Quiénes son sus competidores y qué la diferencia?", detalle: "Sus principales competidores y qué diferencia a esta empresa de ellos.", tipo: opinion, campo: ventaja}
+    5: {texto: "¿Tiene una ventaja competitiva duradera?", detalle: "¿Qué hace difícil competir con ella? Tecnología exclusiva, marca, economías de escala, costes de cambio altos o posición dominante.", tipo: opinion, campo: ventaja}
+    6: {texto: "¿Qué tendría que ocurrir para que perdiera esa ventaja?", detalle: "¿Un competidor mejor? ¿Una tecnología nueva? ¿Un cambio de las leyes?", tipo: opinion, campo: ventaja}
+    7: {texto: "¿Crecen sus ingresos?", detalle: "¿Cuánto en los últimos tres años? ¿Y en el último trimestre?", tipo: dato}
+    8: {texto: "¿Crecen sus beneficios y mejoran sus márgenes?", detalle: "¿Gana cada vez más dinero? ¿Sus márgenes operativo y neto suben o bajan?", tipo: dato}
+    9: {texto: "¿Gana o pierde clientes y contratos importantes?", detalle: "¿Depende demasiado de uno o dos clientes? ¿Gana cuota de mercado?", tipo: opinion, campo: clientes}
+    10: {texto: "¿Cuál es su situación financiera (deuda y caja)?", detalle: "¿Cuánta deuda tiene? ¿Cuánto efectivo? ¿Genera caja libre? ¿Puede pagar cómodamente sus obligaciones?", tipo: dato}
+    11: {texto: "¿Ha habido cambios importantes en la dirección?", detalle: "¿Se han ido el CEO, el CFO u otros directivos clave? ¿Por qué?", tipo: opinion, campo: directivos}
+    12: {texto: "¿Qué perspectivas da para los próximos trimestres?", detalle: "¿Espera más ingresos y beneficios? ¿Ha subido o bajado sus previsiones?", tipo: opinion, campo: previsiones}
+    13: {texto: "¿Aumenta la presión competitiva?", detalle: "¿Pierde cuota de mercado? ¿Hay competidores con mejores productos o precios?", tipo: opinion, campo: clientes}
+    14: {texto: "¿Cuál es su PER actual?", detalle: "¿Cuántas veces sus beneficios pagamos al precio actual?", tipo: dato}
+    15: {texto: "¿PER histórico y frente a sus competidores?", detalle: "¿Cotiza por encima o por debajo de su valoración habitual?", tipo: dato}
+    16: {texto: "¿Qué crecimiento de beneficios necesita para justificar su valoración?", detalle: "¿Son razonables las expectativas que descuenta el mercado?", tipo: dato}
+    17: {texto: "¿Cuál es la tendencia de largo plazo?", opciones: [Alcista, Bajista, Lateral], tipo: dato}
+    18: {texto: "¿Dónde cotiza respecto a su media de 200?", detalle: "Precio actual, media de 200 sesiones y distancia en %.", opciones: [Por encima, Por debajo], tipo: dato}
+    19: {texto: "¿Está cerca de un soporte importante?", detalle: "¿Coincide con la media de 200 o con niveles donde antes aparecieron compradores?", tipo: dato}
+    20: {texto: "¿Cuál sería tu precio de entrada?", detalle: "¿A qué precio te parecería atractiva? ¿Esperarías a la media de 200 o comprarías poco a poco?", tipo: dato}
     21: {texto: "Tres razones principales para invertir", tipo: opinion, campo: razones}
     22: {texto: "Los tres mayores riesgos", tipo: opinion, campo: riesgos}
-    23: {texto: "¿Qué tendría que ocurrir para que decidieras vender?", tipo: joan}
+    23: {texto: "¿Qué tendría que ocurrir para que decidieras vender?", detalle: "¿Qué cambios en el negocio invalidarían tu tesis?", tipo: joan}
     24: {texto: "¿Qué porcentaje de tu cartera invertirías en ella?", tipo: joan}
-    25: {texto: "Después de este análisis, ¿invertirías hoy?", tipo: joan}
+    25: {texto: "Después de este análisis, ¿invertirías hoy?", opciones: ["Sí, es una buena oportunidad al precio actual", "Me gusta, pero esperaría un precio mejor", "Necesito investigar más", "No cumple mis criterios"], tipo: joan}
   apartados: [Calidad del negocio, Ventaja competitiva, Solidez financiera, Valoración actual, Oportunidad de entrada]
+  decision: [Invertir, Esperar, Descartar]   # decisión final de WIT: la toma Joan, el radar no la marca
   recuerda:
     - Si no entiendes el negocio, no inviertas.
     - Una gran empresa no siempre es una gran inversión a cualquier precio.

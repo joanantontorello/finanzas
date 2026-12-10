@@ -14,3 +14,5 @@ Cada decisión importante, con fecha, opciones y porqué. La tarea en la que se 
 - **2026-12-10 · [radar-inversiones] Dónde:** pestaña «Radar» del dashboard + Telegram con los valores que cumplen, lo que queda por invertir y el enlace (OK de Joan a mandar esa cifra por Telegram).
 - **2026-12-10 · [radar-inversiones] Cuándo:** lunes y jueves a las 17:30 (Madrid).
 - **2026-12-10 · [radar-inversiones] Alertas de TradingView:** solo para los valores con fundamentales que cumplen y que están por encima de su rango, a +5 % de su media; el radar ajusta el nivel en cada ejecución.
+- **2026-12-10 · [radar-inversiones] Qué entra en «cumplen»:** acciones y fondos. Bitcoin, Ethereum y Coeur (pregunta 23), las criptos y los índices van aparte: no entran en el reparto ni en las alertas (T3).
+- **2026-12-10 · [radar-inversiones] Alertas:** saltan una vez (`cross_down`) y el radar las vuelve a poner si el valor sigue por encima de su rango; se renuevan antes de caducar; solo toca las suyas. A TradingView no va el enlace al dashboard (T5).

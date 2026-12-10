@@ -29,5 +29,5 @@ En cada importación o cierre, di qué KPI se aleja del objetivo y propón una a
 ## Dónde está cada cosa
 - Dashboard: https://finanzas-kappa-gold.vercel.app (Vercel Authentication).
 - Procedimiento semanal y de cierre: `.claude/skills/cierre-finanzas/SKILL.md`.
-- Radar: `config/radar.yaml` + `src/radar.py` → `data/radar.json`.
+- Radar: pestaña «Radar» del dashboard (https://finanzas-kappa-gold.vercel.app/#radar), los lunes y jueves a las 17:30 con aviso por Telegram. Cómo funciona: [sistema.md](sistema.md#radar-de-inversiones).
 - Plan del arnés rsc: `harness/`. Constitución SDD (borrador): `sdd/constitution.md`.

@@ -27,6 +27,7 @@ class Formato(unittest.TestCase):
         self.assertEqual(r.fmt_grande(331_839_000_000, "USD"), "331,8 mil M$")
         self.assertEqual(r.fmt_grande(850_000_000, "EUR"), "850 M€")
         self.assertEqual(r.fmt_grande(-1_200_000_000, "USD"), "−1,2 mil M$")
+        self.assertEqual(r.fmt_grande(3_809_054_300_000, "TWD"), "3.809,1 mil M TWD")
         self.assertEqual(r.fmt_fecha("2026-09-30"), "30/09/2026")
 
 
@@ -114,6 +115,23 @@ class Fundamentales(unittest.TestCase):
         self.assertEqual(r.suma_12m(t, "caja_libre"), 14)
         self.assertIsNone(r.suma_12m([{"caja_libre": 1}, {"caja_libre": None}, {"caja_libre": 1}, {"caja_libre": 1}], "caja_libre"))
 
+    def test_margenes_del_primer_y_ultimo_ejercicio(self):
+        m = r.margenes(self.ANUAL)
+        self.assertAlmostEqual(m["op_ini"], 30.0)
+        self.assertAlmostEqual(m["op_fin"], 40.0 / 133.1 * 100)
+        self.assertAlmostEqual(m["bruto_fin"], 85.0 / 133.1 * 100)
+        self.assertAlmostEqual(m["crec_neto"], ((30 / 20) ** (1 / 3) - 1) * 100)
+        self.assertIsNone(r.margenes([]))
+
+    def test_solidez_usa_el_ultimo_trimestre_y_si_no_el_ejercicio(self):
+        trim = [{"fecha": f"2026-0{i}-30", "caja_libre": 10.0, "caja": None, "deuda": 50.0} for i in range(1, 6)]
+        anual = [{"fecha": "2025-12-31", "caja": 20.0, "deuda": 60.0, "caja_libre": 30.0}]
+        s = r.solidez(anual, trim)
+        self.assertEqual((s["caja"], s["deuda"], s["deuda_neta"], s["caja_libre_12m"]), (20.0, 50.0, 30.0, 40.0))
+        s = r.solidez(anual, [])
+        self.assertEqual((s["deuda"], s["caja_libre_12m"]), (60.0, 30.0))
+        self.assertIsNone(r.solidez([], [])["deuda_neta"])
+
     def test_fundamentales_que_cumplen(self):
         ok, motivos = r.fundamentales_cumplen(10.0, 100.0, 250.0, REG)
         self.assertTrue(ok)
@@ -133,6 +151,28 @@ class Fundamentales(unittest.TestCase):
         self.assertIn("caja libre", motivos[0])
         # más caja que deuda: la deuda no cuenta
         self.assertTrue(r.fundamentales_cumplen(5.0, 1.0, -900.0, REG)[0])
+
+    def test_bordes_con_el_numero_que_se_ve(self):
+        # 2,996 años se ve «3,0 años»: no cumple «menos de 3»
+        self.assertFalse(r.fundamentales_cumplen(5.0, 100.0, 299.6, REG)[0])
+        # el margen cae 2,96 puntos (se ve 3,0): no penaliza; 3,05 (se ve 3,1): sí
+        self.assertEqual(r.estrella_calidad(20.0, 30.0, 27.04, False, REG), 5)
+        self.assertEqual(r.estrella_calidad(20.0, 30.0, 26.95, False, REG), 4)
+        # PER 1,104 veces su media se ve 1,10: 3 estrellas
+        self.assertEqual(r.estrella_valoracion(27.6, 25.0, False, REG), 3)
+        # distancias sin redondear: se aplica la regla al número que se ve
+        self.assertEqual(r.estrella_entrada(5.04, REG), 5)
+        self.assertEqual(r.estrella_entrada(-0.04, REG), 5)
+        self.assertEqual(r.veredicto("accion", 5.04, True, 500, REG)["estado"], "en_rango")
+        self.assertEqual(r.veredicto("accion", -0.04, True, 500, REG)["estado"], "en_rango")
+
+    def test_cagr_no_sale_con_negativos(self):
+        self.assertIsNone(r.cagr(-10.0, 20.0, 3))
+        self.assertIsNone(r.cagr(10.0, -20.0, 3))
+
+    def test_formato_robusto(self):
+        self.assertEqual(r.fmt_pct(float("nan")), "—")
+        self.assertEqual(r.fmt_dinero(999.996, "USD"), "1.000 $")
 
     def test_fundamentales_sin_datos(self):
         ok, motivos = r.fundamentales_cumplen(None, 100.0, 0.0, REG)
@@ -165,6 +205,33 @@ class Per(unittest.TestCase):
         p = r.per_actual(40.0, trim, self.F, self.C)
         self.assertIsNone(p["per"])
         self.assertTrue(p["perdidas"])
+
+    def test_k_sale_de_los_4_trimestres_anteriores_al_ultimo(self):
+        trim = [dict(t, neto=v) for t, v in zip(self.TRIM, (100.0, 100.0, 100.0, 100.0, 200.0))]
+        trim[-1]["per"] = 20.0
+        p = r.per_actual(40.0, trim, self.F, self.C)
+        self.assertAlmostEqual(p["k"], 2.0)    # 20 / (40 × 100 / 400): sin el último trimestre (con él saldría 2,5)
+        self.assertAlmostEqual(p["per"], 16.0)  # 2 × 40 × 100 / 500 (los 4 últimos)
+
+    def test_k_con_cierre_de_trimestre_en_fin_de_semana(self):
+        f = ["2026-09-25", "2026-09-28", "2026-10-01"]
+        c = [10.0, 20.0, 30.0]
+        trim = [dict(t) for t in self.TRIM]
+        trim[-1]["per"] = 50.0  # 2026-09-30 no tiene sesión: vale el cierre del 28 (20)
+        self.assertAlmostEqual(r.per_actual(30.0, trim, f, c)["k"], 50.0 / (20.0 * 100 / 40.0))
+
+    def test_k_ignora_el_per_de_yahoo_si_antes_habia_perdidas(self):
+        trim = [dict(t, neto=v) for t, v in zip(self.TRIM, (-50.0, -50.0, 10.0, 10.0, 10.0))]
+        trim[-1]["per"] = 99.0
+        self.assertEqual(r.per_actual(40.0, trim, self.F, self.C)["k"], 1.0)
+
+    def test_beneficio_cero_o_perdidas_sin_acciones(self):
+        trim = [dict(t, neto=0.0) for t in self.TRIM]
+        self.assertTrue(r.per_actual(40.0, trim, self.F, self.C)["perdidas"])
+        sin_acc = [{"fecha": t["fecha"], "neto": -5.0} for t in self.TRIM]
+        p = r.per_actual(40.0, sin_acc, self.F, self.C)
+        self.assertTrue(p["perdidas"])
+        self.assertEqual(r.estrella_valoracion(p["per"], 20.0, p["perdidas"], REG), 1)
 
     def test_per_historico_media_de_los_ejercicios_con_beneficio(self):
         anual = [{"fecha": "2024-12-31", "neto": 40.0, "acciones": 100.0},
@@ -310,6 +377,10 @@ class Dinero(unittest.TestCase):
         self.assertEqual(r.version_presupuesto(self.VERSIONES, "2026-12")["inversion_mensual"], 1000)
         self.assertEqual(r.version_presupuesto(self.VERSIONES, "2027-01")["desde"], "2025-01")  # «solo» no sigue
         self.assertIsNone(r.version_presupuesto(self.VERSIONES, "2024-05"))
+        # una versión general que empieza ese mismo mes vale para ese mes; sin «desde» no rompe
+        vs = self.VERSIONES + [{"desde": "2027-03", "inversion_mensual": 1500}, {"inversion_mensual": 9}]
+        self.assertEqual(r.version_presupuesto(vs, "2027-03")["inversion_mensual"], 1500)
+        self.assertEqual(r.version_presupuesto(vs, "2027-02")["inversion_mensual"], 1200)
 
     def test_diciembre_de_2026(self):
         # extractos de diciembre: venta de Intel, plan de ahorro, venta de Coeur

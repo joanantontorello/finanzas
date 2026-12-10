@@ -34,7 +34,7 @@ def mezclar_reglas(cfg):
 
 # ───────────────────────────────────────────── formato (español) ─────────────────────────────────────────────
 def redondea(x, nd=1):
-    if x is None:
+    if x is None or not math.isfinite(x):
         return None
     q = Decimal(1).scaleb(-nd)
     v = float(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP))
@@ -43,6 +43,8 @@ def redondea(x, nd=1):
 
 def fmt_num(x, dec=1):
     v = redondea(x, dec)
+    if v is None:
+        return "—"
     s = f"{abs(v):,.{dec}f}".replace(",", "\u0000").replace(".", ",").replace("\u0000", ".")
     return (MENOS if v < 0 else "") + s
 
@@ -57,17 +59,18 @@ def fmt_pct(x, signo=True):
 def fmt_dinero(x, divisa="EUR"):
     if x is None:
         return "—"
-    return fmt_num(x, 0 if abs(x) >= 1000 else 2) + " " + SIMBOLO.get(divisa, divisa or "")
+    return fmt_num(x, 0 if abs(redondea(x, 2) or 0) >= 1000 else 2) + " " + SIMBOLO.get(divisa, divisa or "")
 
 
 def fmt_grande(x, divisa="USD"):
     if x is None:
         return "—"
     s = SIMBOLO.get(divisa, divisa or "")
+    m = "M" if len(s) == 1 else "M "  # «M$», pero «M TWD»
     if abs(x) >= 1e9:
-        return f"{fmt_num(x / 1e9, 1)} mil M{s}"
+        return f"{fmt_num(x / 1e9, 1)} mil {m}{s}"
     if abs(x) >= 1e6:
-        return f"{fmt_num(x / 1e6, 0)} M{s}"
+        return f"{fmt_num(x / 1e6, 0)} {m}{s}"
     return f"{fmt_num(x, 0)} {s}"
 
 
@@ -217,6 +220,38 @@ def ultimo(filas, campo):
     return None, None
 
 
+def margenes(anual):
+    """Pregunta 8: márgenes bruto, operativo y neto del primer y del último ejercicio, y cómo creció el beneficio."""
+    a = [x for x in anual if x.get("ingresos")]
+    if not a:
+        return None
+    ini, fin = a[0], a[-1]
+    anios = len(a) - 1
+    return {"fecha": fin["fecha"], "anios": anios,
+            "bruto_fin": margen(fin.get("bruto"), fin["ingresos"]),
+            "op_ini": margen(ini.get("operativo"), ini["ingresos"]) if anios else None,
+            "op_fin": margen(fin.get("operativo"), fin["ingresos"]),
+            "neto_ini": margen(ini.get("neto"), ini["ingresos"]) if anios else None,
+            "neto_fin": margen(fin.get("neto"), fin["ingresos"]),
+            "neto_ini_val": ini.get("neto") if anios else None, "neto_fin_val": fin.get("neto"),
+            "crec_neto": cagr(ini.get("neto"), fin.get("neto"), anios) if anios else None}
+
+
+def solidez(anual, trim):
+    """Pregunta 10: caja y deuda del último trimestre (o ejercicio) y caja libre de los 12 últimos meses."""
+    caja, f1 = ultimo(trim, "caja")
+    deuda, f2 = ultimo(trim, "deuda")
+    if caja is None:
+        caja, f1 = ultimo(anual, "caja")
+    if deuda is None:
+        deuda, f2 = ultimo(anual, "deuda")
+    cl = suma_12m(trim, "caja_libre")
+    if cl is None:
+        cl, _ = ultimo(anual, "caja_libre")
+    neta = deuda - caja if caja is not None and deuda is not None else None
+    return {"caja": caja, "deuda": deuda, "deuda_neta": neta, "caja_libre_12m": cl, "fecha": max(filter(None, (f1, f2)), default=None)}
+
+
 def fundamentales_cumplen(crec, caja_libre_12m, deuda_neta, reglas=REGLAS):
     """«Fundamentales que cumplen» (preguntas 7 y 10): los ingresos crecen, genera caja libre y paga su deuda neta con
     menos de `anios_deuda_max` años de esa caja. Devuelve (True/False/None, motivos)."""
@@ -257,10 +292,10 @@ def per_actual(precio, trim, fechas, c):
             k = trim[-1]["per"] / (p_d * acc_d / sum(previo))
             if k > 0 and math.isfinite(k):
                 out["k"] = k
-    if neto is None or not acciones or precio is None:
-        return out
-    if neto <= 0:
+    if neto is not None and neto <= 0:
         out["perdidas"] = True
+        return out
+    if neto is None or not acciones or precio is None:
         return out
     out["per"] = out["k"] * precio * acciones / neto
     return out
@@ -339,6 +374,7 @@ def estrella_valoracion(per, ref, perdidas, reglas=REGLAS):
 
 
 def estrella_entrada(dist, reglas=REGLAS):
+    dist = redondea(dist, 1)
     if dist is None:
         return None
     a, b = reglas["rango"]["desde"], reglas["rango"]["hasta"]
@@ -368,6 +404,7 @@ def veredicto(tipo, dist, fund_ok, sesiones, reglas=REGLAS, motivos=(), alerta=N
     tipo: accion | fondo | cripto | indice. fund_ok: True/False/None (sin datos)."""
     a, b = reglas["rango"]["desde"], reglas["rango"]["hasta"]
     rango = f"de {fmt_num(a, 0)} a +{fmt_num(b, 0)} %"
+    dist = redondea(dist, 1)
     if dist is None:
         return {"estado": "sin_media", "cumple": False,
                 "frase": f"Sin media de 200 todavía: lleva {sesiones} sesiones en bolsa. Sin veredicto."}
@@ -417,13 +454,14 @@ def version_presupuesto(versiones, mes):
     solo = [v for v in versiones if v.get("solo") and v.get("desde") == mes]
     if solo:
         return solo[-1]
-    gen = [v for v in versiones if not v.get("solo") and v.get("desde", "") <= mes]
+    gen = [v for v in versiones if not v.get("solo") and v.get("desde") and v["desde"] <= mes]
     return max(gen, key=lambda v: v["desde"]) if gen else None
 
 
 def queda_mes(objetivo, movimientos, paso=50):
     """Lo que queda por invertir: inversión del presupuesto − (compras − ventas) del mes. movimientos = importes de
-    inversión del mes (compras en negativo, ventas en positivo). La rotación (vender y recomprar) no sube el objetivo."""
+    inversión del mes (compras en negativo, ventas en positivo). Lo vendido se suma a lo que queda porque se recompra el
+    mismo mes (rotación); el objetivo del presupuesto no cambia."""
     comprado = -sum(x for x in movimientos if x < 0)
     vendido = sum(x for x in movimientos if x > 0)
     neto = comprado - vendido

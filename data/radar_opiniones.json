@@ -82,10 +82,11 @@
   ]
  },
  "AMZN": {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-17",
   "verificada": true,
   "fuentes": [
    "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+   "https://www.benzinga.com/markets/equities/26/12/64236088/amazon-ceo-andy-jassy-sees-two-1-trillion-revenue-businesses-aws",
    "https://www.morningstar.com/news/dow-jones/202607158666/aws-insider-dave-brown-leaving-amazon-after-19-years"
   ],
   "negocio": "Tienda online, publicidad y la nube AWS, muy rentable; la dirige desde julio de 2021 Andy Jassy, creador de AWS, que ha recortado costes y apuesta fuerte por la IA.",
@@ -93,30 +94,31 @@
   "ventaja": "Red logística y nube a una escala difícil de copiar, y Prime, que fideliza; la perdería si Microsoft o Google le ganaran la nube o su tienda dejara de ser la más cómoda.",
   "clientes": "Millones de clientes y de negocios que usan su tienda, sin grandes dependencias; AWS lidera la nube pero Microsoft y Google crecen, y la tienda compite con Walmart, Temu o Shein.",
   "directivos": "CEO y CFO (Brian Olsavsky) sin cambios; en julio de 2026 se fue Dave Brown, jefe de computación de AWS, tras 19 años, y lo sustituye Dave Treadwell.",
-  "previsiones": "El 29/10/2026 previó ventas de 240.000-247.000 millones $ en el cuarto trimestre (+12-16 %), algo menos de lo esperado, y mantuvo unos 220.000 millones de inversión en 2026.",
+  "previsiones": "El 29/10/2026 previó ventas de 240.000-247.000 millones $ en el cuarto trimestre (+12-16 %); en diciembre Jassy dijo que en 2027 invertirá bastante más que los unos 220.000 millones de 2026.",
   "razones": [
    "AWS creció un 39 % en el tercer trimestre, su mejor ritmo en casi 5 años",
    "Margen operativo récord (13,9 %)",
    "Publicidad creciendo con fuerza"
   ],
   "riesgos": [
-   "Inversión enorme en IA que consume caja",
+   "Inversión enorme en IA que consume caja, y crecerá en 2027",
    "Competencia en la nube (Microsoft, Google)",
    "Consumo y aranceles pueden frenar la tienda"
   ]
  },
  "NVDA": {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-17",
   "verificada": true,
   "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm",
    "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
    "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
   ],
-  "negocio": "Diseña los chips y el software (CUDA) con los que se entrena y usa la IA en centros de datos; tras dimitir Jensen Huang el 12/11/2026, la dirige como interina Colette Kress, su CFO.",
+  "negocio": "Diseña los chips y el software (CUDA) con los que se entrena y usa la IA en centros de datos; la dirige su cofundador Jensen Huang, que volvió como CEO el 23/11/2026 tras dimitir el 12/11.",
   "futuro": "Probable: hoy es la referencia en chips para IA, aunque su tamaño depende de que el gasto mundial en IA continúe.",
   "ventaja": "Chips, software CUDA y redes forman un estándar que los programadores ya dominan; la perdería si los chips propios de sus clientes o AMD igualaran rendimiento y coste.",
   "clientes": "Gran parte de sus ventas viene de pocos gigantes de la nube y la IA; domina el mercado, pero esos clientes diseñan chips propios y AMD compite fuerte.",
-  "directivos": "Jensen Huang, cofundador y CEO desde 1993, dimitió el 12/11/2026 sin que la empresa diera el motivo; Kress es CEO interina y el consejo busca sustituto.",
+  "directivos": "Huang dimitió el 12/11/2026 y Colette Kress fue CEO interina; el 23/11 el consejo lo readmitió por unanimidad como CEO y Kress sigue de CFO.",
   "previsiones": "El 17/11/2026 previó unos 130.000 millones $ de ventas (+/-3 %) en el trimestre que acaba en enero, otro récord, sin contar ventas de chips de IA en China.",
   "razones": [
    "Ventas de 115.800 millones $ en el último trimestre (+103 %)",
@@ -124,13 +126,13 @@
    "Fuerte arranque de su nueva generación Vera Rubin"
   ],
   "riesgos": [
-   "Sin CEO fijo tras la salida de su fundador",
+   "Dudas sobre la dirección tras la salida y vuelta de su fundador en noviembre",
    "Depende de que el gasto en IA no se frene",
    "Restricciones para exportar a China"
   ]
  },
  "META": {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-17",
   "verificada": true,
   "fuentes": [
    "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",

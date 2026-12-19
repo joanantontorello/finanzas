@@ -1,7 +1,7 @@
 ---
 author: joanantontorello
 branch: main
-status: in-progress
+status: done
 ---
 # Cuenta conjunta de Trade Republic
 
@@ -31,7 +31,7 @@ Fuera:
 - [x] 3. Freno: un extracto de Trade Republic con el IBAN de la otra cuenta no se importa. Prueba: un test que falla con el IBAN cambiado y pasa con el bueno.
 - [x] 4. Freno: el patrimonio neto de la conjunta se salta y no toca `data/cartera_tr.json`. Prueba: la importación avisa y el fichero no cambia.
 - [x] 5. Reglas de traspasos y aportaciones de Kate con la conjunta nueva. Prueba: ninguno de esos movimientos queda pendiente ni mal clasificado tras importar.
-- [ ] 6. Informe y dashboard: la conjunta de Trade Republic cuenta al 50 % en el saldo total, el balance, el bloque de la conjunta, el logo y la etiqueta «conjunta 50 %». Prueba: `report.py` sin errores, `data.json` con «Conjunta TR» y su mitad en el saldo total, y la página publicada la enseña.
+- [x] 6. Informe y dashboard: la conjunta de Trade Republic cuenta al 50 % en el saldo total, el balance, el bloque de la conjunta, el logo y la etiqueta «conjunta 50 %». Prueba: `report.py` sin errores, `data.json` con «Conjunta TR» y su mitad en el saldo total, y la página publicada la enseña.
 - [x] 7. Procedimiento: cómo distinguir los PDF de las dos cuentas. Cambio de plan: la skill `cierre-finanzas` no se toca, porque cambiarla es nivel de riesgo 2 (arnés) y pide la cadena completa y la aprobación de Joan. La explicación va en `config/cuentas.yaml` (instrucción de export y `numeros`), `02-DOCS/wiki/sistema.md` e `index.md`, y el freno del ingest para el error. Prueba: el texto está en esos tres ficheros.
 - [x] 8. `ingest.py set` recalcula la parte de Joan cuando el tipo cruza la línea de los traspasos, como al importar (salió al corregir la parte de la luz de Álvaro en la conjunta: sin esto contaba entera). Prueba: tests de `CorreccionAMano` y el movimiento #1912 con participación 0,5 tras el `set`.
 
@@ -41,7 +41,7 @@ Fuera:
 - 3: `tests/test_cuentas_tr.py`, 8 tests OK; el de la otra cuenta lanza `ValueError` y el de su cuenta pasa. Con los PDF reales: el extracto de la conjunta → «Conjunta TR» (4411); el extracto y el patrimonio de la personal → «Trade Republic» (8711 y 8702). Suite completa: 120 tests OK.
 - 4: `ingest.py` → «patrimonio_conjuntatr_2026-12-19.pdf: patrimonio neto de «Conjunta TR», no es tu cartera: no lo guardo». md5 de `data/cartera_tr.json` igual antes y después (4e323c88…).
 - 5: tras `--reclasificar`, 0 pendientes. Traspasos entre conjuntas y con Joan → «Traspaso entre cuentas» (conj_a_conjunta_tr, ctr_desde_conjunta, ctr_from_joan, ctr_to_joan); aportación de Kate en la conjunta de Revolut → «Aportación de Kate». En la cuenta personal (simulado con el CSV, sin guardar) las salidas y entradas con la conjunta caen en tr_con_conjunta_tr.
-- 6: `report.py` sin errores. `data.json`: «Conjunta TR» con saldo 88,03; saldo total 638,30 = BBVA 500,04 + TR 94,24 + 88,03 × 0,5; bloque conjunta con saldo 88,03 y diciembre yo 707,61 / Kate 640 / gasto 1.280,28; balance de diciembre «Conjunta TR (tu 50 %)» 44,02. Falta ver la página publicada.
+- 6: `report.py` sin errores y 0 pendientes. `data.json` con los extractos de la semana: «Conjunta TR» con saldo 88,03; saldo total 3.351,45 = BBVA 500,04 + TR 2.807,40 + 88,03 × 0,5; bloque conjunta con saldo 88,03 y diciembre yo 690 / Kate 640 / gasto 1.262,67. Página publicada (Vercel, producción, 19/12/2026, vista en Chrome): «Estado de cuentas» enseña «Conjunta TR» con el logo de Trade Republic, 88,03 € y «Total (conjunta al 50 %)» 3.351,45 €; el bloque «Cuenta conjunta con Kate» da diciembre 690 / 640 / 1.263 y saldo 88,03; en «Movimientos» la fila de la conjunta TR (Simply Alcalá, 18/12) lleva la etiqueta «conjunta 50 %» y los regalos salen en «Regalos»; el balance del T4 da caja en bancos 3.351 € y patrimonio neto 17.269 €.
 - 7: textos en `config/cuentas.yaml`, `02-DOCS/wiki/sistema.md` e `index.md`.
 - Riesgo (`rsc risk` sobre el código, la configuración, los tests y la documentación): nivel 1, un revisor. Los datos de la importación semanal (`data/finanzas.db`) salen como «migrations» (nivel 2) solo por su ruta. Son los datos de la importación de cada semana, sin cambio de estructura, y el procedimiento los sube cada semana. No hay freno de subida activo (sello apagado). Queda anotado aquí.
 - Revisión 1 (contexto limpio, corrección): sin bloqueantes, 5 hallazgos, todos aplicados:
@@ -60,8 +60,8 @@ Fuera:
   5. (pregunta) los PDF de Revolut personal y de la conjunta de Revolut no se distinguen (no traen el IBAN en la cabecera) → fuera de alcance: las dos están a 0 y de reserva;
   6. (pregunta) #1698, traspaso de noviembre con parte 0,5 (resto de datos antiguos) → normalizado a 1,0 con el `set` nuevo; las cifras del informe, iguales antes y después;
   7. (pregunta) Palacio de Hielo → la regla pasa a «Citas y pareja», como dijo Joan.
-- Tras la revisión 2: `python3 -m unittest tests/test_cuentas_tr.py` → 20 tests OK (y lanzado a mano, también 20); suite completa 132 OK; `--reclasificar` → 0 cambios; `report.py` sin errores y 0 pendientes.
+- Tras la revisión 2: los arreglos se comprobaron con tests (el caso del hallazgo 1 es ahora un test); no se hizo una tercera revisión. `python3 -m unittest tests/test_cuentas_tr.py` → 20 tests OK (y lanzado a mano, también 20); suite completa 132 OK; `--reclasificar` → 0 cambios; `report.py` sin errores y 0 pendientes.
 
 ## Next
 
-Ver la conjunta en el dashboard publicado y cerrar la tarea 6 con lo que diga el revisor.
+Hecho (19/12/2026). En la próxima importación: comprobar que el recibo de Octopus de diciembre no rebota (se cobraba de la conjunta de Revolut, que está a 0) y que los PDF de las dos cuentas de Trade Republic entran cada uno en la suya.

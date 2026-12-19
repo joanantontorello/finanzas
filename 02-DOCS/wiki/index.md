@@ -4,20 +4,21 @@ Léelo antes de responder sobre dinero. Cómo funciona el sistema: [sistema.md](
 
 ## El plan
 1. **Ingresos** desde su empresa (`~/Mi-empresa`), que no tiene techo: 3.500 €/mes ahora (antes de impuestos), 5.000 €/mes en enero de 2027 y 10.000 €/mes desde febrero.
-2. **Todo lo posible a bolsa**, dejando entre 5.000 y 7.000 € de efectivo en cuentas, ni más ni menos.
+2. **Todo lo posible a bolsa.** El colchón es el fondo mundial (Vanguard FTSE All-World, unos 7.750 €): no se toca nunca y crece poco a poco (decidido el 19/12/2026; antes eran 5.000-7.000 € de efectivo). En cuentas, solo el dinero del día a día.
 3. **Primer hito: 50.000 € invertidos.** Después, un flip de un piso para aumentar el capital.
 4. **Real estate:** con ese capital, la entrada de uno o varios pisos. El objetivo final es multiplicar el patrimonio y tener cash flow cada mes.
 
 ## KPIs que vigilar (y en los que ser proactivo)
-| KPI | Objetivo | Cómo está (09/12/2026) |
+| KPI | Objetivo | Cómo está (19/12/2026) |
 |---|---|---|
-| Ingresos al mes | 5.000 € en enero → 10.000 € desde febrero | ~3.640 € |
-| Efectivo en cuentas | 5.000-7.000 € | ~530 € el 06/12, antes de cobrar (ver «Saldo en cuentas hoy») |
-| Inversión al mes | el máximo posible: entre el 20 y el 30 % de los ingresos; diciembre 1.000 € netos + reinvertir las ventas, con **Broadcom como objetivo** (decidido el 19/12) | dic.: −338 € netos (ventas); faltan las compras |
-| Cartera invertida | 50.000 € | ~17.400 € a valor de mercado (aportado ~19.400 €) |
-| Diversificación | ninguna acción demasiado grande | NVIDIA = 41 % de sus acciones, 9 % de la cartera |
-| Flujo de caja / ahorro del mes | en positivo cada mes (diciembre = el mes de tocar suelo) | nov.: variación de caja −73 € |
-| Deuda | a cero | Hacienda 2.179 € (plazos hasta nov. 2027) · Kate 1.625 € (se paga del bonus de enero) |
+| Ingresos al mes | 5.000 € en enero → 10.000 € desde febrero | dic.: ~3.650 € (sueldo de Fidelio) |
+| Colchón | el fondo mundial (FTSE All-World) por encima de 7.000 €, sin tocarlo nunca; lo sigue la meta «Colchón» del presupuesto | 7.751 € ✓ (aportado 7.165 €) |
+| Efectivo en cuentas | lo del día a día; BBVA con al menos 300 € para impuestos | 3.351 € (TR 2.807 · BBVA 500 · su mitad de la conjunta TR 44); unos 2.000 € cuando invierta los 1.300 € de diciembre; en TR, unos 600 € hasta la nómina (~9/01), después de su mitad del alquiler de enero (600 €) y de pasar 300 € a BBVA |
+| Inversión al mes | el máximo posible: entre el 20 y el 30 % de los ingresos; diciembre 1.000 € netos + reinvertir las ventas, con **Broadcom como objetivo** (decidido el 19/12) | dic.: −324 € netos (vendido 395 €, comprado 71 €). **Joan invierte los ~1.300 € que quedan** (decidido el 19/12): diciembre cerraría en ~1.000 € netos, en objetivo |
+| Cartera invertida | 50.000 € | ~17.700 € a valor de mercado (aportado ~19.000 €) |
+| Diversificación | ninguna acción demasiado grande | NVIDIA = 40 % de sus acciones, 9 % de la cartera |
+| Flujo de caja / ahorro del mes | en positivo cada mes (diciembre = el mes de tocar suelo) | nov.: −73 € · dic. hasta el 19: +2.334 €, antes de invertir lo que queda |
+| Deuda | a cero | Hacienda 2.179 € (el 21/12 se pagan 206 €; plazos hasta nov. 2027) · Kate 1.625 € (se paga del bonus de enero) |
 
 En cada importación o cierre, di qué KPI se aleja del objetivo y propón una acción concreta: subir ingresos, recortar un bloque del presupuesto, mover efectivo de más a bolsa, reducir la concentración, adelantar deuda…
 

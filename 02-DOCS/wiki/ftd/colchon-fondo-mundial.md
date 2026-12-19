@@ -1,7 +1,7 @@
 ---
 author: joanantontorello
 branch: main
-status: in-progress
+status: done
 ---
 # Colchón en el fondo mundial
 
@@ -31,7 +31,7 @@ Fuera:
 - [x] 1. Metas que siguen el valor de una posición de la cartera. Prueba: con los datos reales, «Progreso» ofrece «Valor de Vanguard FTSE All-World» y la meta toma su valor (hasta el objetivo); las metas que siguen cuentas dan lo mismo que antes.
 - [x] 2. Presupuesto: meta del colchón enlazada al fondo y «Setup despacho» al 31/03/2027. Prueba: `data/presupuesto.json` se lee bien y la copia que despliega `report.py` es igual.
 - [x] 3. Mapa de objetivos con la decisión. Prueba: `wiki/index.md`, objetivo 2 y KPI «Colchón».
-- [ ] 4. Publicado y visto. Prueba: en la web publicada, «Presupuesto» enseña la meta del colchón con el valor del fondo y el despacho al 31/03/2027.
+- [x] 4. Publicado y visto. Prueba: en la web publicada, «Presupuesto» enseña la meta del colchón con el valor del fondo y el despacho al 31/03/2027.
 
 ## Evidence
 
@@ -45,6 +45,8 @@ Fuera:
   3. pregunta: `colchonTile` no se llama desde ningún sitio → a propósito, ver «Fuera» en Scope.
 - Tras la revisión: `node --check` OK; las metas de cuenta dan lo mismo que antes; con el `presupuesto.json` real, el despacho queda manual y el colchón da 7.000 € («valor de Vanguard FTSE All-World (7.751 € a 19/12)»); con dos metas sobre el fondo, 7.000 € y 751,26 €, con los dos avisos.
 
+- 4: publicado en Vercel (producción, 19/12/2026, «Ready») y visto en Chrome, en «Presupuesto» → «Metas de ahorro» (el presupuesto se lee de GitHub con el token): «Setup despacho» 0 € de 1.200 €, fecha 31/03/2027, «400 € al mes · 3 meses», progreso manual; «Colchón · fondo mundial (FTSE All-World)» 7.000 € de 7.000 €, 100 %, «Conseguida», progreso «Valor de Vanguard FTSE All-World», y su «i» dice «Meta conseguida. Progreso automático: valor de Vanguard FTSE All-World…».
+
 ## Next
 
-Publicar y ver la meta del colchón en la web publicada (tarea 4).
+Hecho (19/12/2026). Si Joan quiere otra cifra para el colchón, se cambia en «Objetivo» de la meta, desde el dashboard.

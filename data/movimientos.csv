@@ -1779,7 +1779,7 @@ fecha,cuenta,concepto,importe,tu_parte,tipo,grupo,subcategoria,ambito,estado
 2026-11-11,Conjunta,[Topup] Apple Pay top-up by *5233,600.0,600.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
 2026-11-11,Conjunta,[Card Payment] Primaprix,-6.4,-3.2,Gasto,Vivienda y suministros,Supermercado,Personal,auto
 2026-11-11,Trade Republic,[Transferencia] Outgoing transfer for Kateryna Soltuchenko (ES2615860001472321062211),-1250.0,-1250.0,Gasto,Formación,Mentoría y cursos,Personal,revisado
-2026-11-12,Conjunta,[Transfer] To Kateryna Soltuchenko,-600.0,-300.0,Traspaso,Traspasos,Aportación de Kate,Personal,revisado
+2026-11-12,Conjunta,[Transfer] To Kateryna Soltuchenko,-600.0,-600.0,Traspaso,Traspasos,Aportación de Kate,Personal,revisado
 2026-11-12,Trade Republic,[Transacción con tarjeta] Revolut**3407*,-600.0,-600.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
 2026-11-12,Trade Republic,[Transacción con tarjeta] Revolut**3407*,-100.0,-100.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
 2026-11-12,Trade Republic,"[Operar] Buy trade US67066G1040 NVIDIA CORP. DL-,001, quantity: 2.707825",-401.05,-401.05,Inversion,Inversiones,Acciones,Personal,auto

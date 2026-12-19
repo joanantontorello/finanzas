@@ -82,9 +82,6 @@ class PrefijoDelFichero(unittest.TestCase):
         self.assertEqual(detect("revolut_2026-12-01_2026-12-19.pdf")[1], "Revolut")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class CorreccionAMano(unittest.TestCase):
     """`ingest.py set` recalcula la parte de Joan cuando el tipo cruza la línea de los traspasos, como al importar."""
@@ -95,15 +92,17 @@ class CorreccionAMano(unittest.TestCase):
         self.con = sqlite3.connect(":memory:")
         self.con.row_factory = sqlite3.Row
         self.con.executescript(SCHEMA)
+        self.con.execute("ALTER TABLE movimientos ADD COLUMN compensar INTEGER DEFAULT 0")  # como db.connect()
 
-    def mov(self, cuenta, tipo, parte):
+    def mov(self, cuenta, tipo, parte, concepto="x", compensar=0):
         cur = self.con.execute(
-            "INSERT INTO movimientos (hash,cuenta,fecha,mes,concepto,importe,tipo,categoria,participacion,estado) "
-            "VALUES (?,?,'2026-12-17','2026-12','x',17.61,?,'x',?,'auto')", (f"h{cuenta}{tipo}{parte}", cuenta, tipo, parte))
+            "INSERT INTO movimientos (hash,cuenta,fecha,mes,concepto,importe,tipo,categoria,participacion,estado,compensar) "
+            "VALUES (?,?,'2026-12-17','2026-12',?,-17.61,?,'x',?,'auto',?)",
+            (f"h{cuenta}{tipo}{parte}{concepto}", cuenta, concepto, tipo, parte, compensar))
         return cur.lastrowid
 
     def parte(self, id_):
-        return self.con.execute("SELECT participacion, estado FROM movimientos WHERE id=?", (id_,)).fetchone()
+        return self.con.execute("SELECT participacion, compensar, estado FROM movimientos WHERE id=?", (id_,)).fetchone()
 
     def test_traspaso_de_la_conjunta_que_pasa_a_reembolso_cuenta_la_mitad(self):
         id_ = self.mov("Conjunta TR", "Traspaso", 1.0)
@@ -129,3 +128,23 @@ class CorreccionAMano(unittest.TestCase):
     def test_un_id_que_no_existe_para(self):
         with self.assertRaises(ValueError):
             ingest.set_manual(self.con, 999, "Gasto", "Regalos", cuentas=CUENTAS)
+
+    def test_ida_y_vuelta_recupera_la_parte_y_la_compensacion_de_la_regla(self):
+        # como el alquiler a medias pagado desde la cuenta personal: la regla lo deja en 0,5 y compensado con Kate
+        import re
+        reglas = [{"id": "alquiler", "_re": re.compile("Nautante", re.I), "tipo": "Gasto", "categoria": "Alquiler",
+                   "compensar": True}]
+        id_ = self.mov("Trade Republic", "Gasto", 0.5, concepto="Outgoing transfer for Grupo Nautante", compensar=1)
+        ingest.set_manual(self.con, id_, "Traspaso", "Traspaso entre cuentas", cuentas=CUENTAS, reglas=reglas, categorias={})
+        self.assertEqual((self.parte(id_)["participacion"], self.parte(id_)["compensar"]), (1.0, 0))
+        ingest.set_manual(self.con, id_, "Gasto", "Alquiler", cuentas=CUENTAS, reglas=reglas, categorias={})
+        self.assertEqual((self.parte(id_)["participacion"], self.parte(id_)["compensar"]), (0.5, 1))
+
+    def test_un_traspaso_siempre_cuenta_entero(self):
+        id_ = self.mov("Conjunta", "Traspaso", 0.5)  # resto de datos antiguos
+        ingest.set_manual(self.con, id_, "Traspaso", "Aportación de Kate", cuentas=CUENTAS)
+        self.assertEqual(self.parte(id_)["participacion"], 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -52,7 +52,15 @@ Fuera:
   5. `SIMPLY` captaba cualquier «simply…» → `SIMPLY ALCALA`.
 - Tras la revisión 1: `numero_tr` solo lee el IBAN de la cabecera de Trade Republic (va seguido de « BIC»), para que un IBAN escrito dentro de un movimiento de otro banco no pare la importación. Con los 27 PDF reales de `inbox/procesados/`: 9 extractos de TR → 8711, 5 patrimonios personales → 8702, los 2 de la conjunta → 4411, los 11 de Revolut y BBVA → ninguno.
 - 8: `python3 -m unittest tests/test_cuentas_tr.py` → 18 tests OK (13 del freno y del patrimonio + 5 de `set`); suite completa OK. #1912 queda Reembolso «Electricidad», participación 0,5, revisado.
-- Revisión 2 (contexto limpio, corrección) de los cambios posteriores a la revisión 1: en curso.
+- Revisión 2 (contexto limpio, corrección) de los cambios posteriores a la revisión 1: sin bloqueantes. Comprobó el freno con todos los PDF reales en todas las combinaciones de prefijo (pasa con el suyo, para con los demás) y las reglas viejas contra las nuevas sobre toda la base (23 movimientos cambian, todos los esperados). Hallazgos y qué se hizo:
+  1. (a arreglar) `set` perdía en una ida y vuelta gasto → traspaso → gasto la parte fijada por una regla (p. ej. el alquiler de julio, #1307, a 0,5) y dejaba `compensar` desfasado → ahora un traspaso cuenta siempre entero y sin compensar, y al dejar de serlo recupera la parte y la compensación de sus reglas (o la parte de su cuenta), igual que al importar;
+  2. `ctr_a_kate` solo reconocía «Kateryna» → reconoce también «Kate (…)» y «Katusha», como en la cuenta personal;
+  3. el comentario de El Corte Inglés no casaba con `max: 30` (incluye los 30 €) → comentario corregido;
+  4. el `if __name__` del fichero de tests iba antes de la clase nueva → movido al final (lanzado a mano corren los 20);
+  5. (pregunta) los PDF de Revolut personal y de la conjunta de Revolut no se distinguen (no traen el IBAN en la cabecera) → fuera de alcance: las dos están a 0 y de reserva;
+  6. (pregunta) #1698, traspaso de noviembre con parte 0,5 (resto de datos antiguos) → normalizado a 1,0 con el `set` nuevo; las cifras del informe, iguales antes y después;
+  7. (pregunta) Palacio de Hielo → la regla pasa a «Citas y pareja», como dijo Joan.
+- Tras la revisión 2: `python3 -m unittest tests/test_cuentas_tr.py` → 20 tests OK (y lanzado a mano, también 20); suite completa 132 OK; `--reclasificar` → 0 cambios; `report.py` sin errores y 0 pendientes.
 
 ## Next
 

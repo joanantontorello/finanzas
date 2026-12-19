@@ -372,18 +372,23 @@ def pendientes(con):
     return rows
 
 
-def set_manual(con, id_, tipo, categoria, ambito=None, nota=None, cuentas=None):
+def set_manual(con, id_, tipo, categoria, ambito=None, nota=None, cuentas=None, reglas=None, categorias=None):
     """Corrección a mano: queda «revisado» y las reclasificaciones no la tocan. La parte de Joan sigue al tipo, como al
-    importar: un traspaso cuenta entero y, si deja de serlo, vuelve a la parte de su cuenta (la mitad en las conjuntas).
-    Si el tipo no cruza esa línea, la parte no cambia (una regla puede haberla fijado a propósito)."""
-    row = con.execute("SELECT cuenta, tipo, participacion FROM movimientos WHERE id=?", (id_,)).fetchone()
+    importar: un traspaso cuenta entero y no se compensa con Kate; uno que deja de ser traspaso recupera la parte y la
+    compensación que le dan las reglas (o la parte de su cuenta: la mitad en las conjuntas). Entre dos tipos que no son
+    traspaso, la parte no cambia (una regla puede haberla fijado a propósito)."""
+    row = con.execute("SELECT * FROM movimientos WHERE id=?", (id_,)).fetchone()
     if row is None:
         raise ValueError(f"no hay ningún movimiento con id {id_}")
-    part = row["participacion"]
-    if (tipo == "Traspaso") != (row["tipo"] == "Traspaso"):
-        part = 1.0 if tipo == "Traspaso" else ((cuentas or {}).get(row["cuenta"]) or {}).get("participacion", 1.0)
+    part, comp = row["participacion"], row["compensar"] or 0
+    if tipo == "Traspaso":
+        part, comp = 1.0, 0
+    elif row["tipo"] == "Traspaso":
+        c = clasificar(dict(row), reglas, categorias or {}) if reglas else {}
+        part = c.get("participacion") or ((cuentas or {}).get(row["cuenta"]) or {}).get("participacion", 1.0)
+        comp = c.get("compensar") or 0
     con.execute("UPDATE movimientos SET tipo=?,categoria=?,ambito=COALESCE(?,ambito),nota=COALESCE(?,nota),participacion=?,"
-                "estado='revisado' WHERE id=?", (tipo, categoria, ambito, nota, part, id_))
+                "compensar=?,estado='revisado' WHERE id=?", (tipo, categoria, ambito, nota, part, comp, id_))
     con.commit()
 
 
@@ -392,7 +397,7 @@ def main(argv):
     reglas, cuentas, categorias = cargar_reglas(), cargar_cuentas(), cargar_categorias()
     if argv and argv[0] == "set":
         set_manual(con, int(argv[1]), argv[2], argv[3], argv[4] if len(argv) > 4 else None, argv[5] if len(argv) > 5 else None,
-                   cuentas)
+                   cuentas, reglas, categorias)
         print("ok")
         return
     if argv and argv[0] == "--pendientes":

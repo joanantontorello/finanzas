@@ -19,6 +19,7 @@ radar:
   - {ticker: AMD, nombre: AMD}
   - {ticker: CELH, nombre: Celsius}
   - {ticker: ELF, nombre: e.l.f. Beauty}
+  - {ticker: ORCL, nombre: Oracle}
 
 # Lo que Joan comenta de cada una (su opinión, con fecha): contexto para el agente, no una recomendación.
 notas:
@@ -33,6 +34,7 @@ notas:
   - {fecha: 2026-12-09, ticker: AMD, texto: "Muy cerca de la media de 200: compra posible."}
   - {fecha: 2026-12-09, ticker: AAPL, texto: "No: demasiado separada de la media de 200; esperar a que se acerque."}
   - {fecha: 2026-12-19, ticker: AVGO, texto: "Su objetivo para invertir este mes (diciembre)."}
+  - {fecha: 2026-12-19, ticker: ORCL, texto: "Apuntada para estudiarla."}
 
 # ── Reglas de Joan (10/12/2026). Cambiarlas aquí cambia el radar. ─────────────────────────────────────────────────────
 reglas:
@@ -83,6 +85,7 @@ empresas:
   ASML: {nombre: ASML, tv: NASDAQ:ASML, web: asml.com, competidores: [AMAT, LRCX]}
   SPCX: {nombre: SpaceX, tv: NASDAQ:SPCX, web: spacex.com, competidores: [RKLB]}
   ANT: {nombre: Anthropic, tv: NASDAQ:ANT, web: anthropic.com, competidores: []}
+  ORCL: {nombre: Oracle, tv: NYSE:ORCL, web: oracle.com, competidores: [MSFT, AMZN, GOOGL, SAP]}
 
 # Fondos, cripto e índices: solo precio frente a la media de 200 y peso. «cartera» = ticker con el que está en su
 # cartera, si es otro (Bitcoin se sigue en dólares como en su TradingView, pero lo tiene en euros).

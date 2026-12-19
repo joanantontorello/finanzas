@@ -14,11 +14,21 @@
 - {id: rev_to_conjunta,    cuenta: Revolut,  match: "Transfer to JOAN ANTON TORELLO LOPEZ & KATERYNA",               tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: aportación a la conjunta}
 - {id: conj_from_joan,     cuenta: Conjunta, match: "Transfer from JOAN ANTON TORELLO LOPEZ",                        tipo: Traspaso, categoria: "Traspaso entre cuentas"}
 - {id: conj_from_kate,     cuenta: Conjunta, match: "(Payment|Transfer) from KATERYNA",                              tipo: Traspaso, categoria: "Aportación de Kate"}
+# conjunta de Trade Republic (desde el 11/12/2026; la de Revolut queda a 0 y sin uso)
+- {id: conj_a_conjunta_tr, cuenta: Conjunta, match: "\\[Transfer\\] To Joan Anton Torell[oó] Lopez Kateryna",         tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: a la conjunta de Trade Republic}
+- {id: ctr_desde_conjunta, cuenta: "Conjunta TR", match: "Incoming transfer from J Torello Lopez & K Soltuchenko",    tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: desde la conjunta de Revolut}
+- {id: ctr_from_joan,      cuenta: "Conjunta TR", match: "Incoming transfer from Joan Anton",                         tipo: Traspaso, categoria: "Traspaso entre cuentas"}
+- {id: ctr_to_joan,        cuenta: "Conjunta TR", match: "Outgoing transfer for Joan Anton",                          tipo: Traspaso, categoria: "Traspaso entre cuentas"}
+- {id: ctr_from_kate,      cuenta: "Conjunta TR", match: "Incoming transfer from Kateryna",                           tipo: Traspaso, categoria: "Aportación de Kate"}
+- {id: ctr_a_kate,         cuenta: "Conjunta TR", match: "Outgoing transfer for Kateryna",                            tipo: Gasto, categoria: "Ajustes con Kate", estado: pendiente, nota: "salida de la conjunta a la cuenta de Kate: ¿la pusiste tú entera?"}
+- {id: tr_con_conjunta_tr, cuenta: Trade Republic, match: "(Outgoing transfer for|Incoming transfer from) Joan Anton Torell[oó] Lopez & K", tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: con la conjunta de Trade Republic}
 - {id: tr_revolut_card,    cuenta: Trade Republic, match: "Revolut\\*\\*3407",                                       tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: recarga de Revolut}
 - {id: tr_from_joan,       cuenta: Trade Republic, match: "Incoming transfer from Joan Anton",                       tipo: Traspaso, categoria: "Traspaso entre cuentas"}
 - {id: tr_to_joan,         cuenta: Trade Republic, match: "Outgoing transfer for Joan Anton",                        tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: a BBVA}
 - {id: bbva_from_joan,     cuenta: BBVA,     match: "Transferencia recibida \\| Joan anton",                         tipo: Traspaso, categoria: "Traspaso entre cuentas"}
 - {id: bbva_t_trimestre,   cuenta: BBVA,     match: "Transferencia recibida \\| T\\d ",                               tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: dinero que te pasas desde Trade Republic para pagar el IRPF trimestral}
+- {id: bbva_para_impuestos, cuenta: BBVA,    match: "Transferencia recibida \\|.*impuesto",                          tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: dinero que te pasas desde Trade Republic para pagar impuestos}
+- {id: madre_amazon,       match: "Bizum payment to: Eva Maria L\\.T\\. · Ref: Devolucion compras amazon", tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: "devuelves a tu madre sus Bizums de las compras de Amazon hechas con tu tarjeta por error (Amazon te las reembolsó el 08/12): fuera de métricas y no es deuda"}
 - {id: madre,              match: "eva maria lopez|Eva Maria Lopez|EVA MARIA LOPEZ|Bizum payment to: Eva Maria L\\.T\\.",       tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: "dinero de tu madre a devolver (o devuelto): no cuenta"}
 - {id: bbva_regalo,        cuenta: BBVA,     match: "Transferencia recibida \\| Regalo",                                tipo: Ingreso, categoria: "Otros ingresos"}
 - {id: bbva_transfer_propia, cuenta: BBVA,   match: "Transferencia recibida", signo: "+", min: 200,                      tipo: Traspaso, categoria: "Traspaso entre cuentas", nota: "transferencia grande a BBVA: tuya, para impuestos"}
@@ -26,7 +36,7 @@
 
 # ---------------------------------------------------------------- 2. Ingresos
 - {id: sueldo_fidelio,     match: "Incoming transfer from FIDELIO",                                                  tipo: Ingreso, categoria: "Trabajo", ambito: Trabajo}
-- {id: tr_interes,         cuenta: Trade Republic, match: "^\\[Interés\\]|^\\[Bonificación\\]|^\\[Rentabilidad\\]",  tipo: Ingreso, categoria: "Dividendos e intereses"}
+- {id: tr_interes,         cuenta: [Trade Republic, "Conjunta TR"], match: "^\\[Interés\\]|^\\[Bonificación\\]|^\\[Rentabilidad\\]",  tipo: Ingreso, categoria: "Dividendos e intereses"}
 - {id: bbva_bonif_viajes,  cuenta: BBVA,     match: "bonificación pack viajes",                                      tipo: Reembolso, categoria: "Comida y gastos en destino", nota: devolución comisión cajero extranjero}
 
 # ---------------------------------------------------------------- 3. Reembolsos (Bizums de amigos, devoluciones)
@@ -65,7 +75,7 @@
 - {id: streaming,          match: "Amazon Prime|DISNEY PLUS|Disney Plus|^\\[Card Payment\\] Max$|Netflix|NETFLIX|HBO|Crunchyroll|YouTube|YOUTUBE", tipo: Gasto, categoria: "Streaming de vídeo"}
 - {id: musica,             match: "Spotify|SPOTIFY",                                                                tipo: Gasto, categoria: "Música"}
 - {id: formacion_llados,   match: "LLADOS UNIVERSITY",                                                              tipo: Gasto, categoria: "Mentoría y cursos"}
-- {id: idiomas,            match: "italki|russianincontext",                                                        tipo: Gasto, categoria: "Aprender Ruso", nota: clases de ruso}
+- {id: idiomas,            match: "italki|russianincontext|russinincontext|PAYPAL \\*RIC\\b",                                                        tipo: Gasto, categoria: "Aprender Ruso", nota: clases de ruso}
 - {id: libros,             match: "Casa del Libro|CASA DEL LIBRO|LIBRERIA|Llibreria|LLIBRERIA|Libreria|Kindle|KINDLE|Audible|AUDIBLE", tipo: Gasto, categoria: "Libros"}
 - {id: whop_fidelio,       match: "WHOP\\*FIDELIO|WHOP EU",                                                         tipo: Gasto, categoria: "Herramientas de trabajo", ambito: Trabajo, nota: compras de prueba en Whop}
 - {id: streamyard,         match: "STREAMYARD|StreamYard",                                                          tipo: Gasto, categoria: "Herramientas de trabajo", ambito: Trabajo}
@@ -125,9 +135,9 @@
 - {id: salud,              match: "MYPROTEIN|MyProtein|Farmacia|FARMACIA",                                          tipo: Gasto, categoria: "Farmacia y salud"}
 - {id: pareja,             match: "Florist|FLORIST|Beauty By Dia",                                                  tipo: Gasto, categoria: "Citas y pareja"}
 - {id: kate_bizum_small,   cuenta: Revolut, match: "Bizum payment to: Kateryna",                                     tipo: Gasto, categoria: "Ajustes con Kate"}
-- {id: kate_transfer_tr,   cuenta: Trade Republic, match: "Outgoing transfer for Kateryna", min: 100,                tipo: Gasto, categoria: "Ajustes con Kate", estado: pendiente, nota: "transferencia grande a Kate, ¿de qué?"}
-- {id: kate_transfer_tr_s, cuenta: Trade Republic, match: "Outgoing transfer for Kateryna",                          tipo: Gasto, categoria: "Ajustes con Kate"}
-- {id: supermercado,       match: "Pescader|PESCADER|Primaprix|PRIMAPRIX|Pollastre|POLLASTRE|Mercadona|MERCADONA|Alcampo|ALCAMPO|Mialcampo|Lidl|LIDL|ALDI|\\bDia\\b|DIA MADRID|Carrefour|Bonpreu|Supermercats|Alimentacion|ALIMENTACION|Fruteria|FRUTERIA|Polleria|POLLERIA|Mercadito|Ametller|EcoFamilia|Frutoseco|FRUTOS SECOS|Sqrups|MARKET MORATAZ|Auchan|Home Need Super", tipo: Gasto, categoria: "Supermercado"}
+- {id: kate_transfer_tr,   cuenta: Trade Republic, match: "Outgoing transfer for (Kateryna|Kate \\(|Katusha)", min: 100,                tipo: Gasto, categoria: "Ajustes con Kate", estado: pendiente, nota: "transferencia grande a Kate, ¿de qué?"}
+- {id: kate_transfer_tr_s, cuenta: Trade Republic, match: "Outgoing transfer for (Kateryna|Kate \\(|Katusha)",      tipo: Gasto, categoria: "Ajustes con Kate", nota: "transferencia a Kate (también por teléfono: «Kate», «Katusha»)"}
+- {id: supermercado,       match: "Pescader|PESCADER|Primaprix|PRIMAPRIX|Pollastre|POLLASTRE|Mercadona|MERCADONA|Alcampo|ALCAMPO|Mialcampo|Lidl|LIDL|ALDI|\\bDia\\b|DIA MADRID|Carrefour|Bonpreu|Supermercats|Alimentacion|ALIMENTACION|Fruteria|FRUTERIA|Polleria|POLLERIA|Mercadito|Ametller|EcoFamilia|Frutoseco|FRUTOS SECOS|Sqrups|MARKET MORATAZ|MARKET CONDE DE PENALVER|SIMPLY ALCALA|Auchan|Home Need Super", tipo: Gasto, categoria: "Supermercado"}
 - {id: delivery,           match: "Glovo|GLOVO|MYCHEFTOOL|Just Eat|JUST EAT|Uber Eats|UBER EATS|Deliveroo|DELIVEROO",  tipo: Gasto, categoria: "Comida a domicilio"}
 - {id: acai_brunch,        match: "A[cç]a[ií]|ACAI|Brunch|BRUNCH|\\bMOOD\\b|\\bMood\\b",                              tipo: Gasto, categoria: "Açaí y brunch"}
 - {id: restaurantes,       match: "Red Dragon|Hot Pot|Steak Burger|McDonald|MC DONALD|Five Guys|GOIKO|Fosters Hollywood|New York Burger|Ochenta Grados|Bel Mondo|Ramen|RAMEN|Sushi|SUSHI|SHUSI|Isushi|Al Waha|Casa Figari|Fen[íi]cia|Domino|Pizza|PIZZA|Viena|Ii Picarolo|Sam Smak|Ziqi|ZIQI|El Urogallo|HUNDRED|Hundred|STEAK BURGER|MANTECA BURGER|WOK TO WALK|GUASACACA|MALVON|KUBOKING|ABBRAZZAS|LOS CANDILES|BORDA XICOIES|EL ENCUENTRO|SANISSIMO|REDDRAGON|MAKAMI|PASTA PIZZA|RESTAURANTE|Restaurant|Mambo|Perera|Milwaukee", tipo: Gasto, categoria: "Restaurantes"}
@@ -137,13 +147,14 @@
 - {id: gasolina_parking,   match: "E\\.s\\. |Gasolinera|GASOLINERA|GASOIL|Gasoil|^\\[Card Payment\\] BP$|Repsol|REPSOL|Cepsa|CEPSA|Túnels|AP PL DEL SOL|PORT DE MATARO|Marina Port Vell|\\bSaba\\b|\\bSABA\\b|Parking|PARKING|Autopista|AUTOPISTA", tipo: Gasto, categoria: "Gasolina, peajes y parking"}
 - {id: bicimad_mpass,      match: "MPASS", max: 2, tipo: Gasto, categoria: "BiciMAD", nota: "MPASS de hasta 2 € = BiciMAD (criterio de Joan)"}
 - {id: transporte_publico, match: "Metro de Madrid|METRO DE MADRID|METRO BARCELONA|Alsa|ALSA|Intermodalidad Levante|Transports Metropolitans|Puerta de Atocha|Aeropuerto|MPASS|Ap\\. Cal Rondina|EMT|Cercanias|CERCANIAS", tipo: Gasto, categoria: "Transporte público"}
-- {id: ocio,               match: "Cinesa|Teatro|Babylon|Pub La V|Fnac|4fund|Amar por Se|WhSmith|CIRCUIT RACING|SCAPEROOM|ADORADO BAR|BAR ALESKA|KAPYBAR|GranVia7", tipo: Gasto, categoria: "Planes y ocio"}
+- {id: ocio,               match: "Cinesa|Teatro|Babylon|Pub La V|Fnac|4fund|Amar por Se|WhSmith|CIRCUIT RACING|SCAPEROOM|ADORADO BAR|BAR ALESKA|KAPYBAR|GranVia7|PALACIO DE HIELO", tipo: Gasto, categoria: "Planes y ocio"}
 - {id: ropa,               match: "UNIQLO|Zara|ZARA|H&M|Primark|PRIMARK",                                           tipo: Gasto, categoria: "Ropa"}
 - {id: hogar,              match: "IKEA|Leroy|LEROY|Flying Tiger|FLYING TIGER",                                                               tipo: Gasto, categoria: "Hogar y equipamiento"}
 - {id: hbada,              match: "HBADA",                                                                          tipo: Gasto, categoria: "Hogar y equipamiento", estado: pendiente, nota: "silla Hbada (setup del despacho): ¿Hogar o Trabajo?"}
 - {id: amazon,             match: "Amazon|AMAZON",                                                                  tipo: Gasto, categoria: "Compras impulsivas", nota: Amazon}
 - {id: tech_grande,        match: "MEDIA MARKT|INTECAT ISTORE|EL CORTE INGLES-DEPARTAM", min: 60,                    tipo: Gasto, categoria: "Imprevistos", estado: pendiente, nota: "compra grande, ¿qué fue?"}
-- {id: eci_pequeno,        match: "El Corte Ingl|EL CORTE INGLES",                                                   tipo: Gasto, categoria: "Supermercado"}
+# El Corte Inglés: solo lo pequeño es súper; de 30 € para arriba se pregunta (regalos, ropa, casa). Ej.: un regalo de Navidad de 105 € (17/12/2026)
+- {id: eci_pequeno,        match: "El Corte Ingl|EL CORTE INGLES", max: 30,                                           tipo: Gasto, categoria: "Supermercado"}
 - {id: inditex,            match: "^\\[Transacción con tarjeta\\] \\d{5} MADRID ",                                  tipo: Gasto, categoria: "Ropa", nota: tienda Inditex (código+calle)}
 - {id: rest_extra,         match: "PIZZERIA|Tyler Restauraciones|Almafer",                                          tipo: Gasto, categoria: "Restaurantes"}
 - {id: bizum_out_grande,   cuenta: Revolut,  match: "Bizum payment to: ", min: 30,                                   tipo: Gasto, categoria: "Planes y ocio", estado: pendiente, nota: "Bizum a un amigo, ¿de qué?"}

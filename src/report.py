@@ -123,14 +123,14 @@ def main():
         a["media_ahorro"] = r2(a["ahorro"] / n_meses)
         anios[anio] = a
 
-    # cuenta conjunta
-    conj = [x for x in rows if x["cuenta"] == "Conjunta"]
+    # cuentas conjuntas (Revolut hasta diciembre de 2026 y Trade Republic desde entonces): todas las que empiezan por «Conjunta»
+    conj = [x for x in rows if x["cuenta"].startswith("Conjunta")]
     conjunta = {
         "aportado_yo": r2(sum(x["importe"] for x in conj if x["tipo"] == "Traspaso" and x["categoria"] == ROLES.get("traspaso"))),
         "aportado_pareja": r2(sum(x["importe"] for x in conj if x["categoria"] == ROLES.get("aportacion_pareja"))),
         "gasto_total": r2(-sum(x["importe"] for x in conj if x["tipo"] in ("Gasto", "Reembolso"))),
         "mi_parte": r2(-sum(x["mio"] for x in conj if x["tipo"] in ("Gasto", "Reembolso"))),
-        "saldo": next((x["saldo"] for x in reversed(conj) if x["saldo"] is not None), None),
+        "saldo": None,  # se calcula abajo con el saldo de cada cuenta (apertura + movimientos), el mismo del saldo total
         "por_mes": {},
     }
     for mes in sorted({x["mes"] for x in conj}):
@@ -158,6 +158,8 @@ def main():
         imp = con.execute("SELECT fecha_max, created_at FROM importaciones WHERE cuenta=? ORDER BY id DESC LIMIT 1", (c,)).fetchone()
         cuentas.append({"cuenta": c, "saldo": saldo, "fecha_saldo": last["fecha"] if last else None,
                         "hasta": imp["fecha_max"] if imp else None, "importado": imp["created_at"] if imp else None})
+    saldos_conj = [c["saldo"] for c in cuentas if c["cuenta"].startswith("Conjunta") and c["saldo"] is not None]
+    conjunta["saldo"] = r2(sum(saldos_conj)) if saldos_conj else None
 
     # deudas con calendario (config/deudas.yaml): lo vencido antes de hoy se da por pagado
     deudas = []
@@ -237,7 +239,7 @@ def main():
     movs = [{"id": x["id"], "fecha": x["fecha"], "mes": x["mes"], "cuenta": x["cuenta"], "concepto": x["concepto"], "importe": x["importe"],
              "mio": x["mio"], "part": x["participacion"], "compensar": x.get("compensar") or 0, "tipo": x["tipo"], "categoria": x["categoria"], "ambito": x["ambito"], "estado": x["estado"],
              "nota": x["nota"]} for x in rows]
-    saldo_total = sum((c["saldo"] or 0) * (0.5 if c["cuenta"] == "Conjunta" else 1.0) for c in cuentas)
+    saldo_total = sum((c["saldo"] or 0) * (0.5 if c["cuenta"].startswith("Conjunta") else 1.0) for c in cuentas)
 
     data = {
         "generado": datetime.now().strftime("%Y-%m-%d %H:%M"),

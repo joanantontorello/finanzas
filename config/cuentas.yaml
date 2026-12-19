@@ -1,16 +1,24 @@
-# Cuentas. participacion = parte del gasto que es tuya (0.5 en la conjunta con Kate).
+# Cuentas. participacion = parte del gasto que es tuya (0.5 en las conjuntas con Kate: las que empiezan por «Conjunta»).
+# numeros = final del IBAN y de la cuenta de valores que salen en sus extractos. Los PDF de las dos cuentas de Trade Republic
+# son iguales salvo eso y los titulares: el ingest los compara para no meter los de una cuenta en la otra.
 Revolut:
-  tipo: Cuenta personal (tarjeta día a día)
+  tipo: Cuenta personal (tarjeta día a día). A 0 y de reserva desde el 13/12/2026
   participacion: 1.0
   export: App Revolut > Cuenta > Extracto > CSV, rango desde el último cierre. Renombrar a revolut_AAAA-MM-DD_AAAA-MM-DD.csv
 Conjunta:
-  tipo: Cuenta conjunta Revolut con Kate (desde junio 2026)
+  tipo: Cuenta conjunta Revolut con Kate (de junio a diciembre de 2026). A 0 y sin uso desde el 17/12/2026
   participacion: 0.5
   export: Igual que Revolut, desde la cuenta conjunta. Renombrar a conjunta_AAAA-MM-DD_AAAA-MM-DD.csv
+Conjunta TR:
+  tipo: Cuenta conjunta Trade Republic con Kate (desde el 11/12/2026, da intereses cada mes)
+  participacion: 0.5
+  numeros: ["4411"]
+  export: App Trade Republic, con la cuenta conjunta elegida > Perfil > Actividad > Extracto de cuenta (PDF) del periodo. Salen los dos titulares (Joan y Kateryna). Renombrar a conjuntatr_AAAA-MM-DD_AAAA-MM-DD.pdf
 Trade Republic:
-  tipo: Cuenta principal (sueldo, alquiler, inversiones)
+  tipo: Cuenta principal (sueldo, inversiones)
   participacion: 1.0
-  export: App > Perfil > Actividad > Extracto de cuenta (PDF) del periodo. Renombrar a traderepublic_AAAA-MM-DD_AAAA-MM-DD.pdf
+  numeros: ["8711", "8702"]
+  export: App, con la cuenta personal elegida (solo sale Joan como titular) > Perfil > Actividad > Extracto de cuenta (PDF) del periodo. Renombrar a traderepublic_AAAA-MM-DD_AAAA-MM-DD.pdf
 BBVA:
   tipo: Cuenta de autónomo (gestoría, Seguridad Social, AEAT)
   participacion: 1.0

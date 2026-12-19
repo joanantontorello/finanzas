@@ -31,7 +31,7 @@ from collections import defaultdict
 
 import yaml
 
-CUENTAS_REALES = ("Revolut", "Conjunta", "Trade Republic", "BBVA")
+CUENTAS_REALES = ("Revolut", "Conjunta", "Conjunta TR", "Trade Republic", "BBVA")  # las «Conjunta…» cuentan al 50 %
 
 
 def _periodos(primero, ultimo):
@@ -161,7 +161,7 @@ def calcular(rows, flat, roles, root, hoy=None):
         return apertura[c] + sum(imp for f, imp, _ in ms if f <= fin_s)
     import cartera as cartera_mod
     cart = cartera_mod.Cartera(rows, root)
-    huchas = sorted((x["fecha"], -x["importe"] * (0.5 if x["cuenta"] == "Conjunta" else 1.0))
+    huchas = sorted((x["fecha"], -x["importe"] * (0.5 if x["cuenta"].startswith("Conjunta") else 1.0))
                     for x in rows if x.get("regla") == "ahorro_revolut")
     inversiones = sorted((x["fecha"], -x["mio"]) for x in rows if x["tipo"] == "Inversion")
     def acreedor(x):  # dinero recibido que hay que devolver: el de tu madre y los préstamos («préstamo de X: …» en la nota)
@@ -189,8 +189,8 @@ def calcular(rows, flat, roles, root, hoy=None):
         for c in CUENTAS_REALES:
             sc = saldo_cuenta(c, fin_s)
             if sc is not None:
-                v = sc * (0.5 if c == "Conjunta" else 1.0)
-                detalle_caja[c + (" (tu 50 %)" if c == "Conjunta" else "")] = r2(v)
+                v = sc * (0.5 if c.startswith("Conjunta") else 1.0)
+                detalle_caja[c + (" (tu 50 %)" if c.startswith("Conjunta") else "")] = r2(v)
                 caja += v
         if not detalle_caja:
             caja = None

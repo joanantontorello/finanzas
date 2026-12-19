@@ -18,7 +18,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from db import connect, ROOT  # noqa: E402
-from parsers import detect, es_patrimonio_tr, parse_tr_patrimonio  # noqa: E402
+from parsers import detect, es_patrimonio_tr, numero_tr, parse_tr_patrimonio  # noqa: E402
 
 CONFIG = ROOT / "config"
 INBOX = ROOT / "inbox"
@@ -120,8 +120,43 @@ def hash_mov(cuenta, clave):
     return hashlib.sha1(f"{cuenta}|{clave}".encode("utf-8")).hexdigest()[:20]
 
 
+def cuenta_de_numero(numero, cuentas):
+    """La cuenta de config/cuentas.yaml cuyo IBAN o cuenta de valores acaba en uno de sus `numeros`, o None."""
+    if not numero:
+        return None
+    return next((c for c, d in cuentas.items()
+                 if any(str(numero).endswith(str(n)) for n in ((d or {}).get("numeros") or []))), None)
+
+
+def comprobar_numero(nombre, cuenta, numero, cuentas):
+    """Para si un extracto es de otra cuenta. Los PDF de la cuenta personal y de la conjunta de Trade Republic son iguales
+    salvo el IBAN y los titulares, y «conjunta_» y «conjuntatr_» solo se distinguen por dos letras: un fichero en la cuenta
+    equivocada da 0 movimientos o descuadra las dos cuentas sin ningún error."""
+    otra = cuenta_de_numero(numero, cuentas)
+    if otra and otra != cuenta:
+        raise ValueError(f"{nombre}: el extracto es de «{otra}» (cuenta acabada en {str(numero)[-4:]}), no de «{cuenta}». "
+                         "Cambia el prefijo del fichero.")
+    esperados = [str(n) for n in ((cuentas.get(cuenta) or {}).get("numeros") or [])]
+    if not esperados:
+        return
+    if not numero:
+        raise ValueError(f"{nombre}: no encuentro el IBAN en el PDF y no puedo comprobar que sea de «{cuenta}». "
+                         "Mira la cabecera del PDF y el prefijo del fichero.")
+    if not any(str(numero).endswith(n) for n in esperados):
+        raise ValueError(f"{nombre}: el extracto es de la cuenta acabada en {str(numero)[-4:]}, no de «{cuenta}». "
+                         "Cambia el prefijo del fichero.")
+
+
+def es_mi_cartera(numero, cuentas):
+    """Solo el «Extracto del patrimonio neto» de la cuenta personal de Trade Republic es la foto de la cartera.
+    El de cualquier otra cuenta, o uno cuyo número no se reconoce, no se guarda (pisaría la foto buena)."""
+    return cuenta_de_numero(numero, cuentas) == "Trade Republic"
+
+
 def importar(path, con, reglas, cuentas, categorias):
     parser, cuenta = detect(path)
+    if str(path).lower().endswith(".pdf"):
+        comprobar_numero(pathlib.Path(path).name, cuenta, numero_tr(path), cuentas)
     filas = parser(path)
     part = cuentas.get(cuenta, {}).get("participacion", 1.0)
     nuevas = 0
@@ -337,9 +372,18 @@ def pendientes(con):
     return rows
 
 
-def set_manual(con, id_, tipo, categoria, ambito=None, nota=None):
-    con.execute("UPDATE movimientos SET tipo=?,categoria=?,ambito=COALESCE(?,ambito),nota=COALESCE(?,nota),estado='revisado' WHERE id=?",
-                (tipo, categoria, ambito, nota, id_))
+def set_manual(con, id_, tipo, categoria, ambito=None, nota=None, cuentas=None):
+    """Corrección a mano: queda «revisado» y las reclasificaciones no la tocan. La parte de Joan sigue al tipo, como al
+    importar: un traspaso cuenta entero y, si deja de serlo, vuelve a la parte de su cuenta (la mitad en las conjuntas).
+    Si el tipo no cruza esa línea, la parte no cambia (una regla puede haberla fijado a propósito)."""
+    row = con.execute("SELECT cuenta, tipo, participacion FROM movimientos WHERE id=?", (id_,)).fetchone()
+    if row is None:
+        raise ValueError(f"no hay ningún movimiento con id {id_}")
+    part = row["participacion"]
+    if (tipo == "Traspaso") != (row["tipo"] == "Traspaso"):
+        part = 1.0 if tipo == "Traspaso" else ((cuentas or {}).get(row["cuenta"]) or {}).get("participacion", 1.0)
+    con.execute("UPDATE movimientos SET tipo=?,categoria=?,ambito=COALESCE(?,ambito),nota=COALESCE(?,nota),participacion=?,"
+                "estado='revisado' WHERE id=?", (tipo, categoria, ambito, nota, part, id_))
     con.commit()
 
 
@@ -347,7 +391,8 @@ def main(argv):
     con = connect()
     reglas, cuentas, categorias = cargar_reglas(), cargar_cuentas(), cargar_categorias()
     if argv and argv[0] == "set":
-        set_manual(con, int(argv[1]), argv[2], argv[3], argv[4] if len(argv) > 4 else None, argv[5] if len(argv) > 5 else None)
+        set_manual(con, int(argv[1]), argv[2], argv[3], argv[4] if len(argv) > 4 else None, argv[5] if len(argv) > 5 else None,
+                   cuentas)
         print("ok")
         return
     if argv and argv[0] == "--pendientes":
@@ -372,11 +417,17 @@ def main(argv):
     files = [pathlib.Path(a) for a in argv] or sorted(p for p in INBOX.iterdir() if p.suffix.lower() in (".csv", ".pdf", ".xlsx", ".xls"))
     for f in files:
         if es_patrimonio_tr(f):  # foto de la cartera (valor de mercado), no movimientos
+            numero = numero_tr(f)
+            if not es_mi_cartera(numero, cuentas):  # el de la conjunta solo trae su efectivo: no es la cartera de Joan
+                de = cuenta_de_numero(numero, cuentas) or "una cuenta que no reconozco"
+                print(f"⚠ {f.name}: patrimonio neto de «{de}», no es tu cartera: no lo guardo")
+                continue
             snap = guardar_patrimonio_tr(f)
             print(f"{f.name}: patrimonio de Trade Republic a {snap['fecha']}: {snap['total']:.2f} € ({len(snap['posiciones'])} posiciones)")
             continue
         cuenta, n, nuevas, fmin, fmax = importar(str(f), con, reglas, cuentas, categorias)
-        print(f"{f.name}: {cuenta} {n} filas, {nuevas} nuevas ({fmin} .. {fmax})")
+        print(f"{f.name}: {cuenta} {n} filas, {nuevas} nuevas ({fmin} .. {fmax})"
+              + ("  ⚠ 0 movimientos: ¿es de esta cuenta y de estas fechas?" if n == 0 else ""))
     print("reclasificados:", reclasificar(con, reglas, cuentas, categorias))
     print("ajustes nuevos:", importar_ajustes(con), "| overrides aplicados:", aplicar_overrides(con, categorias),
           "| plazos de deuda:", marcar_plazos(con))

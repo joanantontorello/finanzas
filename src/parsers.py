@@ -325,6 +325,15 @@ def es_patrimonio_tr(path):
         return False
 
 
+def numero_tr(path):
+    """IBAN (extracto de cuenta) o número de la cuenta de valores (patrimonio neto) de un PDF de Trade Republic, o None.
+    Dice de qué cuenta es: la personal y la conjunta dan PDF iguales salvo esto y los titulares."""
+    import pypdf
+    texto = " ".join((pypdf.PdfReader(str(path)).pages[0].extract_text() or "").split())
+    m = re.search(r"IBAN ([A-Z]{2}\d{2}[A-Z0-9]{10,30}) BIC|CUENTA DE VALORES (\d{6,})", texto)
+    return (m.group(1) or m.group(2)) if m else None
+
+
 def parse_tr_patrimonio(path):
     """{fecha, valores, crypto, efectivo, total, posiciones: [{isin, nombre, unidades, precio, fecha_precio, valor}]}"""
     import pypdf
@@ -355,6 +364,8 @@ def detect(path):
     pdf = name.endswith(".pdf")
     if name.startswith("revolut"):
         return (lambda p: (parse_revolut_pdf if pdf else parse_revolut)(p, "Revolut")), "Revolut"
+    if name.startswith("conjuntatr"):  # antes que «conjunta»: la conjunta de Trade Republic (desde diciembre de 2026)
+        return (lambda p: parse_traderepublic(p, "Conjunta TR")), "Conjunta TR"
     if name.startswith("conjunta"):
         return (lambda p: (parse_revolut_pdf if pdf else parse_revolut)(p, "Conjunta")), "Conjunta"
     if name.startswith("traderepublic") or name.startswith("tr_"):
@@ -364,4 +375,4 @@ def detect(path):
     if name.startswith("historico_"):
         anio = int(re.search(r"historico_(\d{4})", name).group(1))
         return lambda p: parse_historico(p, anio), "Histórico"
-    raise ValueError(f"No sé qué banco es {name}. Prefijos válidos: revolut_, conjunta_, traderepublic_, bbva_, historico_AAAA")
+    raise ValueError(f"No sé qué banco es {name}. Prefijos válidos: revolut_, conjunta_, conjuntatr_, traderepublic_, bbva_, historico_AAAA")

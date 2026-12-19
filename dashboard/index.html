@@ -1024,7 +1024,8 @@ function renderPresupuesto(sinConfig) {
       <div class="track" data-tip="${tip}" style="position:relative;height:12px;background:color-mix(in srgb, ${col} 28%, var(--surface-2));border-radius:4px;overflow:hidden;margin:5px 0"><div data-tip="${tip}" style="height:100%;width:${Math.min(100, p * 100)}%;background:${col};border-radius:4px"></div>${ritmo > 0 && ritmo < 0.995 ? `<div data-tip="${tip}" style="position:absolute;top:0;bottom:0;left:calc(${ritmo * 100}% - 1px);width:2px;background:var(--text)"></div>` : ''}</div>
       <div class="muted" style="font-size:12px">${pasado ? '<span style="color:var(--s8)">Pasado en ' + fmt(gs - pres) + '</span>' : gs >= pres - 0.5 && pres ? 'Justo en el límite' : 'Quedan ' + fmt(pres - gs)}${pg >= 0.5 ? ` · ${fmt(pg)} aún por cargar` : ''}</div></div>${subBarras(g, B, a, pres, gs)}</div>`;
   }).join(''); hoverTips($('bloques'));
-  // metas: el progreso puede ser manual o salir solo del saldo de una cuenta (o de todas). Si varias metas
+  // metas: el progreso puede ser manual o salir solo del saldo de una cuenta (o de todas) o del valor de una posición
+  // de la cartera. Si varias metas
   // tiran de la misma fuente, se llenan en orden: la primera hasta su objetivo y lo que sobra pasa a la siguiente.
   const hoy = new Date();
   const fuentes = metasProgreso();
@@ -1034,6 +1035,7 @@ function renderPresupuesto(sinConfig) {
     const meses = m.fecha ? Math.max(1, (new Date(m.fecha).getFullYear() - hoy.getFullYear()) * 12 + new Date(m.fecha).getMonth() - hoy.getMonth()) : null;
     const p = m.objetivo ? Math.min(1, res / m.objetivo) : 0;
     const opts = [['', 'Manual'], ['total', 'Todas las cuentas']].concat((D.cuentas || []).map(c => ['cuenta:' + c.cuenta, 'Saldo de ' + c.cuenta]))
+      .concat(posicionesMeta().map(x => [x.k, 'Valor de ' + x.nombre]))
       .map(([v, t]) => `<option value="${v}"${(m.fuente || '') === v ? ' selected' : ''}>${t}</option>`).join('');
     const c = colorMeta(m, i);
     const info = `${falta ? `Faltan ${fmt(falta)}` : 'Meta conseguida'}${meses && falta ? `. Para llegar el ${m.fecha.split('-').reverse().join('/')} tendrías que apartar ${fmt(falta / meses)} al mes durante ${meses} ${meses === 1 ? 'mes' : 'meses'}` : ''}.${f ? ' Progreso automático: ' + f.texto + '.' : ' Progreso manual: actualiza «Ya reservado» cuando apartes dinero.'}`.replace(/"/g, '&quot;');
@@ -1182,18 +1184,24 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && EDIT) cerrarEditor(); if (e.key === 'Enter' && e.target.matches('tr[data-abrirver]')) e.target.click(); });
 const COLORES_META = ['s1', 's3', 's4', 's2', 's5', 's7', 's10', 's8'];
 const colorMeta = (m, i) => COLORES_META.includes(m.color) ? m.color : COLORES_META[i % COLORES_META.length];
+// posiciones de la cartera (fondos, acciones, cripto) que puede seguir una meta: su valor de mercado en el último informe
+function posicionesMeta() {
+  const P0 = (D.estados && D.estados.patrimonio) || {}, dia = (P0.diario || []).slice(-1)[0];
+  return (P0.posiciones || []).filter(x => x.valor > 0)
+    .map(x => ({ k: 'pos:' + x.isin, nombre: (ACTIVOS[x.isin] || [])[0] || x.ticker || x.isin, valor: x.valor, fecha: dia && dia[0] }));
+}
 function metasProgreso() {
-  const saldo = {}, fecha = {};
-  (D.cuentas || []).forEach(c => { saldo['cuenta:' + c.cuenta] = Math.max(0, +c.saldo || 0); fecha['cuenta:' + c.cuenta] = c.fecha_saldo; });
+  const saldo = {}, fecha = {}, nom = { total: 'dinero en todas las cuentas' };
+  (D.cuentas || []).forEach(c => { saldo['cuenta:' + c.cuenta] = Math.max(0, +c.saldo || 0); fecha['cuenta:' + c.cuenta] = c.fecha_saldo; nom['cuenta:' + c.cuenta] = 'saldo de ' + c.cuenta; });
+  posicionesMeta().forEach(x => { saldo[x.k] = x.valor; fecha[x.k] = x.fecha; nom[x.k] = 'valor de ' + x.nombre; });
   saldo.total = Math.max(0, +D.saldo_total || 0);
   const queda = Object.assign({}, saldo), usadas = {};
-  return (P.metas || []).map(m => {
+  return (P.metas || []).map((m, idx) => {
     const k = m.fuente; if (!k || saldo[k] == null) return null;
     const v = Math.min(m.objetivo || 0, queda[k]); queda[k] -= v;
-    const nombre = k === 'total' ? 'dinero en todas las cuentas' : 'saldo de ' + k.slice(7);
     const previo = usadas[k]; usadas[k] = true;
     const fch = fecha[k] ? ' a ' + fecha[k].split('-').reverse().slice(0, 2).join('/') : '';
-    return { valor: v, texto: `${nombre} (${fmt(saldo[k])}${fch})${previo ? ', lo que sobra después de las metas anteriores' : ''}${!previo && saldo[k] > v ? '; lo que pase del objetivo va a la siguiente meta de esta cuenta' : ''}` };
+    return { valor: v, texto: `${nom[k]} (${fmt(saldo[k])}${fch})${previo ? ', lo que sobra después de las metas anteriores' : ''}${!previo && saldo[k] > v && (!k.startsWith('pos:') || (P.metas || []).some((o, j) => j > idx && o.fuente === k)) ? '; lo que pase del objetivo va a la siguiente meta ' + (k.startsWith('pos:') ? 'que lo sigue' : 'de esta cuenta') : ''}` };
   });
 }
 function actualizarReparto(k) {

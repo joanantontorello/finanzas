@@ -165,8 +165,15 @@
   {
    "nombre": "Setup despacho (silla, mesa, monitor)",
    "objetivo": 1200,
-   "fecha": "2026-12-31",
+   "fecha": "2027-03-31",
    "reservado": 0
+  },
+  {
+   "nombre": "Colchón · fondo mundial (FTSE All-World)",
+   "objetivo": 7000,
+   "fecha": "",
+   "reservado": 0,
+   "fuente": "pos:IE00BK5BQT80"
   }
  ]
 }

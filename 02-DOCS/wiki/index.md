@@ -12,8 +12,8 @@ Léelo antes de responder sobre dinero. Cómo funciona el sistema: [sistema.md](
 | KPI | Objetivo | Cómo está (19/12/2026) |
 |---|---|---|
 | Ingresos al mes | 5.000 € en enero → 10.000 € desde febrero | dic.: ~3.650 € (sueldo de Fidelio) |
-| Efectivo en cuentas | 5.000-7.000 € | 3.351 € (TR 2.807 · BBVA 500 · su mitad de la conjunta TR 44); unos 2.000 € si invierte lo que queda de diciembre |
-| Inversión al mes | el máximo posible: entre el 20 y el 30 % de los ingresos; diciembre 1.000 € netos + reinvertir las ventas, con **Broadcom como objetivo** (decidido el 19/12) | dic.: −324 € netos (vendido 395 €, comprado 71 €): quedan ~1.300 € por invertir |
+| Efectivo en cuentas | 5.000-7.000 € | 3.351 € (TR 2.807 · BBVA 500 · su mitad de la conjunta TR 44); unos 2.000 € cuando invierta los 1.300 € de diciembre; en TR, unos 600 € hasta la nómina (~9/01), después de su mitad del alquiler de enero (600 €) y de pasar 300 € a BBVA |
+| Inversión al mes | el máximo posible: entre el 20 y el 30 % de los ingresos; diciembre 1.000 € netos + reinvertir las ventas, con **Broadcom como objetivo** (decidido el 19/12) | dic.: −324 € netos (vendido 395 €, comprado 71 €). **Joan invierte los ~1.300 € que quedan** (decidido el 19/12): diciembre cerraría en ~1.000 € netos, en objetivo |
 | Cartera invertida | 50.000 € | ~17.700 € a valor de mercado (aportado ~19.000 €) |
 | Diversificación | ninguna acción demasiado grande | NVIDIA = 40 % de sus acciones, 9 % de la cartera |
 | Flujo de caja / ahorro del mes | en positivo cada mes (diciembre = el mes de tocar suelo) | nov.: −73 € · dic. hasta el 19: +2.334 €, antes de invertir lo que queda |

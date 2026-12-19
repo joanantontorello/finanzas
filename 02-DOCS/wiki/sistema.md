@@ -15,9 +15,9 @@ Todo local y gratis: SQLite + Python + un dashboard estático en Vercel. Joan no
 | Guardado desde el dashboard | `api/github.js` (función de Vercel con `GITHUB_TOKEN`) escribe `data/overrides.json`, `data/presupuesto.json` y `data/categorias.json` en GitHub |
 
 ## Cuentas (`config/cuentas.yaml`)
-- **Trade Republic:** la principal (sueldo, alquiler, inversiones, plan de ahorro). Extracto en PDF y CSV.
-- **Revolut:** el día a día (las recargas desde la tarjeta de TR son traspasos).
-- **Conjunta con Kate:** Revolut, cuenta al 50 %. Alquiler de 1.200 € (600 € de Joan).
+- **Trade Republic:** la principal (sueldo, inversiones, plan de ahorro, tarjeta del día a día). Extracto en PDF y CSV.
+- **Conjunta TR con Kate:** desde el 11/12/2026, la conjunta está en Trade Republic (da intereses cada mes). Cuenta al 50 %. Alquiler de 1.200 € (600 € de Joan). Sus PDF son iguales que los de la cuenta personal salvo el IBAN (acaba en 4411) y los dos titulares: el ingest compara el IBAN y no deja meter uno en la otra.
+- **Revolut** (personal) y **Conjunta** (Revolut con Kate, de junio a diciembre de 2026): a 0 y de reserva desde diciembre de 2026. Se quedan en el dashboard con su histórico.
 - **BBVA:** autónomo (cuota TGSS, plazos de Hacienda). Aviso si el saldo baja de 300 € o de lo que se carga en los próximos 31 días.
 - **Ajustes:** movimientos manuales de `config/ajustes.yaml`. Cada mes neto a cero, con su compensación.
 

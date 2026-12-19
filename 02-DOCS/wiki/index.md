@@ -22,7 +22,7 @@ Léelo antes de responder sobre dinero. Cómo funciona el sistema: [sistema.md](
 En cada importación o cierre, di qué KPI se aleja del objetivo y propón una acción concreta: subir ingresos, recortar un bloque del presupuesto, mover efectivo de más a bolsa, reducir la concentración, adelantar deuda…
 
 ## Cómo trabaja Joan
-- Pasa los extractos cada semana (Trade Republic PDF + CSV, Revolut, conjunta y BBVA) y el «Extracto del patrimonio neto» de TR. Corrige categorías y presupuesto desde el dashboard.
+- Pasa los extractos cada semana (Trade Republic personal en PDF + CSV, la conjunta de Trade Republic con Kate y BBVA) y el «Extracto del patrimonio neto» de su cuenta personal de TR. Las de Revolut están a 0 y de reserva desde diciembre de 2026. Corrige categorías y presupuesto desde el dashboard.
 - Invierte cada semana (DCA) en importes redondos y decide él. El radar le da los números con su checklist.
 - Quiere las cosas claras y visuales, sin letra pequeña. Las decisiones sobre su dinero son suyas: tú das datos, cuentas y opciones.
 

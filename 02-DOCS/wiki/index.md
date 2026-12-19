@@ -13,7 +13,7 @@ Léelo antes de responder sobre dinero. Cómo funciona el sistema: [sistema.md](
 |---|---|---|
 | Ingresos al mes | 5.000 € en enero → 10.000 € desde febrero | ~3.640 € |
 | Efectivo en cuentas | 5.000-7.000 € | ~530 € el 06/12, antes de cobrar (ver «Saldo en cuentas hoy») |
-| Inversión al mes | el máximo posible; diciembre 1.000 € netos (~20 % de los ingresos) | dic.: −338 € netos (ventas); faltan las compras |
+| Inversión al mes | el máximo posible: entre el 20 y el 30 % de los ingresos; diciembre 1.000 € netos + reinvertir las ventas, con **Broadcom como objetivo** (decidido el 19/12) | dic.: −338 € netos (ventas); faltan las compras |
 | Cartera invertida | 50.000 € | ~17.400 € a valor de mercado (aportado ~19.400 €) |
 | Diversificación | ninguna acción demasiado grande | NVIDIA = 41 % de sus acciones, 9 % de la cartera |
 | Flujo de caja / ahorro del mes | en positivo cada mes (diciembre = el mes de tocar suelo) | nov.: variación de caja −73 € |

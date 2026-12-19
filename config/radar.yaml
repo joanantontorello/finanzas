@@ -32,6 +32,7 @@ notas:
   - {fecha: 2026-12-09, ticker: AMZN, texto: "A un 4-5 % de la media de 200: compra posible, pero de menos cantidad."}
   - {fecha: 2026-12-09, ticker: AMD, texto: "Muy cerca de la media de 200: compra posible."}
   - {fecha: 2026-12-09, ticker: AAPL, texto: "No: demasiado separada de la media de 200; esperar a que se acerque."}
+  - {fecha: 2026-12-19, ticker: AVGO, texto: "Su objetivo para invertir este mes (diciembre)."}
 
 # ── Reglas de Joan (10/12/2026). Cambiarlas aquí cambia el radar. ─────────────────────────────────────────────────────
 reglas:

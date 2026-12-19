@@ -1896,3 +1896,63 @@ fecha,cuenta,concepto,importe,tu_parte,tipo,grupo,subcategoria,ambito,estado
 2026-12-06,Ajustes,"Compensación: la peluquería y la comida salen del efectivo de tu abuela (de octubre), no de una cuenta",98.3,98.3,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
 2026-12-06,Trade Republic,[Transacción con tarjeta] WHOP*WIT ACADEMY,-990.0,-990.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
 2026-12-06,Trade Republic,[Transacción con tarjeta] MPASS,-0.5,-0.5,Gasto,Transporte,BiciMAD,Personal,auto
+2026-12-06,Conjunta,[Card Payment] Alcampo,-9.98,-4.99,Gasto,Vivienda y suministros,Supermercado,Personal,auto
+2026-12-07,Trade Republic,[Transacción con tarjeta] MPASS,-0.5,-0.5,Gasto,Transporte,BiciMAD,Personal,auto
+2026-12-07,Trade Republic,[Transacción con tarjeta] ANTHROPIC,-10.28,-10.28,Gasto,Empresa,Herramientas de trabajo,Trabajo,auto
+2026-12-08,Trade Republic,[Transacción con tarjeta] WWW.AMAZON,14.24,14.24,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
+2026-12-08,Trade Republic,[Transacción con tarjeta] WWW.AMAZON,11.49,11.49,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
+2026-12-09,Revolut,[Transfer] Bizum payment to: Kateryna S.,-42.0,-42.0,Gasto,Otros,Ajustes con Kate,Personal,auto
+2026-12-09,Revolut,[Topup] Apple Pay top-up by *5233,20.0,20.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-09,Revolut,[Transfer] Bizum payment to: Eva Maria L.T. · Ref: Devolucion compras amazon por error,-25.73,-25.73,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-09,Trade Republic,[Transferencia] Incoming transfer from FIDELIO SLU (BE60903052411270),3639.73,3639.73,Ingreso,Ingresos,Trabajo,Trabajo,auto
+2026-12-09,Trade Republic,"[Operar] Savings plan execution IE00B5BMR087 iShares VII plc - iShares Core S&P 500 UCITS ETF USD (Acc), quantity: 0.001687",-1.22,-1.22,Inversion,Inversiones,Fondos indexados y ETF,Personal,auto
+2026-12-10,Trade Republic,[Transacción con tarjeta] Revolut**3407*,-20.0,-20.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-10,Trade Republic,[Transacción con tarjeta] ANTHROPIC* CLAUDE SUB,-200.09,-200.09,Gasto,Empresa,Herramientas de trabajo,Trabajo,auto
+2026-12-11,Conjunta,[Transfer] To Joan Anton Torelló Lopez Kateryna Soltuchenko,-41.6,-41.6,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-11,Conjunta TR,[Transferencia] Incoming transfer from J Torello Lopez & K Soltuchenko (ES6615830001169118865585),41.6,41.6,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-11,Trade Republic,[Transacción con tarjeta] MPASS,-0.5,-0.5,Gasto,Transporte,BiciMAD,Personal,auto
+2026-12-11,Trade Republic,[Transferencia] Outgoing transfer for Kate (+34-644000872),-11.0,-11.0,Gasto,Otros,Ajustes con Kate,Personal,auto
+2026-12-12,Conjunta TR,[Transacción con tarjeta] PRIMAPRIX T111,-2.95,-1.48,Gasto,Vivienda y suministros,Supermercado,Personal,auto
+2026-12-12,Trade Republic,[Transacción con tarjeta] RUSSININCONTEXT,-11.62,-11.62,Gasto,Formación,Aprender Ruso,Personal,auto
+2026-12-12,Trade Republic,[Transacción con tarjeta] MPASS,-0.5,-0.5,Gasto,Transporte,BiciMAD,Personal,auto
+2026-12-12,Trade Republic,[Transacción con tarjeta] SumUp *Julian Gimenez de,-70.0,-70.0,Gasto,Salud y deporte,Psicología,Personal,auto
+2026-12-13,Revolut,[Transfer] To Joan Anton Torello Lopez,-13.38,-13.38,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-13,Trade Republic,[Transacción con tarjeta] SQ *NUEVO SPECIALTY COFFE,-3.5,-3.5,Gasto,Hábitos diarios,Café,Personal,auto
+2026-12-13,Trade Republic,[Transacción con tarjeta] MPASS,-0.5,-0.5,Gasto,Transporte,BiciMAD,Personal,auto
+2026-12-13,Trade Republic,[Transferencia] Incoming transfer from Joan Anton Torello Lopez (ES7715830001199011909839),13.38,13.38,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-14,Conjunta TR,[Transacción con tarjeta] ALCAMPO MORATALAZ,-2.29,-1.15,Gasto,Vivienda y suministros,Supermercado,Personal,auto
+2026-12-14,Conjunta TR,[Transacción con tarjeta] PALACIO DE HIELO,-30.0,-15.0,Gasto,Ocio y vida social,Citas y pareja,Personal,revisado
+2026-12-14,Trade Republic,[Transacción con tarjeta] SQ *MILWAUKEE AV. AMERICA,-40.83,-40.83,Gasto,Ocio y vida social,Citas y pareja,Personal,revisado
+2026-12-14,Trade Republic,[Transacción con tarjeta] AMAZONIA ACAI,-14.2,-14.2,Gasto,Hábitos diarios,Açaí y brunch,Personal,auto
+2026-12-14,Trade Republic,[Transacción con tarjeta] MIRO.COM,-12.1,-12.1,Gasto,Empresa,Herramientas de trabajo,Trabajo,auto
+2026-12-14,Trade Republic,[Rentabilidad] Cash Dividend for ISIN US02079K3059,0.21,0.21,Ingreso,Ingresos,Dividendos e intereses,Personal,auto
+2026-12-14,Trade Republic,"[Operar] Buy trade US02079K3059 ALPHABET INC.CL.A DL-,001, quantity: 0.000826",-0.21,-0.21,Inversion,Inversiones,Acciones,Personal,auto
+2026-12-15,Trade Republic,[Transferencia] Outgoing transfer for Katusha (+34-644000872),-18.0,-18.0,Gasto,Otros,Ajustes con Kate,Personal,auto
+2026-12-15,Trade Republic,[Rentabilidad] Cash Dividend for ISIN US5801351017,4.47,4.47,Ingreso,Ingresos,Dividendos e intereses,Personal,auto
+2026-12-15,Trade Republic,"[Operar] Buy trade US5801351017 MCDONALDS CORP., quantity: 0.016874",-4.47,-4.47,Inversion,Inversiones,Acciones,Personal,auto
+2026-12-16,BBVA,Transferencia recibida | Para impuestos,150.0,150.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-16,Conjunta TR,[Transacción con tarjeta] MARKET CONDE DE PENALVER,-1.42,-0.71,Gasto,Vivienda y suministros,Supermercado,Personal,auto
+2026-12-16,Trade Republic,[Rentabilidad] Cash Dividend for ISIN US1921085049,0.7,0.7,Ingreso,Ingresos,Dividendos e intereses,Personal,auto
+2026-12-16,Trade Republic,"[Operar] Savings plan execution IE00B5BMR087 iShares VII plc - iShares Core S&P 500 UCITS ETF USD (Acc), quantity: 0.010245",-7.16,-7.16,Inversion,Inversiones,Fondos indexados y ETF,Personal,auto
+2026-12-16,Trade Republic,"[Operar] Buy trade US1921085049 COEUR MINING INC., quantity: 0.061837",-0.7,-0.7,Inversion,Inversiones,Acciones,Personal,auto
+2026-12-16,Trade Republic,[Transferencia] Outgoing transfer for Joan Anton Torelló López (ES7501820238400201914723),-150.0,-150.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-17,Conjunta,[Topup] Payment from KATERYNA SOLTUCHENKO,40.0,40.0,Traspaso,Traspasos,Aportación de Kate,Personal,auto
+2026-12-17,Conjunta,[Transfer] To Joan Anton Torelló Lopez Kateryna Soltuchenko · Ref: Enviada desde Revolut,-40.0,-40.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-17,Conjunta TR,[Transferencia] Incoming transfer from Joan Anton Torelló Lopez (ES7015860001480697538711),40.0,40.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-17,Conjunta TR,[Transferencia] Outgoing transfer for Joan Anton Torelló Lopez (ES7015860001480697538711),-17.61,-17.61,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-17,Conjunta TR,[Transferencia] Incoming transfer from Joan Anton Torelló Lopez (ES7015860001480697538711),17.61,17.61,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-17,Conjunta TR,[Transferencia] Incoming transfer from Joan Anton Torelló Lopez (ES7015860001480697538711),17.61,8.8,Reembolso,Vivienda y suministros,Electricidad,Personal,revisado
+2026-12-17,Conjunta TR,[Transferencia] Incoming transfer from J Torello Lopez & K Soltuchenko (ES6615830001169118865585),40.0,40.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-17,Trade Republic,[Transferencia] Outgoing transfer for Joan Anton Torelló Lopez & Kateryna Soltuchenko (ES0515860001458594294411),-40.0,-40.0,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-17,Trade Republic,[Transferencia] Incoming transfer from Alvaro Iranzo Martinez (ES6015830001169060969206),17.61,17.61,Traspaso,Traspasos,Traspaso entre cuentas,Personal,revisado
+2026-12-17,Trade Republic,[Transferencia] Incoming transfer from Joan Anton Torelló Lopez & Kateryna Soltuchenko (ES0515860001458594294411),17.61,17.61,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-17,Trade Republic,[Transferencia] Outgoing transfer for Joan Anton Torelló Lopez & Kateryna Soltuchenko (ES0515860001458594294411),-17.61,-17.61,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-17,Trade Republic,[Transferencia] Outgoing transfer for Joan Anton Torelló Lopez & Kateryna Soltuchenko (ES0515860001458594294411),-17.61,-17.61,Traspaso,Traspasos,Traspaso entre cuentas,Personal,auto
+2026-12-17,Trade Republic,[Transacción con tarjeta] SumUp *Julian Gimenez de,-70.0,-70.0,Gasto,Salud y deporte,Psicología,Personal,auto
+2026-12-17,Trade Republic,[Transacción con tarjeta] MPASS,-1.0,-1.0,Gasto,Transporte,BiciMAD,Personal,auto
+2026-12-17,Trade Republic,[Transacción con tarjeta] EL CORTE INGLES,-105.0,-105.0,Gasto,Ocio y vida social,Regalos,Personal,revisado
+2026-12-18,Conjunta TR,[Transacción con tarjeta] SIMPLY ALCALA,-14.52,-7.26,Gasto,Vivienda y suministros,Supermercado,Personal,auto
+2026-12-18,Trade Republic,[Transacción con tarjeta] PAYPAL *RIC,-110.0,-110.0,Gasto,Formación,Aprender Ruso,Personal,revisado
+2026-12-18,Trade Republic,[Transacción con tarjeta] MPASS,-1.0,-1.0,Gasto,Transporte,BiciMAD,Personal,auto
+2026-12-18,Trade Republic,[Transacción con tarjeta] OYSHO,-66.18,-66.18,Gasto,Ocio y vida social,Regalos,Personal,revisado
+2026-12-19,Trade Republic,[Transacción con tarjeta] MPASS,-0.5,-0.5,Gasto,Transporte,BiciMAD,Personal,auto

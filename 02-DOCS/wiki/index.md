@@ -9,20 +9,20 @@ Léelo antes de responder sobre dinero. Cómo funciona el sistema: [sistema.md](
 4. **Real estate:** con ese capital, la entrada de uno o varios pisos. El objetivo final es multiplicar el patrimonio y tener cash flow cada mes.
 
 ## KPIs que vigilar (y en los que ser proactivo)
-| KPI | Objetivo | Cómo está (09/12/2026) |
+| KPI | Objetivo | Cómo está (19/12/2026) |
 |---|---|---|
-| Ingresos al mes | 5.000 € en enero → 10.000 € desde febrero | ~3.640 € |
-| Efectivo en cuentas | 5.000-7.000 € | ~530 € el 06/12, antes de cobrar (ver «Saldo en cuentas hoy») |
-| Inversión al mes | el máximo posible: entre el 20 y el 30 % de los ingresos; diciembre 1.000 € netos + reinvertir las ventas, con **Broadcom como objetivo** (decidido el 19/12) | dic.: −338 € netos (ventas); faltan las compras |
-| Cartera invertida | 50.000 € | ~17.400 € a valor de mercado (aportado ~19.400 €) |
-| Diversificación | ninguna acción demasiado grande | NVIDIA = 41 % de sus acciones, 9 % de la cartera |
-| Flujo de caja / ahorro del mes | en positivo cada mes (diciembre = el mes de tocar suelo) | nov.: variación de caja −73 € |
-| Deuda | a cero | Hacienda 2.179 € (plazos hasta nov. 2027) · Kate 1.625 € (se paga del bonus de enero) |
+| Ingresos al mes | 5.000 € en enero → 10.000 € desde febrero | dic.: ~3.650 € (sueldo de Fidelio) |
+| Efectivo en cuentas | 5.000-7.000 € | 3.351 € (TR 2.807 · BBVA 500 · su mitad de la conjunta TR 44); unos 2.000 € si invierte lo que queda de diciembre |
+| Inversión al mes | el máximo posible: entre el 20 y el 30 % de los ingresos; diciembre 1.000 € netos + reinvertir las ventas, con **Broadcom como objetivo** (decidido el 19/12) | dic.: −324 € netos (vendido 395 €, comprado 71 €): quedan ~1.300 € por invertir |
+| Cartera invertida | 50.000 € | ~17.700 € a valor de mercado (aportado ~19.000 €) |
+| Diversificación | ninguna acción demasiado grande | NVIDIA = 40 % de sus acciones, 9 % de la cartera |
+| Flujo de caja / ahorro del mes | en positivo cada mes (diciembre = el mes de tocar suelo) | nov.: −73 € · dic. hasta el 19: +2.334 €, antes de invertir lo que queda |
+| Deuda | a cero | Hacienda 2.179 € (el 21/12 se pagan 206 €; plazos hasta nov. 2027) · Kate 1.625 € (se paga del bonus de enero) |
 
 En cada importación o cierre, di qué KPI se aleja del objetivo y propón una acción concreta: subir ingresos, recortar un bloque del presupuesto, mover efectivo de más a bolsa, reducir la concentración, adelantar deuda…
 
 ## Cómo trabaja Joan
-- Pasa los extractos cada semana (Trade Republic PDF + CSV, Revolut, conjunta y BBVA) y el «Extracto del patrimonio neto» de TR. Corrige categorías y presupuesto desde el dashboard.
+- Pasa los extractos cada semana (Trade Republic personal en PDF + CSV, la conjunta de Trade Republic con Kate y BBVA) y el «Extracto del patrimonio neto» de su cuenta personal de TR. Las de Revolut están a 0 y de reserva desde diciembre de 2026. Corrige categorías y presupuesto desde el dashboard.
 - Invierte cada semana (DCA) en importes redondos y decide él. El radar le da los números con su checklist.
 - Quiere las cosas claras y visuales, sin letra pequeña. Las decisiones sobre su dinero son suyas: tú das datos, cuentas y opciones.
 

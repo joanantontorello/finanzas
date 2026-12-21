@@ -2,7 +2,7 @@
  "_nota": "Lista «Watchlist» de TradingView de Joan. La pone al día el agente del radar (lunes y jueves) con el conector de TradingView; si no hay cupo, se usa esta copia.",
  "lista": "Watchlist",
  "id": 351159103,
- "leida": "2026-12-17",
+ "leida": "2026-12-21",
  "simbolos": [
   "###Crypto",
   "BITSTAMP:ETHUSD",
@@ -41,6 +41,7 @@
   "NASDAQ:ANT",
   "NASDAQ:AMZN",
   "NASDAQ:AMD",
-  "NASDAQ:AAPL"
+  "NASDAQ:AAPL",
+  "NYSE:ORCL"
  ]
 }

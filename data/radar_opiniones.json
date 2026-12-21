@@ -156,19 +156,20 @@
   ]
  },
  "TSLA": {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-21",
   "verificada": true,
   "fuentes": [
+   "https://www.sec.gov/Archives/edgar/data/0001318605/000162828026077532/tsla-20261207.htm",
+   "https://www.investing.com/news/stock-market-news/tesla-spacex-end-merger-talks-5070553",
    "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/",
-   "https://ir.tesla.com/corporate/vaibhav-taneja",
-   "https://electrek.co/2026/03/09/tesla-loses-robotaxi-ota-director-11-years/"
+   "https://ir.tesla.com/corporate/vaibhav-taneja"
   ],
   "negocio": "Fabrica coches eléctricos y baterías para casas y redes, y apuesta por robotaxis y robots Optimus; la dirige Elon Musk desde 2008, que también dirige SpaceX.",
   "futuro": "Probable: es una gran marca de coche eléctrico y energía, aunque buena parte de su valor depende de apuestas aún por demostrar.",
   "ventaja": "Fábricas eficientes, software propio, red de carga y datos de millones de coches para conducir solos; la perdería si BYD y otras le ganan en precio o la autonomía no cuaja.",
   "clientes": "Particulares de todo el mundo, sin grandes clientes; BYD y otras marcas chinas aprietan en precio y sus entregas cayeron un 2 % en el tercer trimestre.",
-  "directivos": "CEO y CFO (Vaibhav Taneja) sin cambios; en 2026 siguieron saliendo directivos de segunda línea (ventas en Norteamérica, finanzas, software del robotaxi).",
-  "previsiones": "El 21/10/2026 no dio cifras de entregas ni de ventas para los próximos trimestres y no cambió su plan de invertir más de 25.000 millones $ en 2026.",
+  "directivos": "CEO (Elon Musk) y director financiero (Vaibhav Taneja) sin cambios; el 7/12/2026 Tesla y SpaceX dejaron de negociar su fusión porque no se pusieron de acuerdo en el precio, y Tesla disolvió el comité que lo estudiaba.",
+  "previsiones": "Sin cifras nuevas desde el 21/10/2026: no da previsiones de entregas ni de ventas y mantiene más de 25.000 millones $ de inversión en 2026. Los próximos resultados, a finales de enero.",
   "razones": [
    "Servicios +33 % con beneficio récord en el tercer trimestre",
    "Robotaxi ya funciona en Austin, con el Cybercab",
@@ -177,26 +178,27 @@
   "riesgos": [
    "Margen operativo muy bajo (2,6 % en el tercer trimestre)",
    "La conducción sin supervisión se retrasa a 2027",
-   "Depende mucho de Musk y del tiempo que le dedique"
+   "Depende mucho de Musk; la fusión con SpaceX se cayó en diciembre"
   ]
  },
  "AMD": {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-21",
   "verificada": true,
   "fuentes": [
+   "https://www.globenewswire.com/news-release/2026/12/08/3417771/0/en/amd-announces-executive-appointments-and-leadership-transitions-to-support-next-phase-of-growth.html",
    "https://finviz.com/news/414840/amd-reports-third-quarter-2026-financial-results",
-   "https://ir.amd.com/news-events/press-releases/detail/1277/amd-hires-ariel-kelman-as-chief-marketing-officer"
+   "https://newsroom.amd.com/"
   ],
   "negocio": "Diseña procesadores para PC y servidores y chips de IA para centros de datos (rival de Intel y NVIDIA); la dirige Lisa Su desde 2014, que la sacó de una etapa delicada.",
   "futuro": "Probable: es uno de los dos grandes de los procesadores de PC y servidor y la principal alternativa a NVIDIA en IA.",
   "ventaja": "Buenos diseños y acceso a las fábricas de TSMC; la perdería si Intel recuperara el liderazgo técnico o si no logra hacerse un hueco claro frente a NVIDIA en IA.",
   "clientes": "Parte del crecimiento depende de pocos clientes grandes de IA (como OpenAI u Oracle); compite con Intel en procesadores y con NVIDIA en IA, que es mucho mayor.",
-  "directivos": "Sin cambios de CEO ni de director financiero en 2026; en febrero fichó a Ariel Kelman, que venía de Salesforce, como jefe de marketing.",
-  "previsiones": "El 3/11/2026 previó unos 17.000 millones $ de ventas en el cuarto trimestre (+/-3 %), por encima de lo esperado, gracias a sus nuevos chips de IA.",
+  "directivos": "Lisa Su sigue de CEO. El 8/12/2026 nombró presidente a Mark Papermaster (también jefe de tecnología); Forrest Norrod, jefe de centros de datos, se jubila en septiembre de 2027 y le releva Dan McNamara desde enero.",
+  "previsiones": "El 3/11/2026 previó unos 17.000 millones $ de ventas en el cuarto trimestre (+/-3 %), por encima de lo esperado; en diciembre no la cambió. Los próximos resultados, a principios de febrero.",
   "razones": [
    "Ventas récord de 13.400 millones $ en el tercer trimestre (+45 %)",
    "Centros de datos casi duplican ventas (+97 %)",
-   "Grandes acuerdos de IA con clientes como OpenAI"
+   "Grandes acuerdos de IA y nuevo superordenador Lux para el Gobierno de EE. UU."
   ],
   "riesgos": [
    "Competencia de NVIDIA y de los chips propios de los gigantes",
@@ -569,6 +571,31 @@
    "Poco historial en bolsa: cotiza desde el 19/11/2026",
    "Pagos por capacidad de cálculo comprometidos durante años",
    "Pérdida contable de 80.700 millones $ en el semestre, casi toda por sus bonos"
+  ]
+ },
+ "ORCL": {
+  "fecha": "2026-12-21",
+  "verificada": true,
+  "fuentes": [
+   "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/",
+   "https://investor.oracle.com/investor-news/news-details/2025/Oracle-Corporation-Announces-Promotion-of-Clay-Magouyrk-and-Mike-Sicilia-to-CEOs-Safra-Catz-Appointed-Executive-Vice-Chair-of-the-Board-of-Directors/default.aspx",
+   "https://www.stocktitan.net/articles/oracle-q2-fiscal-2027-earnings-cloud-growth-capex-cash-flow"
+  ],
+  "negocio": "Vende la base de datos más usada por las grandes empresas, programas de gestión (Fusion, NetSuite) y, cada vez más, alquila centros de datos para IA; desde septiembre de 2025 la dirigen dos CEO, Clay Magouyrk y Mike Sicilia, con Larry Ellison de presidente.",
+  "futuro": "Probable: su base de datos y sus programas de gestión son difíciles de cambiar, y su nube para IA crece muy rápido, aunque con mucha deuda.",
+  "ventaja": "Clientes atados a su base de datos y a sus programas durante años; la perdería si los grandes de la nube (Amazon, Microsoft, Google) le ganan los contratos de IA o si esos contratos no se cumplen.",
+  "clientes": "Grandes empresas y gobiernos de todo el mundo; buena parte de la cartera de pedidos de la nube viene de pocos clientes de IA muy grandes, como OpenAI.",
+  "directivos": "Dos CEO desde septiembre de 2025 (Magouyrk, que lleva la nube, y Sicilia, los programas por sectores); Safra Catz pasó a vicepresidenta del consejo. Sin cambios de CEO en 2026.",
+  "previsiones": "El 14/12/2026 superó en casi 1.000 millones $ lo que esperaba vender; para el tercer trimestre prevé crecer un 36-40 % y mantiene más de 90.000 millones $ de ventas en el año fiscal.",
+  "razones": [
+   "Ventas +38 % y nube +80 % en el segundo trimestre fiscal",
+   "Cartera de pedidos de 638.000 millones $",
+   "Dice tener financiado su plan de inversión hasta 2030"
+  ],
+  "riesgos": [
+   "Invierte 90.000-95.000 millones $ este año y la caja libre será negativa hasta 2028",
+   "Mucha deuda y emisión de acciones nuevas",
+   "Depende de pocos clientes de IA muy grandes"
   ]
  }
 }

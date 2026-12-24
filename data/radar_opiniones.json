@@ -207,34 +207,37 @@
   ]
  },
  "CELH": {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-24",
   "verificada": true,
   "fuentes": [
-   "https://finviz.com/news/416578/celsius-holdings-reports-third-quarter-2026-financial-results",
-   "https://zacks.com/stock/news/3025587/celh-q3-earnings-call-highlights-alani-nu-growth-and-margin-pressure",
+   "https://ir.celsiusholdingsinc.com/news/news-details/2026/Celsius-Holdings-Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+   "https://www.financialcontent.com/article/bizwire-2026-12-2-celsius-holdings-increases-existing-share-repurchase-authorization-by-300-million",
+   "https://www.investing.com/news/transcripts/celsius-holdings-at-morgan-stanley-conference-2027-reset-takes-shape-93CH-5062431",
    "https://www.foodbusinessnews.net/articles/30872-celsius-holdings-updates-leadership-team"
   ],
   "negocio": "Hace bebidas energéticas (Celsius, Alani Nu y Rockstar) que distribuye sobre todo PepsiCo; la dirige John Fieldly, CEO desde 2017 tras ser su director financiero.",
-  "futuro": "Incierto: las bebidas energéticas crecen, pero las marcas pueden pasar de moda y el mercado lo dominan rivales mucho mayores.",
+  "futuro": "Incierto: las bebidas energéticas crecen, pero las marcas pueden pasar de moda, el mercado lo dominan rivales mucho mayores y la marca Celsius tiene que recuperarse en 2027.",
   "ventaja": "Marcas con imagen más saludable y la red de distribución de PepsiCo; la perdería si la marca Celsius sigue perdiendo tirón o PepsiCo cambia el acuerdo.",
-  "clientes": "Depende mucho de PepsiCo, su distribuidor y accionista; compite con Monster y Red Bull, mucho mayores, y su marca principal pierde ventas en tienda.",
-  "directivos": "CEO y CFO (Jarrod Langhans) siguen; en agosto de 2026 se fue el presidente y COO, Eric Hanson, y en noviembre reorganizó la empresa por marcas, con presidentes nuevos.",
-  "previsiones": "El 5/11/2026 avisó de que 20-25 millones $ de ventas del cuarto trimestre se adelantaron al tercero y de presión en el margen por fletes y aranceles.",
+  "clientes": "Depende mucho de PepsiCo, su distribuidor y accionista; compite con Monster y Red Bull, mucho mayores. En tienda, Alani Nu (9,8 % del mercado) ya supera a la marca Celsius (9,1 %).",
+  "directivos": "El CEO, John Fieldly, sigue; en agosto de 2026 se fue el presidente y COO, Eric Hanson, y en noviembre reorganizó la empresa por marcas, con presidentes nuevos.",
+  "previsiones": "No da cifras para el año. El 2/12/2026 dijo que en 2027 quiere primero estabilizar la marca Celsius y luego volver a crecer; 20-25 millones $ de ventas del cuarto trimestre se adelantaron al tercero.",
   "razones": [
    "Ventas récord: 847 millones $ en el tercer trimestre (+17 %)",
-   "Alani Nu crece con fuerza",
-   "Distribución de PepsiCo por todo EE. UU."
+   "Alani Nu crece con fuerza: +58 % en tienda",
+   "El 2/12/2026 amplió en 300 millones $ la recompra de sus acciones"
   ],
   "riesgos": [
-   "La marca Celsius pierde ventas en tienda (-7 %)",
+   "La marca Celsius (-7 %) y Rockstar (-13 %) pierden ventas en tienda",
    "Margen a la baja: 46,8 % frente a 51,3 %",
    "Depende de un solo gran distribuidor"
   ]
  },
  "ELF": {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-24",
   "verificada": true,
   "fuentes": [
+   "https://investor.elfbeauty.com/stock-and-financial/press-releases/landing-news/2026/11-04-2026-210608777",
+   "https://investor.elfbeauty.com/stock-and-financial/press-releases",
    "https://retailboss.co/elf-beauty-q2-fy2027-sales-51-percent-raised-outlook/",
    "https://www.marketingdive.com/news/elf-promotes-longtime-cmo-kory-marchisotto-to-president/817931/"
   ],
@@ -242,12 +245,12 @@
   "futuro": "Probable si sigue acertando con los gustos de los jóvenes; la cosmética es un mercado estable, pero las marcas de moda pueden caer rápido.",
   "ventaja": "Lanza productos muy rápido, a buen precio y con mucho tirón en redes sociales; la perdería si cambiaran los gustos o los rivales copiaran su rapidez.",
   "clientes": "Depende de grandes cadenas como Walmart, Target y Ulta; compite con gigantes como L'Oréal y con marcas nuevas nacidas en redes sociales.",
-  "directivos": "CEO y CFO (Mandy Fields) sin cambios; en 2026 ascendió a Kory Marchisotto a presidenta de las marcas e.l.f. y fichó jefes de marketing y de tecnología e IA.",
-  "previsiones": "El 4/11/2026 subió su previsión del año fiscal (hasta marzo de 2027) a un crecimiento de ventas del 22-24 %, aunque espera frenar al 7-10 % en el segundo semestre.",
+  "directivos": "El CEO, Tarang Amin, sigue, y no constan cambios en la dirección desde noviembre; en 2026 ascendió a Kory Marchisotto a presidenta de las marcas e.l.f. y fichó jefes de marketing y de tecnología e IA.",
+  "previsiones": "Sin cifras nuevas desde el 4/11/2026: subió su previsión del año fiscal (hasta marzo de 2027) a un crecimiento de ventas del 22-24 % (antes 18-20 %), aunque espera frenar al 7-10 % en el segundo semestre.",
   "razones": [
    "Ventas +51 % en el trimestre a septiembre de 2026",
-   "Subió las previsiones del año fiscal",
-   "Rhode añade una marca con mucho tirón"
+   "Subió las previsiones de ventas y de beneficio del año fiscal",
+   "Margen bruto alto: 71 %, con Rhode como marca con mucho tirón"
   ],
   "riesgos": [
    "Frenazo esperado en el segundo semestre",
@@ -256,10 +259,11 @@
   ]
  },
  "MCD": {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-24",
   "verificada": true,
   "fuentes": [
-   "https://finviz.com/news/415209/mcdonalds-reports-third-quarter-2026-results",
+   "https://www.sec.gov/Archives/edgar/data/0000063908/000006390826000083/mcd-20260930.htm",
+   "https://www.foxbusiness.com/markets/mcdonalds-plans-new-value-menu-offerings-next-year-us-traffic-declines",
    "https://quartr.com/events/mcdonald-s-corporation-mcd-q3-2026_3g5IhQhP",
    "https://corporate.mcdonalds.com/corpmcd/our-stories/article/skye-anderson-announcement.html"
   ],
@@ -267,15 +271,15 @@
   "futuro": "Muy probable: es una de las marcas más conocidas del mundo y su modelo de franquicias es muy estable.",
   "ventaja": "Marca, locales en buenas ubicaciones y escala en publicidad y suministros; la perdería si cambiaran los hábitos de comida o perdiera la guerra de precios.",
   "clientes": "Millones de clientes sin grandes dependencias; las familias con menos ingresos van menos, y compite con Burger King, Wendy's, Taco Bell o Chick-fil-A.",
-  "directivos": "CEO y CFO (Ian Borden) sin cambios; en agosto de 2026 Skye Anderson sustituyó a Joe Erlinger al frente de McDonald's en EE. UU.",
-  "previsiones": "El 4/11/2026 dijo que el cuarto trimestre será parecido al tercero, que invertirá en la parte baja de lo previsto y que lanzará menús de valor en EE. UU. a principios de 2027.",
+  "directivos": "El CEO, Chris Kempczinski, sigue, y no constan cambios nuevos en la dirección; en agosto de 2026 Skye Anderson sustituyó a Joe Erlinger al frente de McDonald's en EE. UU.",
+  "previsiones": "No da cifras de beneficio. El 4/11/2026 dijo que el cuarto trimestre será parecido al tercero; prueba menús de valor en unos 1.900 restaurantes de EE. UU. para lanzarlos en todo el país a principios de 2027.",
   "razones": [
-   "Ventas mundiales +4 % y beneficio por acción +10 % en el tercer trimestre",
+   "Beneficio por acción +10 % en el tercer trimestre (3,51 $)",
    "Ingresos estables por alquileres y royalties",
    "Dividendo que sube cada año desde hace décadas"
   ],
   "riesgos": [
-   "Menos visitas en EE. UU. (ventas comparables -0,2 %)",
+   "Menos visitas en EE. UU. (ventas comparables -0,2 %; en el mundo, +1,5 %)",
    "Guerra de precios con otras cadenas",
    "Cambios de hábitos y fármacos para adelgazar"
   ]
